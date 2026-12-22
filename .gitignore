@@ -1,4 +1,19 @@
-﻿DOCS/
+﻿# Materiały lokalne, poza projektem
+DOCS/
+
+# Środowisko i artefakty Pythona
 .venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Wyniki narzędzi
 raporty/zrzuty/
+
+# Sekrety i ustawienia lokalne
+.env
+.env.*
+.streamlit/secrets.toml
+.claude/settings.local.json
+*.pem
+*.key
