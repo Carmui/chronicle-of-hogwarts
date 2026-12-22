@@ -1,0 +1,151 @@
+# Zasady projektu „Chronicle of Hogwarts”
+
+Ten plik czyta każdy agent przed każdym zadaniem. Jest nadrzędny wobec specyfikacji stron: gdy coś się kłóci, wygrywa ten plik, a konflikt opisz w raporcie.
+
+## 1. Produkt
+
+Fanowski dashboard o świecie Harry'ego Pottera. Nazwa aplikacji to „Chronicle of Hogwarts” (zawsze w tej formie, nie tłumaczymy jej). Pozostały interfejs wyłącznie po polsku. Estetyka: biblioteka czarodzieja (książki, pergamin, fiolki, koperta). Zasada nadrzędna: **każda ozdoba albo pokazuje dane, albo jest klikalna i dokądś prowadzi**. Czysta dekoracja jest dozwolona tylko jako tło dla takich elementów.
+
+Pięć stron:
+
+| Strona | Plik | `url_path` | Specyfikacja |
+|---|---|---|---|
+| Strona główna | `views/home.py` | (domyślna) | `02-strona-glowna.md` |
+| Postacie | `views/characters.py` | `postacie` | `03-postacie.md` |
+| Zaklęcia i eliksiry | `views/spells.py` | `zaklecia` | `04-zaklecia-i-eliksiry.md` |
+| Mapa miejsc | `views/map.py` | `mapa` | `05-mapa-miejsc.md` |
+| Tiara Przydziału | `views/quiz.py` | `tiara` | `06-tiara-przydzialu.md` |
+
+## 2. Technologia
+
+- Python 3.11+ (środowisko lokalne: 3.15 w `.venv`).
+- Zależności są przypięte w `requirements.txt` (streamlit 1.69.0, pandas, plotly) i `requirements-dev.txt` (pytest, playwright). **Nowej biblioteki nie dodajesz.** Jeśli uważasz, że jest potrzebna, opisz to w raporcie i przerwij zadanie.
+- Elementy, których Streamlit nie ma, budujemy przez `st.components.v2.component(name, html=, css=, js=)`. Nie używamy `components.v1`, osobnego frontendu (React, Vite) ani zewnętrznych CDN.
+- Wykresy statystyczne (np. radar w quizie) mogą korzystać z Plotly. Ilustracje z danymi (półka, fiolki, mapa, sieć) to SVG w komponentach v2.
+- Fonty i ikony są serwowane lokalnie z `static/` (`server.enableStaticServing = true`). Nic nie jest ładowane z internetu w czasie działania aplikacji.
+
+## 3. Struktura i własność plików
+
+```
+app.py                       konfiguracja strony, stan domyślny, motyw, nagłówek, nawigacja, stopka
+km/theme.py                  HOUSES, tokeny, get_house(), set_house(), inject_css(), selektory data-testid
+km/data.py                   wczytywanie, walidacja, st.cache_data, DataError
+km/ui.py                     ikony, plakietki, podpis „Dane przykładowe”, pusty stan, stopka
+km/geo.py                    odwzorowanie mapy i haversine (bez importu Streamlita)
+km/quiz_logic.py             logika quizu (bez importu Streamlita)
+km/components/<nazwa>.py     jeden komponent v2 na plik
+views/*.py                   strony
+data/*.json                  dane (schematy w dane.md)
+data/geo/uk_ie.json          obrys lądu
+static/fonts/  static/icons/ fonty i ikony SVG
+tests/                       test_<obszar>.py
+tools/                       skrypty deweloperskie (zrzuty, budowa geo)
+raporty/                     raporty agentów; raporty/zrzuty/ jest poza gitem
+```
+
+Każda specyfikacja ma sekcję **Pliki**. Agent zmienia tylko pliki ze swojej listy. Gdy potrzebuje zmiany w cudzym pliku, **nie edytuje go**, tylko opisuje w raporcie dokładną potrzebę (plik, funkcja, powód). Wyjątek: dopisanie własnego pliku testów w `tests/`.
+
+## 4. Motywy domów
+
+### Tokeny
+
+| Klucz | Nazwa | `d` ciemny | `dd` najciemniejszy | `t` główny | `a` akcent | `c` kolor danych | Ikona |
+|---|---|---|---|---|---|---|---|
+| `gryffindor` | Gryffindor | `#651519` | `#3E0B0F` | `#A3262A` | `#E8B23A` | `#A3262A` | płomień |
+| `slytherin` | Slytherin | `#14493A` | `#0A2B22` | `#1F7A55` | `#CBD5D3` | `#1F7A55` | fale |
+| `ravenclaw` | Ravenclaw | `#1B3463` | `#0E1D3B` | `#2F5FA8` | `#D9A66C` | `#2F5FA8` | pióro |
+| `hufflepuff` | Hufflepuff | `#3D3224` | `#221B12` | `#8F6000` | `#F2C230` | `#C98A0A` | kiełek |
+
+Kolory wspólne (niezależne od motywu):
+
+| Token | Wartość | Użycie |
+|---|---|---|
+| `bg` | `#F8F2E4` | tło strony |
+| `card` | `#FFFDF7` | karty, pola |
+| `line` | `#E8DEC6` | obramowania, separatory |
+| `ink` | `#2B2622` | tekst główny |
+| `ink2` | `#5F564E` | tekst drugorzędny |
+| `on_dark` | `#F6EFDD` | tekst na `d` i `dd` |
+| `wood` | `#A9814F` → `#8A6438` | półki (gradient) |
+| `neutral` | `#7A6F66` | osoba lub element spoza czterech domów |
+
+### Reguły
+
+1. Motyw zmienia **tylko** elementy interfejsu: nagłówek, tytuły, przyciski, panele, ozdoby (tokeny `d`, `dd`, `t`, `a`).
+2. Kolor `c` należy do domu, nie do motywu. Fiolka Gryffindoru jest czerwona w każdym motywie. Kolor danych zawsze występuje razem z nazwą domu w tekście.
+3. Tekstu nie stawiamy na `#C98A0A` ani na `a`. Te kolory idą w kształty, a tekst obok ma kolor `ink`.
+4. Aktywny dom żyje w `st.session_state["house"]`. **Zakaz `st.config.set_option` do zmiany wyglądu**, bo działa globalnie dla wszystkich sesji.
+5. `inject_css()` ustawia na `:root` zmienne `--km-d`, `--km-dd`, `--km-t`, `--km-a` oraz stałe `--km-bg`, `--km-card`, `--km-line`, `--km-ink`, `--km-ink2`, `--km-on-dark`. Komponenty v2 używają tych zmiennych, a nie wpisanych na sztywno kolorów motywu.
+6. Wszystkie selektory `data-testid` i `.st-key-*` używane w CSS są zdefiniowane jako stałe w `km/theme.py`, nigdzie indziej.
+
+### Kontrast (sprawdzany testem)
+
+Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests/test_theme.py` liczy go dla par: `ink`/`bg`, `ink`/`card`, `ink2`/`bg`, `ink2`/`card`, `on_dark`/`d` i `on_dark`/`dd` każdego domu, `t`/`bg` każdego domu (tytuły), `#FFFFFF`/`t` każdego domu (przyciski główne).
+
+## 5. Typografia i kształt
+
+- Tytuły: **Gelasio 700**. Treść: **Inter 400/500/600**. Pliki w `static/fonts/` z polskimi znakami, z dołączonymi licencjami OFL.
+- Rozmiary: H1 44 px, H2 22–27 px, treść 15–16 px, opis najmniejszy 12,5 px. Nic mniejszego.
+- Promienie: karty 16–20 px, przyciski 10 px, plakietki filtrów 999 px (pigułka).
+- Ikony: własne liniowe SVG w `static/icons/`, `viewBox="0 0 24 24"`, `stroke-width="1.8"`, `fill="none"`, `stroke="currentColor"`. Minimalny zestaw: `moon`, `flame`, `waves`, `feather`, `sprout`, `search`, `book`, `door`, `link`, `close`, `arrow-up`, `arrow-down`, `download`.
+
+## 6. Układ i rozmiary
+
+- Projekt bazowy: okno 1600×1000. Nagłówek 76 px. Poziome marginesy treści 40 px.
+- Od 1280 px w górę: brak poziomego przewijania (sprawdzane zrzutem: `document.documentElement.scrollWidth <= innerWidth`).
+- Poniżej 900 px kolumny układają się jedna pod drugą.
+- Przewijanie w pionie jest dozwolone.
+
+## 7. Stan wspólny
+
+Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym uruchomieniu skryptu, jeśli klucza brak.
+
+| Klucz | Typ | Domyślnie | Znaczenie | Kto zapisuje |
+|---|---|---|---|---|
+| `house` | `str` | `"gryffindor"` | aktywny motyw | nagłówek, wynik quizu |
+| `volume` | `int` 1–7 lub `None` | `None` | filtr tomu w całej aplikacji | półka, plakietka „Filtr” |
+| `character_id` | `str` | `"hermione-granger"` | wybrana postać | Postacie, wyszukiwarka, Zaklęcia |
+| `character_house_filter` | `str` lub `None` | `None` | filtr domu na liście postaci | Postacie, wynik quizu |
+| `spell_id` | `str` | `"expecto-patronum"` | wybrane zaklęcie | Zaklęcia, wyszukiwarka |
+| `place_id` | `str` lub `None` | `None` | wybrane miejsce na mapie | Mapa, mini mapa |
+| `route` | `list[str]` | 9 pierwszych miejsc (`05`) | przystanki trasy | Mapa |
+| `quiz` | `dict` | `{"answers": {}, "step": 0, "done": False}` | stan quizu | Tiara |
+
+- Żaden z tych kluczy nie jest kluczem widżetu. Streamlit kasuje stan widżetu po zmianie strony, więc widżety mają własne klucze z prefiksem strony (np. `ch_search`), a wartość przepisujemy do kluczy wspólnych w callbacku.
+- Parametr `?dom=<klucz>` ustawia motyw przy wejściu. Błędna wartość daje `gryffindor` bez komunikatu o błędzie.
+- `st.page_link` i `st.switch_page` gubią parametry adresu, więc zawsze przekazuj `query_params={"dom": st.session_state.house}`.
+
+## 8. Dane
+
+- Wszystko, co widać na ekranie, pochodzi z `data/*.json`. Liczby w tekstach liczymy z danych, nie wpisujemy ich na sztywno.
+- Schematy, minimalne liczności i reguły walidacji są w `dane.md`.
+- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło albo dokładnie `"do weryfikacji"`. Liczby ilustracyjne (punkty domów, użycia zaklęć) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Dane przykładowe”.
+- Opisy piszemy własnymi słowami.
+
+## 9. Prawa autorskie
+
+- Nie używamy herbów, logotypów, kadrów, zdjęć ani wizerunków aktorów, filmowych krojów pisma ani cytatów z książek.
+- Wszystkie grafiki rysujemy od zera w SVG. Portrety postaci zastępują inicjały.
+- Na dole każdej strony jest dyskretna stopka (12,5 px, `ink2`): „Nieoficjalny projekt fanowski, niezwiązany z właścicielami marki.”
+
+## 10. Dostępność
+
+- Każdy klikalny element w komponencie to `<button>` (albo `<a>` przy nawigacji) z `aria-label`, obsługą klawiatury i widocznym fokusem: obrys 2 px w kolorze `t` z odstępem 2 px.
+- Elementy graficzne z danymi mają tekstową alternatywę (`aria-label` albo ukryta tabela lub lista).
+- Informacja nie może być przekazana wyłącznie kolorem: zawsze jest też tekst, kształt albo styl linii.
+- Przy `prefers-reduced-motion: reduce` wszystkie animacje i przejścia są wyłączone.
+
+## 11. Testy
+
+- `pytest` z katalogu głównego. Logika i walidacja: zwykłe testy. Strony: `streamlit.testing.v1.AppTest` (strona uruchamia się bez wyjątków, kluczowe stany).
+- Każdy agent pisze testy we własnym pliku `tests/test_<obszar>.py`. Wspólne fixtures w `tests/conftest.py` należą do `01`.
+- Zrzuty ekranu robi `tools/screenshot.py` (Playwright): strona × dom × szerokość (1280, 1600) → `raporty/zrzuty/<strona>-<dom>-<szerokość>.png`.
+
+## 12. Definicja ukończenia (każde zadanie)
+
+1. `streamlit run app.py` startuje bez błędów i ostrzeżeń w konsoli.
+2. Przechodzą testy agenta i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_app.py`). Testy innych stron mogą w trakcie pracy równoległej chwilowo nie przechodzić; pełny `pytest` jest warunkiem rundy integracyjnej, którą prowadzi orkiestrator.
+3. Strona jest obejrzana na zrzutach w 4 motywach przy 1280 i 1600 px.
+4. Interakcje ze specyfikacji są sprawdzone w przeglądarce (Playwright), nie tylko w kodzie.
+5. Wszystkie kryteria odbioru ze specyfikacji są odhaczone albo opisane jako niespełnione.
+6. Raport `raporty/<agent>-<zadanie>.md` zawiera: zmienione pliki, odstępstwa od specyfikacji, prośby o zmiany w cudzych plikach, rekordy `"do weryfikacji"` i otwarte problemy.

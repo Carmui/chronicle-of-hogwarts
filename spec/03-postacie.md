@@ -1,0 +1,81 @@
+# 03. Postacie
+
+Wymaga ukończonego `01`.
+
+## Pliki
+
+`views/characters.py`, `km/components/relation_graph.py`, `km/components/character_card.py`, `data/characters.json`, `data/relations.json`, `tests/test_characters.py`.
+
+## Cel
+
+Wybierasz osobę i widzisz, z kim i jak jest związana. Klikając kolejne osoby w sieci, wędrujesz po świecie bez wracania do listy.
+
+## Układ (1600 px)
+
+**Górny rząd:** H1 „Postacie”, pod nim „Wybierz osobę, żeby zobaczyć jej relacje i kartę”. Po prawej filtry-pigułki: „Wszystkie domy”, „Gryffindor”, „Slytherin”, „Ravenclaw”, „Hufflepuff”. Każda pigułka domu ma kropkę 10 px w kolorze `c`. Aktywna pigułka ma tło `d` i tekst `on_dark`, nieaktywne tło `card` i obramowanie `line`.
+
+**Pod spodem trzy kolumny:**
+1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (wysokość do dołu okna). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (białe, 600), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
+2. **Sieć relacji, reszta szerokości:** H2 „Sieć relacji”, legenda stylów linii, komponent sieci.
+3. **Karta, 372 px:** karta kolekcjonerska.
+
+Przy 1280 px karta przechodzi pod sieć. Poniżej 900 px wszystko jest w jednej kolumnie.
+
+## Sieć relacji (komponent v2, SVG)
+
+Zawartość:
+- Wybrana osoba w środku: koło 88 px w kolorze `c` z inicjałami (Gelasio 700, 34 px, biały) i jasną obwódką 5 px.
+- Bezpośrednie relacje dookoła: koła 44 px z pierwszą literą `short_name`, etykieta `short_name` (15 px, `ink`) **na zewnątrz okręgu**, nigdy na linii.
+- Najwyżej **12** relacji. Przy większej liczbie zostają najsilniejsze (`strength` malejąco, potem alfabetycznie), a pod siecią jest napis „Ukryto N słabszych relacji”.
+- Relacje między osobami z obwodu: linie 1,5 px w kolorze `line`, pod głównymi liniami.
+
+Kodowanie:
+- **Typ relacji = styl linii** (czytelny bez koloru): przyjaźń ciągła, konflikt kreskowana `8 6`, nauczyciel kropkowana `2 6` z zaokrąglonymi końcami. Kolor linii `ink` z przezroczystością 80%, grubość 2 + `strength` × 0,5 px.
+- Legenda nad siecią: odcinek każdego stylu z podpisem „przyjaźń”, „konflikt”, „nauczyciel”.
+- Kolor koła = dom (`c`), `neutral` dla osób spoza domów.
+
+Rozkład:
+- **Deterministyczny**: ta sama osoba zawsze daje ten sam obraz. Osoby z obwodu leżą na okręgu, pogrupowane po typie (przyjaciele, potem nauczyciele, potem konflikty), w grupie alfabetycznie. Pierwszy kąt zaczyna się od góry. Bez symulacji fizycznej.
+- Promień okręgu dobrany tak, żeby etykiety mieściły się w polu komponentu.
+
+Zachowanie:
+- Kliknięcie koła ustawia `character_id`: nowa osoba trafia do środka, karta i lista się aktualizują.
+- Najechanie lub fokus na kole: pozostałe węzły i linie przygasają do 25%, a pod siecią pojawia się `note` relacji.
+- Koła to `<button>` z `aria-label="<name>, <typ relacji>"`. Tab przechodzi po kołach w kolejności rozkładu.
+- Komponent zawiera ukrytą wizualnie listę relacji dla czytników ekranu.
+
+## Karta postaci (komponent v2 albo HTML w `st.html`)
+
+- Tło gradient `d` → `dd`, promień 20 px, wewnętrzna ramka 2 px w kolorze `a` z marginesem 12 px.
+- Pole portretowe (łuk u góry, 176×176 px, tło `t` przyciemnione) z inicjałami (Gelasio 700, 64 px, `on_dark`). **Bez zdjęć i podobizn.**
+- Imię i nazwisko (Gelasio 700, 27 px, `on_dark`), pod nim dom albo `affiliation`.
+- Wiersze etykieta/wartość z separatorami: Urodziny, Pochodzenie, Patronus, Różdżka, Rdzeń. Wiersze bez wartości są pominięte.
+- Na dole „Występuje w tomach”: 7 kwadratów 36 px z numerami 1–7. Obecne: tło jasne, tekst `ink`. Nieobecne: przygaszone do 30%. Każdy kwadrat ma `aria-label="Tom N: występuje|nie występuje"`.
+
+## Zachowanie strony
+
+- Domyślnie wybrana jest `hermione-granger`.
+- Filtr domu (`character_house_filter`), wyszukiwarka i `volume` (postać musi mieć ten tom w `volumes`) zawężają listę.
+- Jeśli wybrana osoba wypadnie z listy, karta i sieć zostają bez zmian.
+- Aktywny filtr tomu jest widoczny jako plakietka „Tom: <short_title>” z przyciskiem zdjęcia filtru.
+- Pusta lista: „Nikt nie pasuje do filtrów” i przycisk „Wyczyść filtry” (czyści dom, wyszukiwanie i `volume`).
+
+## Dane
+
+Uzupełnij `characters.json` do co najmniej 25 osób, a `relations.json` tak, żeby każda postać miała przynajmniej 1 relację. Rekord wymagany, `"do weryfikacji"`:
+
+- `hermione-granger`: Hermiona Granger, Gryffindor, urodzona 19 września 1979, rodzina mugolska, patronus wydra, różdżka z winorośli 10¾ cala, rdzeń z włókna smoczego serca, tomy 1–7.
+- Jej relacje: przyjaźń z Harrym, Ronem, Ginny, Luną, Neville'em, Hagridem i Wiktorem Krumem (Krum: `house: null`, `affiliation: "Durmstrang"`); konflikt z Draco; nauczyciele Snape i McGonagall.
+
+Opisy relacji (`note`) piszesz własnymi słowami, bez cytatów.
+
+## Kryteria odbioru
+
+- [ ] Lista, sieć i karta zawsze pokazują tę samą osobę.
+- [ ] Da się przejść Hermiona → Harry → Draco samym klikaniem w sieć.
+- [ ] Osoba z 1 relacją i osoba z 12 relacjami wyglądają poprawnie (zrzuty).
+- [ ] Osoba z ponad 12 relacjami pokazuje 12 i napis o ukrytych.
+- [ ] Dwukrotne narysowanie tej samej osoby daje identyczne współrzędne (test na funkcji rozkładu).
+- [ ] Typ relacji jest czytelny na zrzucie w odcieniach szarości.
+- [ ] Etykiety nie przecinają linii ani innych etykiet (test geometryczny na wyniku funkcji rozkładu).
+- [ ] Test: każda relacja wskazuje istniejące postacie, para występuje raz.
