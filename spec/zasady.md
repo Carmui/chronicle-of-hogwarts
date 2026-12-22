@@ -148,4 +148,4 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 3. Strona jest obejrzana na zrzutach w 4 motywach przy 1280 i 1600 px.
 4. Interakcje ze specyfikacji są sprawdzone w przeglądarce (Playwright), nie tylko w kodzie.
 5. Wszystkie kryteria odbioru ze specyfikacji są odhaczone albo opisane jako niespełnione.
-6. Raport `raporty/<agent>-<zadanie>.md` zawiera: zmienione pliki, odstępstwa od specyfikacji, prośby o zmiany w cudzych plikach, rekordy `"do weryfikacji"` i otwarte problemy.
+6. Raport `raporty/<agent>-<zadanie>-<runda>.md` (runda: `r0` pierwsze podejście, `r1`, `r2` poprawki) zawiera: zmienione pliki, odstępstwa od specyfikacji, prośby o zmiany w cudzych plikach, rekordy `"do weryfikacji"` i otwarte problemy.

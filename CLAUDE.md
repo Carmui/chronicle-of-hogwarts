@@ -10,7 +10,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 ## Środowisko
 
 - Python: `.venv\Scripts\python.exe` (Windows, PowerShell).
-- Uruchomienie: `.venv\Scripts\streamlit.exe run app.py`
+- Uruchomienie: `.venv\Scripts\streamlit.exe run app.py` (agenci dodają `--server.port <Port> --server.headless true` z portem z polecenia orkiestratora)
 - Testy: `.venv\Scripts\python.exe -m pytest`
 - Zrzuty: `.venv\Scripts\python.exe tools\screenshot.py --page <strona> --house all --width all`
 - Zależności są przypięte. Nie dodawaj nowych bez zgody właściciela projektu.
@@ -18,7 +18,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 ## Praca agentów
 
 - Zmieniasz tylko pliki z sekcji **Pliki** swojej specyfikacji. Potrzebę zmiany w innym pliku opisujesz w raporcie, nie edytujesz go.
-- Zadanie kończy raport `raporty/<agent>-<zadanie>.md` (zawartość: `spec/zasady.md` §12).
+- Zadanie kończy raport `raporty/<agent>-<zadanie>-<runda>.md`, np. `raporty/km-page-builder-03-r0.md` (zawartość: `spec/zasady.md` §12).
 - Nie commitujesz i nie pushujesz. Robi to orkiestrator po akceptacji właściciela.
 
 ## Własność plików
@@ -31,3 +31,5 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 | 04 Zaklęcia | `views/spells.py`, `km/components/{spellbook,potion_shelf}.py`, `data/{spells,potions}.json` |
 | 05 Mapa | `views/map.py`, `km/components/parchment_map.py`, `data/places.json` |
 | 06 Quiz | `views/quiz.py`, `km/quiz_logic.py`, `km/components/answer_cards.py`, `data/quiz.json` |
+
+Etap 01 tworzy też szkielety `views/*.py` i zalążki `data/*.json`. Po jego zakończeniu przechodzą one na własność etapów 02–06 według tabeli.
