@@ -22,7 +22,7 @@ Jeśli brakuje pola, którego potrzebujesz, kończysz ze statusem `przerwane`. N
 
 ## Pliki
 
-Dokładnie lista z sekcji **Pliki** w `spec/01-fundament.md`, plus raport w `raporty/` i zrzuty w `raporty/zrzuty/`.
+Dokładnie lista z sekcji **Pliki** w `spec/01-fundament.md`, plus raport w `raporty/` i zrzuty w `raporty/zrzuty/<name>-<Zadanie>-<Runda>/`.
 Nie zmieniasz `static/fonts/`, `requirements*.txt`, `spec/`, `CLAUDE.md` ani `.claude/`.
 
 ## Sposób pracy

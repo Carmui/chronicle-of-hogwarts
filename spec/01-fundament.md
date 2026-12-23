@@ -70,7 +70,7 @@ Każdy plik `views/*.py` wywołuje `km.ui.page_header(title, subtitle)` i nic wi
 
 ## `tools/screenshot.py`
 
-`python tools/screenshot.py --page <url_path|home> --house <klucz|all> --width <1280|1600|all>` uruchamia aplikację na wolnym porcie (albo używa `--url`), czeka na koniec renderowania i zapisuje pełne zrzuty strony do `raporty/zrzuty/<strona>-<dom>-<szerokość>.png`. Wypisuje też `scrollWidth` i ostrzeżenie, gdy jest większe od szerokości okna. Wymaga `playwright install chromium`.
+`python tools/screenshot.py --page <url_path|home> --house <klucz|all> --width <1280|1600|all> [--url <adres>] [--out <folder>]` uruchamia aplikację na wolnym porcie (albo używa `--url`), czeka na koniec renderowania i zapisuje pełne zrzuty strony jako `<strona>-<dom>-<szerokość>.png` w folderze `--out` (domyślnie `raporty/zrzuty/`, brakujący folder tworzy). Gdy któryś zrzut się nie uda, kończy się kodem różnym od 0 i wypisuje, którego brakuje. Wypisuje też `scrollWidth` i ostrzeżenie, gdy jest większe od szerokości okna. Wymaga `playwright install chromium`.
 
 ## Kryteria odbioru
 

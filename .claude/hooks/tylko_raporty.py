@@ -1,7 +1,8 @@
 """Hook PreToolUse dla agentów sprawdzających: zapis tylko w raporty/.
 
 Czyta JSON zdarzenia ze stdin. Ścieżkę spoza raporty/ blokuje kodem 2,
-a powód trafia do agenta przez stderr. Tylko biblioteka standardowa.
+a powód trafia do agenta przez stderr. Claude Code blokuje tylko przy kodzie 2,
+więc każdy nieoczekiwany błąd też kończy się kodem 2. Tylko biblioteka standardowa.
 """
 
 import json
@@ -41,4 +42,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main()
+    except Exception as exc:
+        print(f"Hook tylko_raporty: błąd {type(exc).__name__}, zapis zablokowany.", file=sys.stderr)
+        code = 2
+    sys.exit(code)

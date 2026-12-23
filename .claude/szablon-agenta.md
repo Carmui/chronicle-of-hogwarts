@@ -24,7 +24,7 @@ hooks:
     - matcher: "Write|Edit"
       hooks:
         - type: command
-          command: '"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe" "$CLAUDE_PROJECT_DIR/.claude/hooks/tylko_raporty.py"'
+          command: '"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe" "$CLAUDE_PROJECT_DIR/.claude/hooks/tylko_raporty.py" || exit 2'
 ---
 
 Jesteś <rola> w projekcie „Chronicle of Hogwarts”. <za co odpowiadasz, a za co nie>

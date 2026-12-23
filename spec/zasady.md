@@ -139,7 +139,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 
 - `pytest` z katalogu głównego. Logika i walidacja: zwykłe testy. Strony: `streamlit.testing.v1.AppTest` (strona uruchamia się bez wyjątków, kluczowe stany).
 - Każdy agent pisze testy we własnym pliku `tests/test_<obszar>.py`. Wspólne fixtures w `tests/conftest.py` należą do `01`.
-- Zrzuty ekranu robi `tools/screenshot.py` (Playwright): strona × dom × szerokość (1280, 1600) → `raporty/zrzuty/<strona>-<dom>-<szerokość>.png`.
+- Zrzuty ekranu robi `tools/screenshot.py` (Playwright): strona × dom × szerokość (1280, 1600) → `raporty/zrzuty/<agent>-<zadanie>-<runda>/<strona>-<dom>-<szerokość>.png` (opcja `--out`). Każdy agent i każda runda mają własny folder, nazwany jak raport. Cudzych zrzutów nie nadpisujesz ani nie używasz jako własnych, chyba że orkiestrator wskaże je w poleceniu.
 
 ## 12. Definicja ukończenia (każde zadanie)
 
@@ -149,3 +149,9 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 4. Interakcje ze specyfikacji są sprawdzone w przeglądarce (Playwright), nie tylko w kodzie.
 5. Wszystkie kryteria odbioru ze specyfikacji są odhaczone albo opisane jako niespełnione.
 6. Raport `raporty/<agent>-<zadanie>-<runda>.md` (runda: `r0` pierwsze podejście, `r1`, `r2` poprawki) zawiera: zmienione pliki, odstępstwa od specyfikacji, prośby o zmiany w cudzych plikach, rekordy `"do weryfikacji"` i otwarte problemy.
+
+## 13. Agenci sprawdzający (obowiązki orkiestratora)
+
+1. Agent sprawdzający startuje dopiero, gdy wszyscy budowniczy zakończyli pracę. Kilku sprawdzających może pracować równolegle. W tym czasie nikt nie zmienia kodu ani danych.
+2. Przed uruchomieniem sprawdzających orkiestrator zapisuje listę i sumy kontrolne wszystkich plików projektu poza `raporty/` i plikami ignorowanymi przez git, a po ich pracy ją porównuje. Samo `git diff` nie wystarcza, bo praca budowniczych nie jest jeszcze zacommitowana.
+3. Każda różnica unieważnia sprawdzenie: orkiestrator pokazuje ją właścicielowi i nie cofa jej sam.

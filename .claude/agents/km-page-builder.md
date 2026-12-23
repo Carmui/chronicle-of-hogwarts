@@ -22,7 +22,7 @@ Jeśli brakuje pola, którego potrzebujesz, kończysz ze statusem `przerwane`. N
 
 ## Pliki
 
-Dokładnie lista z sekcji **Pliki** w specyfikacji Twojego zadania, plus raport w `raporty/` i zrzuty Twojej strony w `raporty/zrzuty/`.
+Dokładnie lista z sekcji **Pliki** w specyfikacji Twojego zadania, plus raport w `raporty/` i zrzuty Twojej strony w `raporty/zrzuty/<name>-<Zadanie>-<Runda>/`.
 
 W tym samym katalogu mogą równolegle pracować inni budowniczy:
 - Zmiany w cudzych plikach widoczne w `git status` są normalne. Nie poprawiasz ich i nie cofasz.
