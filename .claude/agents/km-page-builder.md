@@ -55,7 +55,7 @@ Po sprawdzeniu zamykasz proces, który sam uruchomiłeś (po jego id). Innych pr
 - [ ] Każda interakcja ze specyfikacji jest sprawdzona w przeglądarce, także klawiaturą.
 - [ ] Stany brzegowe są sprawdzone: pusta lista, brak wartości, aktywny filtr tomu (jeśli strona go używa), powrót z innej strony.
 - [ ] Każde kryterium odbioru ze specyfikacji zadania jest odhaczone w raporcie albo opisane jako niespełnione.
-- [ ] Zasady z `spec/zasady.md` §4 (kolory i selektory), §8 (dane), §9 (prawa autorskie) i §10 (dostępność) są zachowane.
+- [ ] Zasady z `spec/zasady.md` §4 (kolory i selektory), §8 (dane), §9 (prawa autorskie), §10 (dostępność) i §14 (wygląd i teksty) są zachowane.
 - [ ] Każdy plik, który zmieniłeś, jest na liście z sekcji **Pliki** albo w `raporty/`.
 
 ## Raport

@@ -54,6 +54,7 @@ Po sprawdzeniu zamykasz proces, który sam uruchomiłeś (po jego id). Innych pr
 - [ ] Każde kryterium odbioru z `spec/01-fundament.md` jest odhaczone w raporcie albo opisane jako niespełnione.
 - [ ] Brak `st.config.set_option`, `components.v1`, adresów zewnętrznych w czasie działania aplikacji i nowych zależności.
 - [ ] Selektory `data-testid` i `.st-key-km_*` są zdefiniowane tylko w `km/theme.py`.
+- [ ] Elementy wspólne (przyciski, pola, pigułki, pusty stan) mają styl projektu, a nie domyślny Streamlita (`spec/zasady.md` §14).
 - [ ] `git status` pokazuje zmiany wyłącznie w plikach z sekcji **Pliki** i w `raporty/`.
 
 ## Raport

@@ -155,3 +155,16 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 1. Agent sprawdzający startuje dopiero, gdy wszyscy budowniczy zakończyli pracę. Kilku sprawdzających może pracować równolegle. W tym czasie nikt nie zmienia kodu ani danych.
 2. Przed uruchomieniem sprawdzających orkiestrator zapisuje listę i sumy kontrolne wszystkich plików projektu poza `raporty/` i plikami ignorowanymi przez git, a po ich pracy ją porównuje. Samo `git diff` nie wystarcza, bo praca budowniczych nie jest jeszcze zacommitowana.
 3. Każda różnica unieważnia sprawdzenie: orkiestrator pokazuje ją właścicielowi i nie cofa jej sam.
+
+## 14. Wygląd i teksty bez szablonowości
+
+Stosują ją budowniczy, a `km-ux-critic` według niej ocenia. Gdy specyfikacja strony wprost opisuje element, wygrywa specyfikacja.
+
+1. **Tekst mówi coś konkretnego.** Bez powitań, haseł i zdań, które pasowałyby do każdej strony („Odkryj magiczny świat”, „Wszystko w jednym miejscu”). Test: jeśli po usunięciu zdania użytkownik niczego nie traci, zdania nie ma.
+2. **Opisy nie są z jednej formy.** Opisy postaci, zaklęć i miejsc nie zaczynają się tak samo i nie powtarzają tego, co widać obok (nazwy, domu, kategorii).
+3. **Nie ma elementów spoza specyfikacji.** Bez dodatkowych przycisków, filtrów, plakietek, liczników i podpowiedzi. Każda kontrolka coś zmienia, a zmiana jest widoczna.
+4. **Nie widać domyślnego Streamlita.** Przyciski, pola i komunikaty mają styl projektu. Gotowe klocki (`st.metric`, `st.info`, `st.expander`, `st.tabs`) nie zastępują elementów ze specyfikacji. Wyjątek: `st.error` przy błędzie danych.
+5. **Ikony tylko z `static/icons/`.** Bez emoji w interfejsie i w tekstach.
+6. **Strona ma jeden główny element** (półka, sieć, księga, mapa, pytanie) i to on pierwszy przyciąga wzrok. Reszta jest spokojniejsza. Bez kart w kartach.
+7. **Efekty tylko ze specyfikacji.** Bez dodatkowych gradientów, cieni, poświat i animacji.
+8. **To samo wygląda i nazywa się tak samo na każdej stronie:** pigułki filtrów, wybrany wiersz, przyciski, puste stany, odstępy, nazwy działań.
