@@ -19,6 +19,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 
 - Zmieniasz tylko pliki z sekcji **Pliki** swojej specyfikacji. Potrzebę zmiany w innym pliku opisujesz w raporcie, nie edytujesz go.
 - Zadanie kończy raport `raporty/<agent>-<zadanie>-<runda>.md`, np. `raporty/km-page-builder-03-r0.md` (zawartość: `spec/zasady.md` §12).
+- `km-data-curator` nie zmienia `data/`: zapisuje propozycje w `raporty/`. Do `data/*.json` wprowadza je orkiestrator i tylko te pozycje, które właściciel projektu zaakceptował.
 - Nie commitujesz i nie pushujesz. Robi to orkiestrator po akceptacji właściciela.
 
 ## Własność plików

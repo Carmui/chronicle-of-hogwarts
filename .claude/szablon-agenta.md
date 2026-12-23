@@ -6,7 +6,7 @@ Zasady procesu (spec, DOCS/, cudze pliki, zależności, commity) są w `CLAUDE.m
 
 Zestawy narzędzi:
 - budujący (km-foundation, km-page-builder): `tools: Read, Write, Edit, Glob, Grep, PowerShell`
-- dane (km-data-curator): zestaw budujący oraz `WebSearch, WebFetch`. Źródło w polu `source` wpisuje tylko po otwarciu strony i sprawdzeniu, że potwierdza fakt; inaczej zostaje `"do weryfikacji"`
+- dane (km-data-curator): zestaw sprawdzający z hookiem oraz `WebSearch, WebFetch`. Nie zmienia `data/`, tylko zapisuje propozycje w `raporty/`; wprowadza je orkiestrator po akceptacji właściciela. Źródło proponuje tylko po otwarciu strony, która potwierdza fakt
 - sprawdzający (km-visual-qa, km-ux-critic, km-reviewer): `tools: Read, Write, Glob, Grep, PowerShell` oraz hook `tylko_raporty.py` (blok niżej)
 
 ---
@@ -18,7 +18,7 @@ description: "<kiedy orkiestrator go uruchamia i do czego>"
 tools: <zestaw narzędzi roli>
 disallowedTools: Agent
 model: <inherit albo sonnet>
-<tylko agenci sprawdzający:>
+<tylko agenci sprawdzający i km-data-curator:>
 hooks:
   PreToolUse:
     - matcher: "Write|Edit"

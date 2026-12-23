@@ -54,7 +54,7 @@ nav.run()
 - `km/data.py` według `dane.md`: funkcje `load_*`, czyste walidatory, `DataError`.
 - Katalog danych jest konfigurowalny: zmienna środowiskowa `KM_DATA_DIR`, domyślnie `data/`. Strony wołają `load_*()` bez argumentów, więc ta sama strona działa na danych prawdziwych i testowych.
 - `tests/conftest.py` daje fixture `data_dir`: kopiuje `data/` do katalogu tymczasowego, ustawia na niego `KM_DATA_DIR`, czyści `st.cache_data` przed testem i po nim, i zwraca ścieżkę. Test może podmienić w kopii dowolny plik (np. wygenerować 300 postaci) bez dotykania `data/`.
-- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 10 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"do weryfikacji"`.
+- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 10 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"do weryfikacji"` (w `quiz` i `houses` na `"opracowanie własne"`).
 
 ## Mapa: `km/geo.py` i `tools/build_geo.py`
 

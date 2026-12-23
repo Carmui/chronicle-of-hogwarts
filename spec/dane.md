@@ -14,7 +14,7 @@ Każdy plik `data/<zbiór>.json` ma ten sam kształt:
 - `id` to slug: małe litery ASCII, cyfry i myślniki (`^[a-z0-9]+(-[a-z0-9]+)*$`), unikalny w zbiorze. Wyjątek: `volumes`, gdzie `id` to liczba 1–7.
 - `id` nadany raz się nie zmienia, bo odwołują się do niego inne zbiory i stan sesji. Zmiana `id` to jedna zmiana obejmująca wszystkie odwołania (np. `relations`, `spells.cast_by`), z opisem w raporcie.
 - Zbiory mogą rosnąć bez zmian w kodzie. Minimalne liczności to dolna granica, nie docelowy rozmiar.
-- `source` jest w każdym rekordzie: URL, nazwa publikacji albo dokładnie `"do weryfikacji"`.
+- `source` jest w każdym rekordzie: URL, nazwa publikacji albo dokładnie `"do weryfikacji"`. Kilka źródeł rozdziela ` ; `. Treści wymyślone w projekcie (pytania quizu, punkty domów) mają dokładnie `"opracowanie własne"`; tej wartości nie używa się dla faktów.
 - Klucze domów: `gryffindor`, `slytherin`, `ravenclaw`, `hufflepuff`.
 - Tomy: liczby całkowite 1–7.
 

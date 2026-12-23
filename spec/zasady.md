@@ -119,7 +119,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 
 - Wszystko, co widać na ekranie, pochodzi z `data/*.json`. Liczby w tekstach liczymy z danych, nie wpisujemy ich na sztywno.
 - Schematy, minimalne liczności i reguły walidacji są w `dane.md`.
-- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło albo dokładnie `"do weryfikacji"`. Liczby ilustracyjne (punkty domów, użycia zaklęć) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Dane przykładowe”.
+- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło, dokładnie `"do weryfikacji"` albo, dla treści wymyślonych w projekcie, `"opracowanie własne"` (`dane.md`). Liczby ilustracyjne (punkty domów, użycia zaklęć) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Dane przykładowe”.
 - Opisy piszemy własnymi słowami.
 
 ## 9. Prawa autorskie
@@ -155,6 +155,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 1. Agent sprawdzający startuje dopiero, gdy wszyscy budowniczy zakończyli pracę. Kilku sprawdzających może pracować równolegle. W tym czasie nikt nie zmienia kodu ani danych.
 2. Przed uruchomieniem sprawdzających orkiestrator zapisuje listę i sumy kontrolne wszystkich plików projektu poza `raporty/` i plikami ignorowanymi przez git, a po ich pracy ją porównuje. Samo `git diff` nie wystarcza, bo praca budowniczych nie jest jeszcze zacommitowana.
 3. Każda różnica unieważnia sprawdzenie: orkiestrator pokazuje ją właścicielowi i nie cofa jej sam.
+4. Punkty 1–3 dotyczą też `km-data-curator`. Jego propozycje orkiestrator pokazuje właścicielowi z numerami i linkami do źródeł. Do `data/*.json` wprowadza tylko pozycje zaakceptowane po numerach, sprawdza, czy pole „było” zgadza się z plikiem, i uruchamia testy. Brak odpowiedzi to brak zgody.
 
 ## 14. Wygląd i teksty bez szablonowości
 
