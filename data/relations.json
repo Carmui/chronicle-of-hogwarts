@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "dataset": "relations",
+    "is_sample": false,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": "hermione-granger--harry-potter",
+      "source_id": "hermione-granger",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--ron-weasley",
+      "source_id": "hermione-granger",
+      "target_id": "ron-weasley",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--ginny-weasley",
+      "source_id": "hermione-granger",
+      "target_id": "ginny-weasley",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--luna-lovegood",
+      "source_id": "hermione-granger",
+      "target_id": "luna-lovegood",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--neville-longbottom",
+      "source_id": "hermione-granger",
+      "target_id": "neville-longbottom",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--rubeus-hagrid",
+      "source_id": "hermione-granger",
+      "target_id": "rubeus-hagrid",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--viktor-krum",
+      "source_id": "hermione-granger",
+      "target_id": "viktor-krum",
+      "type": "friend",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "hermione-granger--draco-malfoy",
+      "source_id": "hermione-granger",
+      "target_id": "draco-malfoy",
+      "type": "conflict",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "severus-snape--hermione-granger",
+      "source_id": "severus-snape",
+      "target_id": "hermione-granger",
+      "type": "teacher",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "minerva-mcgonagall--hermione-granger",
+      "source_id": "minerva-mcgonagall",
+      "target_id": "hermione-granger",
+      "type": "teacher",
+      "strength": null,
+      "note": null,
+      "source": "do weryfikacji"
+    }
+  ]
+}

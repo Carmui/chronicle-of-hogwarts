@@ -49,12 +49,12 @@ Każda specyfikacja ma sekcję **Pliki**. Agent zmienia tylko pliki ze swojej li
 
 ### Tokeny
 
-| Klucz | Nazwa | `d` ciemny | `dd` najciemniejszy | `t` główny | `a` akcent | `c` kolor danych | Ikona |
-|---|---|---|---|---|---|---|---|
-| `gryffindor` | Gryffindor | `#651519` | `#3E0B0F` | `#A3262A` | `#E8B23A` | `#A3262A` | płomień |
-| `slytherin` | Slytherin | `#14493A` | `#0A2B22` | `#1F7A55` | `#CBD5D3` | `#1F7A55` | fale |
-| `ravenclaw` | Ravenclaw | `#1B3463` | `#0E1D3B` | `#2F5FA8` | `#D9A66C` | `#2F5FA8` | pióro |
-| `hufflepuff` | Hufflepuff | `#3D3224` | `#221B12` | `#8F6000` | `#F2C230` | `#C98A0A` | kiełek |
+| Klucz | Nazwa | `d` ciemny | `dd` najciemniejszy | `t` główny | `c` kolor danych | Ikona |
+|---|---|---|---|---|---|---|
+| `gryffindor` | Gryffindor | `#651519` | `#3E0B0F` | `#A3262A` | `#A3262A` | lew |
+| `slytherin` | Slytherin | `#14493A` | `#0A2B22` | `#1F7A55` | `#1F7A55` | wąż |
+| `ravenclaw` | Ravenclaw | `#1B3463` | `#0E1D3B` | `#2F5FA8` | `#2F5FA8` | orzeł |
+| `hufflepuff` | Hufflepuff | `#3D3224` | `#221B12` | `#8F6000` | `#C98A0A` | borsuk |
 
 Kolory wspólne (niezależne od motywu):
 
@@ -66,16 +66,17 @@ Kolory wspólne (niezależne od motywu):
 | `ink` | `#2B2622` | tekst główny |
 | `ink2` | `#5F564E` | tekst drugorzędny |
 | `on_dark` | `#F6EFDD` | tekst na `d` i `dd` |
+| `a` | `#FFFFFF` | akcent (księżyc, kreska aktywnej strony, obwódki, ozdoby), jednakowy w każdym motywie, tylko na `d`, `dd` i `t`; na jasnym tle zamiast niego `t` |
 | `wood` | `#A9814F` → `#8A6438` | półki (gradient) |
 | `neutral` | `#7A6F66` | osoba lub element spoza czterech domów |
 
 ### Reguły
 
-1. Motyw zmienia **tylko** elementy interfejsu: nagłówek, tytuły, przyciski, panele, ozdoby (tokeny `d`, `dd`, `t`, `a`).
+1. Motyw zmienia **tylko** elementy interfejsu: nagłówek, tytuły, przyciski, panele, ozdoby (tokeny `d`, `dd`, `t`).
 2. Kolor `c` należy do domu, nie do motywu. Fiolka Gryffindoru jest czerwona w każdym motywie. Kolor danych zawsze występuje razem z nazwą domu w tekście.
 3. Tekstu nie stawiamy na `#C98A0A` ani na `a`. Te kolory idą w kształty, a tekst obok ma kolor `ink`. Jedyny wyjątek: inicjały i pierwsze litery w kołach postaci w kolorze `c`. Ich kolor to token `on_c` domu: `#FFFFFF` dla Gryffindoru, Slytherinu i Ravenclawu, `ink` dla Hufflepuffu. Na `neutral` są białe.
 4. Aktywny dom żyje w `st.session_state["house"]`. **Zakaz `st.config.set_option` do zmiany wyglądu**, bo działa globalnie dla wszystkich sesji.
-5. `inject_css()` ustawia na `:root` zmienne `--km-d`, `--km-dd`, `--km-t`, `--km-a` oraz stałe `--km-bg`, `--km-card`, `--km-line`, `--km-ink`, `--km-ink2`, `--km-on-dark`. Komponenty v2 używają tych zmiennych, a nie wpisanych na sztywno kolorów motywu.
+5. `inject_css()` ustawia na `:root` zmienne `--km-d`, `--km-dd`, `--km-t` oraz stałe `--km-a`, `--km-bg`, `--km-card`, `--km-line`, `--km-ink`, `--km-ink2`, `--km-on-dark`. Komponenty v2 używają tych zmiennych, a nie wpisanych na sztywno kolorów motywu.
 6. Selektory `data-testid` (wnętrze Streamlita) i `.st-key-km_*` (nagłówek i elementy wspólne) są zdefiniowane jako stałe w `km/theme.py`, nigdzie indziej. Własne układy strona styluje w swoim pliku `views/*.py`, tylko przez `.st-key-<prefiks>*` z prefiksem strony: `ho_` (Strona główna), `ch_` (Postacie), `sp_` (Zaklęcia), `ma_` (Mapa), `qu_` (Tiara). Ten sam prefiks mają klucze widżetów strony (§7).
 
 ### Kontrast (sprawdzany testem)
@@ -87,12 +88,12 @@ Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests
 - Tytuły: **Gelasio 700**. Treść: **Inter 400/500/600**. Pliki w `static/fonts/` z polskimi znakami, z dołączonymi licencjami OFL.
 - Rozmiary: H1 44 px, H2 22–27 px, treść 15–16 px, opis najmniejszy 12,5 px. Nic mniejszego.
 - Promienie: karty 16–20 px, przyciski 10 px, plakietki filtrów 999 px (pigułka).
-- Ikony: własne liniowe SVG w `static/icons/`, `viewBox="0 0 24 24"`, `stroke-width="1.8"`, `fill="none"`, `stroke="currentColor"`. Minimalny zestaw: `moon`, `flame`, `waves`, `feather`, `sprout`, `search`, `book`, `door`, `link`, `close`, `arrow-up`, `arrow-down`, `download`.
+- Ikony: własne liniowe SVG w `static/icons/`, `viewBox="0 0 24 24"`, `stroke-width="1.8"`, `fill="none"`, `stroke="currentColor"`. Ikony domów i `moon` mogą mieć też pełne kształty (`fill="currentColor"`), bo sama linia jest w małym rozmiarze nieczytelna. Minimalny zestaw: `moon`, `lion`, `snake`, `eagle`, `badger`, `search`, `book`, `door`, `link`, `close`, `arrow-up`, `arrow-down`, `download`.
 
 ## 6. Układ i rozmiary
 
 - Projekt bazowy: okno 1600×1000. Nagłówek 76 px. Poziome marginesy treści 40 px.
-- Od 1280 px w górę: brak poziomego przewijania (sprawdzane zrzutem: `document.documentElement.scrollWidth <= innerWidth`).
+- Od 1280 px w górę: brak poziomego przewijania (mierzone funkcją `scroll_width(page)` z `tools/screenshot.py`; `document.documentElement.scrollWidth` w Streamlicie niczego nie wykrywa, bo treść przewija się w wewnętrznym elemencie).
 - Poniżej 900 px kolumny układają się jedna pod drugą.
 - Przewijanie w pionie jest dozwolone.
 
@@ -130,7 +131,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 
 ## 10. Dostępność
 
-- Każdy klikalny element w komponencie to `<button>` (albo `<a>` przy nawigacji) z `aria-label`, obsługą klawiatury i widocznym fokusem: obrys 2 px w kolorze `t` z odstępem 2 px.
+- Każdy klikalny element w komponencie to `<button>` (albo `<a>` przy nawigacji) z `aria-label`, obsługą klawiatury i widocznym fokusem: obrys 2 px w kolorze `t` z odstępem 2 px. Na ciemnym tle (`d`, `dd`) obrys ma kolor `on_dark`. Wyjątek: okrągłe przyciski domów w nagłówku mają odstęp 5 px, żeby obrys nie zlewał się z obwódką aktywnego domu.
 - Elementy graficzne z danymi mają tekstową alternatywę (`aria-label` albo ukryta tabela lub lista).
 - Informacja nie może być przekazana wyłącznie kolorem: zawsze jest też tekst, kształt albo styl linii.
 - Przy `prefers-reduced-motion: reduce` wszystkie animacje i przejścia są wyłączone.
@@ -144,7 +145,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 ## 12. Definicja ukończenia (każde zadanie)
 
 1. `streamlit run app.py` startuje bez błędów i ostrzeżeń w konsoli.
-2. Przechodzą testy agenta i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_ui.py`, `test_app.py`). Testy innych stron mogą w trakcie pracy równoległej chwilowo nie przechodzić; pełny `pytest` jest warunkiem rundy integracyjnej, którą prowadzi orkiestrator.
+2. Przechodzą testy agenta i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_ui.py`, `test_app.py`). Testy innych stron mogą w trakcie pracy równoległej chwilowo nie przechodzić; pełny `pytest` jest warunkiem rundy integracyjnej, którą prowadzi orkiestrator. Gdy test fundamentu nie przechodzi z powodu cudzego pliku lub cudzej strony, agent uruchamia go ponownie po chwili. Jeśli błąd się powtarza, opisuje go w raporcie i pracuje dalej. Cudzych plików nie poprawia i nie zgłasza z tego powodu statusu `przerwane`.
 3. Strona jest obejrzana na zrzutach w 4 motywach przy 1280 i 1600 px.
 4. Interakcje ze specyfikacji są sprawdzone w przeglądarce (Playwright), nie tylko w kodzie.
 5. Wszystkie kryteria odbioru ze specyfikacji są odhaczone albo opisane jako niespełnione.

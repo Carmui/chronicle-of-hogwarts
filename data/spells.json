@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "dataset": "spells",
+    "is_sample": true,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": "accio",
+      "name": "Accio",
+      "category": null,
+      "effect_short": "przywołuje przedmioty",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "alohomora",
+      "name": "Alohomora",
+      "category": null,
+      "effect_short": "otwiera zamki",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "expecto-patronum",
+      "name": "Expecto Patronum",
+      "category": null,
+      "effect_short": "wyczarowuje patronusa",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "expelliarmus",
+      "name": "Expelliarmus",
+      "category": null,
+      "effect_short": "rozbraja przeciwnika",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "lumos",
+      "name": "Lumos",
+      "category": null,
+      "effect_short": "zapala światło",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "obliviate",
+      "name": "Obliviate",
+      "category": null,
+      "effect_short": "wymazuje wspomnienia",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "protego",
+      "name": "Protego",
+      "category": null,
+      "effect_short": "tworzy tarczę",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "wingardium-leviosa",
+      "name": "Wingardium Leviosa",
+      "category": null,
+      "effect_short": "unosi przedmioty",
+      "description": null,
+      "wand_path": null,
+      "uses_by_volume": [],
+      "cast_by": [],
+      "source": "do weryfikacji"
+    }
+  ]
+}

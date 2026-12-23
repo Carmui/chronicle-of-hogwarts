@@ -24,7 +24,7 @@ Przy 1280 px prawa część ma 420 px. Poniżej 900 px przechodzi pod mapę.
 - Obrys z `load_geo()`, punkty przez `km.geo.project()`. Python liczy współrzędne, JS tylko rysuje.
 - Miejsce **na trasie**: koło 26 px w kolorze `dd` z numerem przystanku (biały, 600, 14 px).
 - Miejsce **poza trasą**: puste koło 26 px, obrys 2,5 px `dd`, tło `card`.
-- Miejsce **wybrane**: dodatkowo poświata (koło 56 px w kolorze `a`, przezroczystość 45%) pod punktem.
+- Miejsce **wybrane**: dodatkowo poświata (koło 56 px w kolorze `t`, przezroczystość 25%) pod punktem.
 - Trasa: kreskowana linia 3 px w kolorze `t` (wzór `10 8`) łącząca przystanki w kolejności.
 - Etykiety: Inter 600, 16 px, `ink`, z jasną obwódką tekstu (`paint-order: stroke`, 4 px, kolor lądu), po stronie `label_side`, przesunięte o `label_dy`.
 - Filtr części filmu przygasza do 30% miejsca, których `films` nie zawiera wybranej części. Trasa się nie zmienia.

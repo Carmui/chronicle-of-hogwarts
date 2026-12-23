@@ -59,7 +59,7 @@ Wymagany rekord `hermione-granger` (patrz `03`).
 ### `relations.json` (właściciel: 03)
 | Pole | Typ | Uwagi |
 |---|---|---|
-| `id` | slug | np. `hermione-granger--draco-malfoy` |
+| `id` | dwa slugi połączone `--` | `<source_id>--<target_id>`, np. `hermione-granger--draco-malfoy` |
 | `source_id` | id postaci | przy `teacher` to nauczyciel |
 | `target_id` | id postaci | |
 | `type` | `friend` \| `conflict` \| `teacher` | |
@@ -144,6 +144,10 @@ Sprawdzane reguły:
 5. Klucze domów, numery tomów, typy relacji, kategorie i cechy należą do dozwolonych zbiorów.
 6. Reguły szczególne: 7 liczb w `uses_by_volume`; para relacji raz; 4 domy w `houses`; 7 pytań i 4 różne cechy główne w każdym pytaniu; `secondary != primary`; `color` jako `#RRGGBB`.
 7. `source` niepuste.
+
+**Puste pola w danych startowych.** Rekord z `source` równym `"do weryfikacji"` może nie mieć wartości w polach: `characters.volumes`; `relations.strength`, `note`; `spells.category`, `description`, `wand_path`, `uses_by_volume`; `potions.effect`, `appearance`, `color`; `places.fact`. Brak zapisuje się jako `[]` w polach listowych i `null` w pozostałych. To wyjątek tymczasowy:
+- właściciel zbioru (02–06) uzupełnia te pola i sprawdza to testem swojej strony;
+- w kroku 7 (integracja) wyjątek znika z `km/data.py` i z tego pliku.
 
 Minimalne liczności z tabel powyżej (np. 25 postaci, 20 zaklęć) **nie są** regułą walidacji `km/data.py`, bo zalążki z `01` są mniejsze. Sprawdzają je testy stron właścicieli zbiorów (np. `tests/test_characters.py`).
 

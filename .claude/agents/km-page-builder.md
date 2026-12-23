@@ -73,4 +73,4 @@ Dokładnie trzy linie:
 Kryteria statusu:
 - `gotowe`: spełnione wszystkie punkty listy „Zanim zgłosisz `gotowe`” i brak próśb o zmiany w cudzych plikach.
 - `gotowe z uwagami`: aplikacja startuje i Twoje testy przechodzą, ale są odstępstwa, prośby o zmiany w cudzych plikach albo nieodhaczone kryteria.
-- `przerwane`: blokada (brak danych wejściowych, sprzeczna spec, potrzebna nowa zależność, testy fundamentu nie przechodzą). Powód jest w raporcie.
+- `przerwane`: blokada (brak danych wejściowych, sprzeczna spec, potrzebna nowa zależność, testy fundamentu nie przechodzą z powodu samego fundamentu). Powód jest w raporcie.

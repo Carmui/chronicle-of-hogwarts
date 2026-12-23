@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "dataset": "potions",
+    "is_sample": false,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": "eliksir-wielosokowy",
+      "name": "Eliksir Wielosokowy",
+      "effect": null,
+      "appearance": null,
+      "ingredients": [],
+      "volumes": [],
+      "bottle": "cone",
+      "color": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "felix-felicis",
+      "name": "Felix Felicis",
+      "effect": null,
+      "appearance": null,
+      "ingredients": [],
+      "volumes": [],
+      "bottle": "round",
+      "color": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "amortencja",
+      "name": "Amortencja",
+      "effect": null,
+      "appearance": null,
+      "ingredients": [],
+      "volumes": [],
+      "bottle": "square",
+      "color": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "veritaserum",
+      "name": "Veritaserum",
+      "effect": null,
+      "appearance": null,
+      "ingredients": [],
+      "volumes": [],
+      "bottle": "round",
+      "color": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "wywar-tojadowy",
+      "name": "Wywar Tojadowy",
+      "effect": null,
+      "appearance": null,
+      "ingredients": [],
+      "volumes": [],
+      "bottle": "cone",
+      "color": null,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "wywar-zywej-smierci",
+      "name": "Wywar Żywej Śmierci",
+      "effect": null,
+      "appearance": null,
+      "ingredients": [],
+      "volumes": [],
+      "bottle": "square",
+      "color": null,
+      "source": "do weryfikacji"
+    }
+  ]
+}

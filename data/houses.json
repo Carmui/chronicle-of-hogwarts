@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "dataset": "houses",
+    "is_sample": true,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": "ravenclaw",
+      "points": 431,
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "gryffindor",
+      "points": 412,
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "slytherin",
+      "points": 388,
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "hufflepuff",
+      "points": 365,
+      "source": "opracowanie własne"
+    }
+  ]
+}

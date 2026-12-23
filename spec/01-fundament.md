@@ -17,8 +17,8 @@ Działająca aplikacja z pięcioma pustymi stronami, wspólnym nagłówkiem, prz
 Pasek na całą szerokość okna, wysokość **76 px**, tło `dd`, bez cienia. Elementy w jednym rzędzie, wyśrodkowane w pionie, poziome marginesy 40 px:
 
 1. **Logo:** ikona `moon` 26 px w kolorze `a`, obok „Chronicle of Hogwarts” (Gelasio 700, 24 px, `on_dark`, bez zawijania). Kliknięcie prowadzi na stronę główną.
-2. **Menu:** 5 linków (Inter 500, 15 px, `on_dark` z przezroczystością 80%; aktywny 100%), odstęp 34 px. Aktywny link ma przy dolnej krawędzi paska kreskę **3 px** w kolorze `a` na pełną szerokość linku z wewnętrznym marginesem 22 px.
-3. **Przełącznik motywu** (wyrównany do prawej): tekst „Motyw: **<Nazwa domu>**” (15 px, `on_dark`), potem 4 okrągłe przyciski **38 px** z tłem `c` danego domu i ikoną 20 px w kolorze `on_c` tego domu (`zasady.md` §4), odstęp 8 px. Przycisk aktywnego domu ma obwódkę 2 px w kolorze `a` z odstępem 2 px. Każdy przycisk ma `aria-label="Motyw: <Nazwa domu>"` i `aria-pressed`.
+2. **Menu:** 5 linków (Inter 500, 15 px, `on_dark` z przezroczystością 80%; aktywny 100%), odstęp 34 px. Aktywny link ma pod tekstem kreskę **3 px** w kolorze `a` o szerokości tekstu linku, 14 px nad dolną krawędzią paska, a poniżej 900 px 4 px nad dolną krawędzią linku (na samej krawędzi biel zlewa się z tłem strony).
+3. **Przełącznik motywu** (wyrównany do prawej): tekst „Motyw: **<Nazwa domu>**” (15 px, `on_dark`), potem 4 okrągłe przyciski **38 px** z tłem `c` danego domu i ikoną 26 px w kolorze `on_c` tego domu (`zasady.md` §4), odstęp 8 px. Przycisk aktywnego domu ma obwódkę 2 px w kolorze `a` z odstępem 2 px. Każdy przycisk ma `aria-label="Motyw: <Nazwa domu>"` i `aria-pressed`.
 
 Przy 1280 px cały nagłówek mieści się w jednym rzędzie bez zawijania. Poniżej 1440 px: nazwa w logo ma 20 px, odstęp między linkami menu 22 px, a tekst „Motyw: …” jest ukryty wizualnie (zostaje dla czytników ekranu). Poniżej 900 px menu i przełącznik motywu przechodzą do drugiego rzędu.
 

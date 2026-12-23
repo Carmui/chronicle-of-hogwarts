@@ -1,0 +1,30 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+# Bez statystyk Streamlita: aplikacja nie łączy się z internetem.
+gatherUsageStats = false
+
+[theme]
+base = "light"
+# Neutralny kolor zapasowy (ink2). Kolory motywu domu ustawia km/theme.py.
+primaryColor = "#5F564E"
+backgroundColor = "#F8F2E4"
+textColor = "#2B2622"
+font = "Inter, sans-serif"
+headingFont = "Gelasio, serif"
+
+[[theme.fontFaces]]
+family = "Gelasio"
+url = "app/static/fonts/Gelasio-Variable.ttf"
+weight = "400 700"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-Variable.ttf"
+weight = "400 600"
+style = "normal"

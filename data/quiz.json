@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "dataset": "quiz",
+    "is_sample": false,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": "uchylone-drzwi",
+      "text": "Nocą na korytarzu widzisz uchylone drzwi, których wczoraj tu nie było. Co robisz?",
+      "answers": [
+        {
+          "id": "wchodze",
+          "text": "Wchodzę od razu, zanim znikną",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "biblioteka",
+          "text": "Najpierw szukam o nich wzmianki w bibliotece",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "przyjaciele",
+          "text": "Budzę przyjaciół, pójdziemy razem",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "zapamietuje",
+          "text": "Zapamiętuję miejsce i nikomu nie mówię",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "pytanie-2",
+      "text": "Pytanie do napisania (2)",
+      "answers": [
+        {
+          "id": "odpowiedz-1",
+          "text": "Odpowiedź do napisania (1)",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Odpowiedź do napisania (2)",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Odpowiedź do napisania (3)",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-4",
+          "text": "Odpowiedź do napisania (4)",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "pytanie-3",
+      "text": "Pytanie do napisania (3)",
+      "answers": [
+        {
+          "id": "odpowiedz-1",
+          "text": "Odpowiedź do napisania (1)",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Odpowiedź do napisania (2)",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Odpowiedź do napisania (3)",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-4",
+          "text": "Odpowiedź do napisania (4)",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "pytanie-4",
+      "text": "Pytanie do napisania (4)",
+      "answers": [
+        {
+          "id": "odpowiedz-1",
+          "text": "Odpowiedź do napisania (1)",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Odpowiedź do napisania (2)",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Odpowiedź do napisania (3)",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-4",
+          "text": "Odpowiedź do napisania (4)",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "pytanie-5",
+      "text": "Pytanie do napisania (5)",
+      "answers": [
+        {
+          "id": "odpowiedz-1",
+          "text": "Odpowiedź do napisania (1)",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Odpowiedź do napisania (2)",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Odpowiedź do napisania (3)",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-4",
+          "text": "Odpowiedź do napisania (4)",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "pytanie-6",
+      "text": "Pytanie do napisania (6)",
+      "answers": [
+        {
+          "id": "odpowiedz-1",
+          "text": "Odpowiedź do napisania (1)",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Odpowiedź do napisania (2)",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Odpowiedź do napisania (3)",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-4",
+          "text": "Odpowiedź do napisania (4)",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "pytanie-7",
+      "text": "Pytanie do napisania (7)",
+      "answers": [
+        {
+          "id": "odpowiedz-1",
+          "text": "Odpowiedź do napisania (1)",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Odpowiedź do napisania (2)",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Odpowiedź do napisania (3)",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": null
+        },
+        {
+          "id": "odpowiedz-4",
+          "text": "Odpowiedź do napisania (4)",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": null
+        }
+      ],
+      "source": "opracowanie własne"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ Przy 1280 px, gdy brakuje miejsca, spis przechodzi pod księgę.
 - Kategoria (Inter 500, 15 px, kolor `t`), np. „Zaklęcie obronne”.
 - Nazwa (Gelasio 700, 34 px, kolor `d`).
 - `description` (16 px, `ink`, interlinia 1,5).
-- H3 „Ruch różdżki” (Gelasio 700, 20 px, kolor `d`) i rysunek: `wand_path` jako kropkowana linia (kropki 4 px co 10 px, kolor `t`), punkt startowy jako koło 10 px z podpisem „start”, koniec jako czteroramienna gwiazdka w kolorze `a`. Podpis 12,5 px `ink2`: „Rysunek poglądowy”.
+- H3 „Ruch różdżki” (Gelasio 700, 20 px, kolor `d`) i rysunek: `wand_path` jako kropkowana linia (kropki 4 px co 10 px, kolor `t`), punkt startowy jako koło 10 px z podpisem „start”, koniec jako czteroramienna gwiazdka w kolorze `t`. Podpis 12,5 px `ink2`: „Rysunek poglądowy”.
 
 **Prawa strona, zaklęcie:**
 - H3 „Użycia w kolejnych tomach”.

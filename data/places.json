@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "dataset": "places",
+    "is_sample": false,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": "londyn",
+      "name": "Londyn",
+      "lat": 51.532,
+      "lon": -0.124,
+      "role": "dworzec King's Cross",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 1,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "oksford",
+      "name": "Oksford",
+      "lat": 51.75,
+      "lon": -1.256,
+      "role": "wielkie schody",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 2,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "lacock",
+      "name": "Lacock",
+      "lat": 51.4147,
+      "lon": -2.117,
+      "role": "sale lekcyjne",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 3,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "gloucester",
+      "name": "Gloucester",
+      "lat": 51.8675,
+      "lon": -2.2466,
+      "role": "szkolne korytarze",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 4,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "malham-cove",
+      "name": "Malham Cove",
+      "lat": 54.073,
+      "lon": -2.158,
+      "role": "wapienny klif",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 5,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "goathland",
+      "name": "Goathland",
+      "lat": 54.4008,
+      "lon": -0.712,
+      "role": "stacja w wiosce",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 6,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "durham",
+      "name": "Durham",
+      "lat": 54.7734,
+      "lon": -1.5762,
+      "role": "krużganki szkoły",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 7,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "alnwick",
+      "name": "Alnwick",
+      "lat": 55.4156,
+      "lon": -1.706,
+      "role": "lekcje latania",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 8,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "glenfinnan",
+      "name": "Glenfinnan",
+      "lat": 56.8762,
+      "lon": -5.4316,
+      "role": "wiadukt kolejowy",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": 9,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "freshwater-west",
+      "name": "Freshwater West",
+      "lat": 51.66,
+      "lon": -5.06,
+      "role": "plaża i domek",
+      "fact": null,
+      "films": [],
+      "label_side": "right",
+      "label_dy": 0,
+      "route_order": null,
+      "source": "do weryfikacji"
+    }
+  ]
+}

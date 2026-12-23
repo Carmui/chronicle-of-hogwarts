@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "dataset": "volumes",
+    "is_sample": false,
+    "updated": "2026-12-23"
+  },
+  "items": [
+    {
+      "id": 1,
+      "title": "Harry Potter i Kamień Filozoficzny",
+      "short_title": "Kamień Filozoficzny",
+      "chapters": 17,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": 2,
+      "title": "Harry Potter i Komnata Tajemnic",
+      "short_title": "Komnata Tajemnic",
+      "chapters": 18,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": 3,
+      "title": "Harry Potter i Więzień Azkabanu",
+      "short_title": "Więzień Azkabanu",
+      "chapters": 22,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": 4,
+      "title": "Harry Potter i Czara Ognia",
+      "short_title": "Czara Ognia",
+      "chapters": 37,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": 5,
+      "title": "Harry Potter i Zakon Feniksa",
+      "short_title": "Zakon Feniksa",
+      "chapters": 38,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": 6,
+      "title": "Harry Potter i Książę Półkrwi",
+      "short_title": "Książę Półkrwi",
+      "chapters": 30,
+      "source": "do weryfikacji"
+    },
+    {
+      "id": 7,
+      "title": "Harry Potter i Insygnia Śmierci",
+      "short_title": "Insygnia Śmierci",
+      "chapters": 36,
+      "source": "do weryfikacji"
+    }
+  ]
+}

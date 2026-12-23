@@ -40,7 +40,7 @@ Wygląd grzbietu:
 - Podwójne cienkie linie w kolorze `a` przy górze i przy dole grzbietu.
 - `short_title` pionowo (od dołu do góry), Gelasio 700, `on_dark`, w dwóch wierszach, gdy ma dwa słowa.
 - Liczba rozdziałów na dole grzbietu, Gelasio 700, 20 px, kolor `a`.
-- Na prawym końcu półki: świeca z płomieniem w kolorze `a` i mała fiolka z płynem w kolorze `t`. Obie są dekoracją, `aria-hidden`.
+- Na prawym końcu półki: świeca z płomieniem `#E8B23A` i mała fiolka z płynem w kolorze `t`. Obie są dekoracją, `aria-hidden`.
 
 Zachowanie:
 - Najechanie lub fokus wysuwa książkę o 6 px w górę (przejście 150 ms).
