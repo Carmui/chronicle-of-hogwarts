@@ -14,7 +14,6 @@ from km.theme import (
     HOUSES,
     SEL_ALERT,
     SEL_APP,
-    SEL_FOOTER,
     SEL_HEADER,
     SEL_LINK,
     SEL_LOGO,
@@ -99,7 +98,7 @@ def test_set_house_ignores_unknown_key():
     assert at.text[0].value == "slytherin"
 
 
-def test_footer_is_drawn_after_st_stop(monkeypatch):
+def test_sync_aria_runs_after_st_stop(monkeypatch):
     def stop(*args):
         import streamlit as st
 
@@ -109,7 +108,6 @@ def test_footer_is_drawn_after_st_stop(monkeypatch):
     at = _app().run()
     assert not at.exception
     assert not any("<h1>" in element.proto.body for element in at.html)
-    assert any("Nieoficjalny projekt fanowski" in element.proto.body for element in at.html)
     assert len(at.get("bidi_component")) == 1  # sync_aria()
 
 
@@ -175,7 +173,6 @@ def test_direct_address(open_app, name):
     assert page.locator(f"{SEL_NAV_ACTIVE} a").inner_text() == title
     assert page.locator(f"{SEL_MENU} a[aria-current=page]").count() == 1
     assert page.locator(f"{SEL_PAGE} h1").count() == 1
-    assert "Nieoficjalny projekt fanowski" in page.locator(SEL_FOOTER).inner_text()
 
 
 def test_menu_opens_every_page_and_keeps_house(open_app):
@@ -528,22 +525,21 @@ def test_screenshot_covers_scrolled_content_and_detects_overflow(browser, tmp_pa
     script = tmp_path / "large_app.py"
     script.write_text(
         "import streamlit as st\n"
-        "from km import theme, ui\n"
+        "from km import theme\n"
         "theme.inject_css()\n"
-        "st.html('<div style=\"width:2000px;height:3000px\">Duża</div>')\n"
-        "ui.footer()\n",
+        "st.html('<div style=\"width:2000px;height:3000px\">Duża</div>')\n",
         encoding="utf-8",
     )
     target = tmp_path / "large.png"
     with serve(script) as url, browser.new_context(viewport={"width": 1280, "height": 1000}) as context:
         page = context.new_page()
         page.goto(url)
-        page.wait_for_selector(SEL_FOOTER)
+        page.wait_for_selector("text=Duża")
         wait_ready(page)
         assert scroll_width(page) >= 2000
         screenshot_full(page, target)
     height = int.from_bytes(target.read_bytes()[20:24])  # nagłówek IHDR pliku PNG
-    assert height > 3000
+    assert height >= 3000
 
 
 def test_screenshot_tool_reports_missing_files(tmp_path):

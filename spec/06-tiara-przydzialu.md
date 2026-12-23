@@ -15,7 +15,7 @@ Wszystkie trzy ekrany mają H1 „Tiara Przydziału” (kolor `t`).
 ## Ekran 1: start
 
 - Opis: „Siedem pytań, cztery domy i jedna Tiara, która nie lubi się mylić.” oraz „Zajmie to około dwóch minut.”
-- Karta (`card`, promień 20 px) z ikonami czterech domów w rzędzie i przyciskiem głównym „Zaczynamy”.
+- Karta (`card`, promień 20 px) z czterema domami w rzędzie (koło 88 px w kolorze `c` z ikoną w kolorze `on_c`, jak przyciski motywu w nagłówku, pod nim nazwa domu 600, 16 px) i przyciskiem głównym „Zaczynamy”.
 - Jeśli quiz jest w toku (`answers` niepuste i `done` fałszywe): przyciski „Wróć do pytania N” (główny) i „Zacznij od nowa” (drugorzędny).
 - Jeśli quiz jest zakończony: od razu ekran wyniku.
 
@@ -32,14 +32,14 @@ Układ (1600 px): opis pod H1 „Odpowiadaj szczerze. Tiara i tak wie swoje.”,
 
 **Prawa kolumna:**
 - Karta „Twój profil do tej pory”: wykres radarowy (Plotly `scatterpolar`), osie w kolejności zegarowej od góry: Odwaga, Wiedza, Lojalność, Ambicja. Skala 0–1, 3 pierścienie siatki w kolorze `line`, wypełnienie `t` z przezroczystością 20%, linia i punkty `t`. Bez legendy i paska narzędzi. Przed pierwszą odpowiedzią: pusty radar z napisem „Odpowiedz na pierwsze pytanie”.
-- Pod nią ciemna karta (gradient `d` → `dd`): H2 „Tiara się waha…” (`on_dark`), tekst „Po ostatnim pytaniu zobaczysz swój dom, opis dopasowania i nowy motyw całej strony.”, cztery kwadraty 52 px (tło `on_dark` z przezroczystością 8%, promień 10 px) z ikonami domów w kolorze `a`.
+- Pod nią ciemna karta (gradient `d` → `dd`): H2 „Tiara się waha…” (`on_dark`), tekst „Po ostatnim pytaniu zobaczysz swój dom, opis dopasowania i nowy motyw całej strony.”, cztery koła domów 52 px, takie same jak na ekranie startowym, bez podpisów.
 
 **Komponent kart odpowiedzi (v2):** karty to `<button role="radio">` w `role="radiogroup"`; strzałki przenoszą wybór, Enter/Spacja zatwierdza, `aria-checked` odzwierciedla stan.
 
 ## Ekran 3: wynik
 
 - Napięcie: ok. 1,5 s z napisem „Tiara się zastanawia…” i delikatną animacją ikon domów. Przy `prefers-reduced-motion` pomijane. Pokazywane tylko raz, przy pierwszym wejściu na wynik.
-- Nazwa domu (Gelasio 700, 44 px, kolor `t` nowego motywu), ikona domu 64 px, 2–3 zdania o dopasowaniu własnymi słowami (osobny tekst dla każdego domu, w `km/quiz_logic.py`).
+- Nazwa domu (Gelasio 700, 44 px, kolor `t` nowego motywu), ikona domu 64 px, trzy zdania o dopasowaniu własnymi słowami (osobny tekst dla każdego domu, w `km/quiz_logic.py`) w trzech kolumnach z podpisami „Odruch”, „Działanie”, „Dom”; nad każdą kreska 2 px w kolorze `t`, poniżej 900 px jedna pod drugą.
 - Procent dopasowania do wszystkich czterech domów: poziome paski w kolorze `c` domu z nazwą i procentem, malejąco.
 - Końcowy radar (jak wyżej).
 - **Motyw zmienia się od razu** na ekranie wyniku przez `set_house()`, a nie w trakcie pytań.

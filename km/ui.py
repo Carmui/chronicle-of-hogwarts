@@ -107,12 +107,6 @@ def page_header(title: str, subtitle: str) -> None:
     st.html(f'<div class="km-page-header"><h1>{escape(title)}</h1><p>{text}</p></div>')
 
 
-def footer() -> None:
-    """Stopka każdej strony. Rysuje ją `app.py`, strony jej nie wołają."""
-    with st.container(key="km_footer"):
-        st.html('<p class="km-footer">Nieoficjalny projekt fanowski, niezwiązany z właścicielami marki.</p>')
-
-
 def sample_text(meta: dict, detail: str = "") -> str:
     """Tekst podpisu pod wykresem, pusty, gdy nie ma czego podpisać.
 

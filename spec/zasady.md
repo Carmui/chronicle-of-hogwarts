@@ -27,7 +27,7 @@ Pięć stron:
 ## 3. Struktura i własność plików
 
 ```
-app.py                       konfiguracja strony, stan domyślny, motyw, nagłówek, nawigacja, stopka
+app.py                       konfiguracja strony, stan domyślny, motyw, nagłówek, nawigacja
 km/theme.py                  HOUSES, tokeny, get_house(), set_house(), inject_css(), selektory data-testid
 km/data.py                   wczytywanie, walidacja, st.cache_data, DataError
 km/ui.py                     elementy wspólne stron i pomocnicze funkcje tekstu (lista w 01)
@@ -127,7 +127,6 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 
 - Nie używamy herbów, logotypów, kadrów, zdjęć ani wizerunków aktorów, filmowych krojów pisma ani cytatów z książek.
 - Wszystkie grafiki rysujemy od zera w SVG. Portrety postaci zastępują inicjały.
-- Na dole każdej strony jest dyskretna stopka (12,5 px, `ink2`): „Nieoficjalny projekt fanowski, niezwiązany z właścicielami marki.”
 
 ## 10. Dostępność
 

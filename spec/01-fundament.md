@@ -54,7 +54,7 @@ nav.run()
 Strony 02–06 powstają równolegle, więc wszystko, czego używa więcej niż jedna strona, powstaje tutaj. Każda funkcja ma krótki opis użycia w docstringu.
 
 `km/ui.py`:
-- `page_header(title, subtitle)`, `footer()`, `sample_note(meta)` („Dane przykładowe” tylko przy `is_sample: true`), `icon(name, size, color)`;
+- `page_header(title, subtitle)`, `sample_note(meta)` („Dane przykładowe” tylko przy `is_sample: true`), `icon(name, size, color)`;
 - `filter_pills(...)`: pigułki filtrów z opcjonalną kropką koloru (Postacie, Zaklęcia, Mapa), wygląd według `03`;
 - `active_filter(...)`: plakietka aktywnego filtra z przyciskiem zdjęcia (Strona główna, Postacie, Zaklęcia);
 - `empty_state(text, button)`: pusty stan z opcjonalnym przyciskiem;
@@ -85,7 +85,7 @@ Czyste funkcje bez Streamlita, w tym samym pliku:
 
 ## Szkielety stron
 
-Każdy plik `views/*.py` wywołuje `km.ui.page_header(title, subtitle)` i nic więcej. Stopkę rysuje `app.py` po `nav.run()`.
+Każdy plik `views/*.py` wywołuje `km.ui.page_header(title, subtitle)` i nic więcej.
 
 ## `tools/screenshot.py`
 

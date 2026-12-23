@@ -26,7 +26,7 @@ from playwright.sync_api import Error, Page, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from km.theme import HOUSES, SEL_APP, SEL_FOOTER, SEL_SCROLLER  # noqa: E402
+from km.theme import HOUSES, SEL_APP, SEL_PAGE, SEL_SCROLLER  # noqa: E402
 
 PAGES = ("home", "postacie", "zaklecia", "mapa", "tiara")
 WIDTHS = (1280, 1600)
@@ -84,12 +84,12 @@ def wait_ready(page: Page) -> None:
 def open_page(page: Page, url: str, name: str = "home", house: str | None = None) -> None:
     """Otwiera stronę aplikacji i czeka na koniec rysowania.
 
-    Stopka powstaje przed treścią strony, więc o końcu decyduje `wait_ready`.
+    Kontener strony pojawia się przed końcem przebiegu, więc o końcu decyduje `wait_ready`.
     """
     path = "" if name == "home" else name
     query = f"?dom={house}" if house else ""
     page.goto(f"{url.rstrip('/')}/{path}{query}")
-    page.wait_for_selector(SEL_FOOTER)
+    page.wait_for_selector(SEL_PAGE)
     wait_ready(page)
 
 

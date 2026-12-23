@@ -1,4 +1,4 @@
-"""Chronicle of Hogwarts: stan domyślny, motyw, nagłówek, nawigacja i stopka."""
+"""Chronicle of Hogwarts: stan domyślny, motyw, nagłówek i nawigacja."""
 
 from pathlib import Path
 
@@ -75,8 +75,6 @@ inject_css()
 header(pages, page)
 content = st.container(key="km_page")
 # Przed treścią strony, bo st.stop() na stronie kończy też ten skrypt.
-# Miejsce na ekranie wyznacza kontener powyżej, więc stopka jest pod treścią.
-ui.footer()
 ui.sync_aria(page.url_path)
 with content:
     try:

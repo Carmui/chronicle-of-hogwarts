@@ -57,7 +57,7 @@ Po sprawdzeniu zamykasz proces, który sam uruchomiłeś (po jego id). Innych pr
 - [ ] Zrzuty w 4 motywach przy 1280 i 1600 px są świeże i każdy jest obejrzany.
 - [ ] Każde kryterium odbioru ze specyfikacji ma w raporcie wynik: spełnione, niespełnione albo niesprawdzone z powodem.
 - [ ] Każda interakcja ze specyfikacji jest wykonana w przeglądarce, także klawiaturą.
-- [ ] Sprawdzone są zasady wspólne: kolory domów i motywu (`spec/zasady.md` §4), rozmiary tekstu (§5), brak poziomego przewijania (§6), widoczny fokus (§10), stopka (§9).
+- [ ] Sprawdzone są zasady wspólne: kolory domów i motywu (`spec/zasady.md` §4), rozmiary tekstu (§5), brak poziomego przewijania (§6) i widoczny fokus (§10).
 - [ ] Konsola serwera i przeglądarki jest sprawdzona pod kątem błędów i ostrzeżeń.
 - [ ] Każdy błąd jest powtórzony i ma komplet pól.
 - [ ] Nie ma żadnego błędu do poprawy. Jeśli jest choć jeden, status to `gotowe z uwagami`.

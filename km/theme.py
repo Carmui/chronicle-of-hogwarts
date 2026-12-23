@@ -95,7 +95,6 @@ SEL_NAV_ACTIVE = ".st-key-km_nav_active"
 SEL_THEME = ".st-key-km_theme"
 SEL_HOUSE_BUTTON = '[class*="st-key-km_house_"]'
 SEL_PAGE = ".st-key-km_page"
-SEL_FOOTER = ".st-key-km_footer"
 SEL_A11Y = ".st-key-km_a11y"
 SEL_PILLS = '[class*="st-key-km_pills_"]'
 SEL_PILL = '[class*="st-key-km_pill_"]'
@@ -192,15 +191,12 @@ def _base_css() -> str:
 {SEL_APP} {SEL_SKIP}:focus-visible {{ outline-color: var(--km-on-dark) !important; }}
 {SEL_SKIP}::after {{ content: "{SKIP_LABEL}"; font-size: 15px; }}
 {SEL_MAIN} {{ padding: 0; max-width: none; }}
-{SEL_BLOCK}:has(> {SEL_LAYOUT} > {SEL_FOOTER}) {{ gap: 0; min-height: 100vh; }}
+{SEL_BLOCK}:has(> {SEL_LAYOUT} > {SEL_PAGE}) {{ gap: 0; min-height: 100vh; }}
 {SEL_PAGE} {{ padding: var(--km-page-top) var(--km-gutter) var(--km-gutter); }}
 {SEL_PAGE}:focus-visible {{ outline: 2px solid var(--km-t); outline-offset: -4px; }}
-{SEL_LAYOUT}:has(> {SEL_FOOTER}) {{ margin-top: auto; }}
-{SEL_FOOTER} {{ padding: 0 var(--km-gutter) 20px; }}
 {SEL_A11Y} {{ display: none; }}
 .km-page-header p {{ margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--km-ink); }}
 .km-page-header p strong {{ font-weight: 600; color: var(--km-t); }}
-.km-footer {{ margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--km-ink2); }}
 {SAMPLE_CSS}
 .km-sr {{
   position: absolute; width: 1px; height: 1px; overflow: hidden;

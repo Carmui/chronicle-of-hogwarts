@@ -42,210 +42,210 @@
     },
     {
       "id": "pytanie-2",
-      "text": "Pytanie do napisania (2)",
+      "text": "Na eliksirach kociołek sąsiada syczy i puchnie, a nauczyciel właśnie wyszedł. Co robisz?",
       "answers": [
         {
-          "id": "odpowiedz-1",
-          "text": "Odpowiedź do napisania (1)",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": null
-        },
-        {
           "id": "odpowiedz-2",
-          "text": "Odpowiedź do napisania (2)",
-          "icon": "book",
+          "text": "Gaszę płomień i sprawdzam, co poszło nie tak",
+          "icon": "search",
           "primary": "wisdom",
-          "secondary": null
-        },
-        {
-          "id": "odpowiedz-3",
-          "text": "Odpowiedź do napisania (3)",
-          "icon": "link",
-          "primary": "loyalty",
-          "secondary": null
+          "secondary": "courage"
         },
         {
           "id": "odpowiedz-4",
-          "text": "Odpowiedź do napisania (4)",
-          "icon": "moon",
+          "text": "Ratuję wywar po swojemu, może wyjdzie lepszy niż z przepisu",
+          "icon": "arrow-up",
           "primary": "ambition",
-          "secondary": null
+          "secondary": "wisdom"
+        },
+        {
+          "id": "odpowiedz-1",
+          "text": "Zasłaniam sąsiada i wynoszę kociołek na korytarz",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": "loyalty"
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "Dzielę się swoim wywarem, zaliczymy to razem",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": "ambition"
         }
       ],
       "source": "opracowanie własne"
     },
     {
       "id": "pytanie-3",
-      "text": "Pytanie do napisania (3)",
+      "text": "Sowa upuszcza ci na talerz cudzy list. Koperta jest już rozdarta. Co robisz?",
       "answers": [
         {
-          "id": "odpowiedz-1",
-          "text": "Odpowiedź do napisania (1)",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": null
-        },
-        {
-          "id": "odpowiedz-2",
-          "text": "Odpowiedź do napisania (2)",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": null
-        },
-        {
           "id": "odpowiedz-3",
-          "text": "Odpowiedź do napisania (3)",
-          "icon": "link",
+          "text": "Oddaję go od razu i mówię, jak do mnie trafił",
+          "icon": "door",
           "primary": "loyalty",
-          "secondary": null
+          "secondary": "courage"
+        },
+        {
+          "id": "odpowiedz-1",
+          "text": "Wsiadam na miotłę i lecę za sową do nadawcy",
+          "icon": "arrow-up",
+          "primary": "courage",
+          "secondary": "ambition"
         },
         {
           "id": "odpowiedz-4",
-          "text": "Odpowiedź do napisania (4)",
-          "icon": "moon",
+          "text": "Odnoszę go osobiście, dobrze mieć u kogoś przysługę",
+          "icon": "link",
           "primary": "ambition",
-          "secondary": null
+          "secondary": "loyalty"
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Oglądam pieczęć i ustalam, kto używa takiego wosku",
+          "icon": "search",
+          "primary": "wisdom",
+          "secondary": "ambition"
         }
       ],
       "source": "opracowanie własne"
     },
     {
       "id": "pytanie-4",
-      "text": "Pytanie do napisania (4)",
+      "text": "Za godzinę mecz quidditcha, a twoja miotła skręca tylko w lewo. Co robisz?",
       "answers": [
         {
           "id": "odpowiedz-1",
-          "text": "Odpowiedź do napisania (1)",
+          "text": "Wychodzę na boisko i układam grę pod same lewe skręty",
           "icon": "door",
           "primary": "courage",
-          "secondary": null
-        },
-        {
-          "id": "odpowiedz-2",
-          "text": "Odpowiedź do napisania (2)",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": null
+          "secondary": "wisdom"
         },
         {
           "id": "odpowiedz-3",
-          "text": "Odpowiedź do napisania (3)",
+          "text": "Zwołuję drużynę, razem szybciej znajdziemy przyczynę",
           "icon": "link",
           "primary": "loyalty",
-          "secondary": null
+          "secondary": "wisdom"
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Uczę się ją naprawić, przyda się to całej drużynie",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": "loyalty"
         },
         {
           "id": "odpowiedz-4",
-          "text": "Odpowiedź do napisania (4)",
-          "icon": "moon",
+          "text": "Zapowiadam rywalom, że wygram nawet na tej miotle",
+          "icon": "arrow-up",
           "primary": "ambition",
-          "secondary": null
+          "secondary": "courage"
         }
       ],
       "source": "opracowanie własne"
     },
     {
       "id": "pytanie-5",
-      "text": "Pytanie do napisania (5)",
+      "text": "Z najwyższej półki w bibliotece jakaś książka szepcze twoje imię. Co robisz?",
       "answers": [
         {
-          "id": "odpowiedz-1",
-          "text": "Odpowiedź do napisania (1)",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": null
+          "id": "odpowiedz-4",
+          "text": "Słucham po cichu, może zna sekret, który da mi przewagę",
+          "icon": "moon",
+          "primary": "ambition",
+          "secondary": "wisdom"
         },
         {
           "id": "odpowiedz-2",
-          "text": "Odpowiedź do napisania (2)",
+          "text": "Zapisuję każde słowo i odpowiadam jej pytaniem",
           "icon": "book",
           "primary": "wisdom",
-          "secondary": null
+          "secondary": "courage"
         },
         {
           "id": "odpowiedz-3",
-          "text": "Odpowiedź do napisania (3)",
-          "icon": "link",
+          "text": "Pytam bibliotekarkę, czy książka nie potrzebuje pomocy",
+          "icon": "search",
           "primary": "loyalty",
-          "secondary": null
+          "secondary": "wisdom"
         },
         {
-          "id": "odpowiedz-4",
-          "text": "Odpowiedź do napisania (4)",
-          "icon": "moon",
-          "primary": "ambition",
-          "secondary": null
+          "id": "odpowiedz-1",
+          "text": "Wspinam się po nią i otwieram na pierwszej stronie",
+          "icon": "arrow-up",
+          "primary": "courage",
+          "secondary": "ambition"
         }
       ],
       "source": "opracowanie własne"
     },
     {
       "id": "pytanie-6",
-      "text": "Pytanie do napisania (6)",
+      "text": "Śnieżyca odcięła zamek, a w pokoju wspólnym gaśnie ostatni ogień. Co robisz?",
       "answers": [
         {
-          "id": "odpowiedz-1",
-          "text": "Odpowiedź do napisania (1)",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": null
-        },
-        {
-          "id": "odpowiedz-2",
-          "text": "Odpowiedź do napisania (2)",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": null
-        },
-        {
           "id": "odpowiedz-3",
-          "text": "Odpowiedź do napisania (3)",
-          "icon": "link",
+          "text": "Oddaję swój koc młodszym i czuwam przy nich do rana",
+          "icon": "moon",
           "primary": "loyalty",
-          "secondary": null
+          "secondary": "courage"
         },
         {
           "id": "odpowiedz-4",
-          "text": "Odpowiedź do napisania (4)",
-          "icon": "moon",
+          "text": "Rozdzielam zadania i biorę na siebie dowodzenie",
+          "icon": "arrow-up",
           "primary": "ambition",
-          "secondary": null
+          "secondary": "loyalty"
+        },
+        {
+          "id": "odpowiedz-2",
+          "text": "Szukam zaklęcia, którego nikt tu jeszcze nie opanował",
+          "icon": "book",
+          "primary": "wisdom",
+          "secondary": "ambition"
+        },
+        {
+          "id": "odpowiedz-1",
+          "text": "Idę po drewno trasą, którą wyliczam z planu zamku",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": "wisdom"
         }
       ],
       "source": "opracowanie własne"
     },
     {
       "id": "pytanie-7",
-      "text": "Pytanie do napisania (7)",
+      "text": "Duch zamku chce ci zdradzić jedną rzecz, której nie ma w podręcznikach. O co prosisz?",
       "answers": [
         {
-          "id": "odpowiedz-1",
-          "text": "Odpowiedź do napisania (1)",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": null
-        },
-        {
           "id": "odpowiedz-2",
-          "text": "Odpowiedź do napisania (2)",
+          "text": "O historię tych murów, żeby opowiedzieć ją innym",
           "icon": "book",
           "primary": "wisdom",
-          "secondary": null
+          "secondary": "loyalty"
         },
         {
-          "id": "odpowiedz-3",
-          "text": "Odpowiedź do napisania (3)",
-          "icon": "link",
-          "primary": "loyalty",
-          "secondary": null
+          "id": "odpowiedz-1",
+          "text": "O drogę do komnaty, w której ktoś czeka na ratunek",
+          "icon": "door",
+          "primary": "courage",
+          "secondary": "loyalty"
         },
         {
           "id": "odpowiedz-4",
-          "text": "Odpowiedź do napisania (4)",
+          "text": "O zaklęcie, którego wszyscy przede mną się bali",
           "icon": "moon",
           "primary": "ambition",
-          "secondary": null
+          "secondary": "courage"
+        },
+        {
+          "id": "odpowiedz-3",
+          "text": "O sposób, żeby cała nasza paczka zdała z wyróżnieniem",
+          "icon": "link",
+          "primary": "loyalty",
+          "secondary": "ambition"
         }
       ],
       "source": "opracowanie własne"
