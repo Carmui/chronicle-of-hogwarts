@@ -15,7 +15,7 @@ Wybierasz osobę i widzisz, z kim i jak jest związana. Klikając kolejne osoby 
 **Górny rząd:** H1 „Postacie”, pod nim „Wybierz osobę, żeby zobaczyć jej relacje i kartę”. Po prawej filtry-pigułki: „Wszystkie domy”, „Gryffindor”, „Slytherin”, „Ravenclaw”, „Hufflepuff”. Każda pigułka domu ma kropkę 10 px w kolorze `c`. Aktywna pigułka ma tło `d` i tekst `on_dark`, nieaktywne tło `card` i obramowanie `line`.
 
 **Pod spodem trzy kolumny:**
-1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (wysokość do dołu okna). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (białe, 600), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
+1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (wysokość do dołu okna), alfabetycznie po `name` (polskie zasady sortowania: „Ł” po „L”). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (600, kolor `on_c` domu, na `neutral` biały), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
 2. **Sieć relacji, reszta szerokości:** H2 „Sieć relacji”, legenda stylów linii, komponent sieci.
 3. **Karta, 372 px:** karta kolekcjonerska.
 
@@ -24,8 +24,8 @@ Przy 1280 px karta przechodzi pod sieć. Poniżej 900 px wszystko jest w jednej 
 ## Sieć relacji (komponent v2, SVG)
 
 Zawartość:
-- Wybrana osoba w środku: koło 88 px w kolorze `c` z inicjałami (Gelasio 700, 34 px, biały) i jasną obwódką 5 px.
-- Bezpośrednie relacje dookoła: koła 44 px z pierwszą literą `short_name`, etykieta `short_name` (15 px, `ink`) **na zewnątrz okręgu**, nigdy na linii.
+- Wybrana osoba w środku: koło 88 px w kolorze `c` z inicjałami (Gelasio 700, 34 px, kolor `on_c` domu, na `neutral` biały) i jasną obwódką 5 px.
+- Bezpośrednie relacje dookoła: koła 44 px z pierwszą literą `short_name` (kolor `on_c` domu tej osoby, na `neutral` biały), etykieta `short_name` (15 px, `ink`) **na zewnątrz okręgu**, nigdy na linii.
 - Najwyżej **12** relacji. Przy większej liczbie zostają najsilniejsze (`strength` malejąco, potem alfabetycznie), a pod siecią jest napis „Ukryto N słabszych relacji”.
 - Relacje między osobami z obwodu: linie 1,5 px w kolorze `line`, pod głównymi liniami.
 
@@ -79,3 +79,5 @@ Opisy relacji (`note`) piszesz własnymi słowami, bez cytatów.
 - [ ] Typ relacji jest czytelny na zrzucie w odcieniach szarości.
 - [ ] Etykiety nie przecinają linii ani innych etykiet (test geometryczny na wyniku funkcji rozkładu).
 - [ ] Test: każda relacja wskazuje istniejące postacie, para występuje raz.
+- [ ] Test: `characters.json` ma co najmniej 25 rekordów i każda postać ma co najmniej 1 relację.
+- [ ] Skala: na wygenerowanych danych (fixture `data_dir`, 300 postaci, 600 relacji) strona renderuje się w `AppTest` w mniej niż 3 s, a lista ma stałą liczbę widżetów Streamlita, niezależną od liczby postaci. Wygenerowane rekordy żyją tylko w teście, nie w `data/`.

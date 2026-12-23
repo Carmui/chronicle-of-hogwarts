@@ -52,6 +52,8 @@ nav.run()
 ## Dane
 
 - `km/data.py` według `dane.md`: funkcje `load_*`, czyste walidatory, `DataError`.
+- Katalog danych jest konfigurowalny: zmienna środowiskowa `KM_DATA_DIR`, domyślnie `data/`. Strony wołają `load_*()` bez argumentów, więc ta sama strona działa na danych prawdziwych i testowych.
+- `tests/conftest.py` daje fixture `data_dir`: kopiuje `data/` do katalogu tymczasowego, ustawia na niego `KM_DATA_DIR`, czyści `st.cache_data` przed testem i po nim, i zwraca ścieżkę. Test może podmienić w kopii dowolny plik (np. wygenerować 300 postaci) bez dotykania `data/`.
 - Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 10 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"do weryfikacji"`.
 
 ## Mapa: `km/geo.py` i `tools/build_geo.py`
@@ -78,6 +80,7 @@ Każdy plik `views/*.py` wywołuje `km.ui.page_header(title, subtitle)` i nic wi
 - [ ] `?dom=ravenclaw` otwiera motyw Ravenclaw; `?dom=xyz` daje Gryffindor bez komunikatu o błędzie.
 - [ ] Nagłówek ma 76 px wysokości i mieści się w jednym rzędzie przy 1280 px.
 - [ ] Uszkodzony JSON (test z plikiem tymczasowym) daje komunikat z nazwą pliku i id rekordu.
+- [ ] Test z fixture `data_dir` i podmienionym plikiem pokazuje, że `load_*` czyta z `KM_DATA_DIR`, a `data/` zostaje nietknięty.
 - [ ] Testy kontrastu z `zasady.md` §4 przechodzą.
 - [ ] `project()` jest deterministyczne; wszystkie 10 miejsc z `05` mieści się w polu 470×520; Glenfinnan ma mniejsze `y` niż Londyn i mniejsze `x` niż Alnwick.
 - [ ] `route_km` dla trasy domyślnej z `05` daje `[82, 70, 51, 245, 101, 69, 72, 282]` i 972.

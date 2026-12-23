@@ -73,14 +73,14 @@ Kolory wspólne (niezależne od motywu):
 
 1. Motyw zmienia **tylko** elementy interfejsu: nagłówek, tytuły, przyciski, panele, ozdoby (tokeny `d`, `dd`, `t`, `a`).
 2. Kolor `c` należy do domu, nie do motywu. Fiolka Gryffindoru jest czerwona w każdym motywie. Kolor danych zawsze występuje razem z nazwą domu w tekście.
-3. Tekstu nie stawiamy na `#C98A0A` ani na `a`. Te kolory idą w kształty, a tekst obok ma kolor `ink`.
+3. Tekstu nie stawiamy na `#C98A0A` ani na `a`. Te kolory idą w kształty, a tekst obok ma kolor `ink`. Jedyny wyjątek: inicjały i pierwsze litery w kołach postaci w kolorze `c`. Ich kolor to token `on_c` domu: `#FFFFFF` dla Gryffindoru, Slytherinu i Ravenclawu, `ink` dla Hufflepuffu. Na `neutral` są białe.
 4. Aktywny dom żyje w `st.session_state["house"]`. **Zakaz `st.config.set_option` do zmiany wyglądu**, bo działa globalnie dla wszystkich sesji.
 5. `inject_css()` ustawia na `:root` zmienne `--km-d`, `--km-dd`, `--km-t`, `--km-a` oraz stałe `--km-bg`, `--km-card`, `--km-line`, `--km-ink`, `--km-ink2`, `--km-on-dark`. Komponenty v2 używają tych zmiennych, a nie wpisanych na sztywno kolorów motywu.
-6. Wszystkie selektory `data-testid` i `.st-key-*` używane w CSS są zdefiniowane jako stałe w `km/theme.py`, nigdzie indziej.
+6. Selektory `data-testid` (wnętrze Streamlita) i `.st-key-km_*` (nagłówek i elementy wspólne) są zdefiniowane jako stałe w `km/theme.py`, nigdzie indziej. Własne układy strona styluje w swoim pliku `views/*.py`, tylko przez `.st-key-<prefiks>*` z prefiksem strony: `ho_` (Strona główna), `ch_` (Postacie), `sp_` (Zaklęcia), `ma_` (Mapa), `qu_` (Tiara). Ten sam prefiks mają klucze widżetów strony (§7).
 
 ### Kontrast (sprawdzany testem)
 
-Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests/test_theme.py` liczy go dla par: `ink`/`bg`, `ink`/`card`, `ink2`/`bg`, `ink2`/`card`, `on_dark`/`d` i `on_dark`/`dd` każdego domu, `t`/`bg` każdego domu (tytuły), `#FFFFFF`/`t` każdego domu (przyciski główne).
+Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests/test_theme.py` liczy go dla par: `ink`/`bg`, `ink`/`card`, `ink2`/`bg`, `ink2`/`card`, `on_dark`/`d` i `on_dark`/`dd` każdego domu, `t`/`bg` każdego domu (tytuły), `#FFFFFF`/`t` każdego domu (przyciski główne), `on_c`/`c` każdego domu i `#FFFFFF`/`neutral` (inicjały w kołach postaci).
 
 ## 5. Typografia i kształt
 

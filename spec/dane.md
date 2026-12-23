@@ -12,6 +12,8 @@ Każdy plik `data/<zbiór>.json` ma ten sam kształt:
 ```
 
 - `id` to slug: małe litery ASCII, cyfry i myślniki (`^[a-z0-9]+(-[a-z0-9]+)*$`), unikalny w zbiorze. Wyjątek: `volumes`, gdzie `id` to liczba 1–7.
+- `id` nadany raz się nie zmienia, bo odwołują się do niego inne zbiory i stan sesji. Zmiana `id` to jedna zmiana obejmująca wszystkie odwołania (np. `relations`, `spells.cast_by`), z opisem w raporcie.
+- Zbiory mogą rosnąć bez zmian w kodzie. Minimalne liczności to dolna granica, nie docelowy rozmiar.
 - `source` jest w każdym rekordzie: URL, nazwa publikacji albo dokładnie `"do weryfikacji"`.
 - Klucze domów: `gryffindor`, `slytherin`, `ravenclaw`, `hufflepuff`.
 - Tomy: liczby całkowite 1–7.
@@ -142,6 +144,8 @@ Sprawdzane reguły:
 5. Klucze domów, numery tomów, typy relacji, kategorie i cechy należą do dozwolonych zbiorów.
 6. Reguły szczególne: 7 liczb w `uses_by_volume`; para relacji raz; 4 domy w `houses`; 7 pytań i 4 różne cechy główne w każdym pytaniu; `secondary != primary`; `color` jako `#RRGGBB`.
 7. `source` niepuste.
+
+Minimalne liczności z tabel powyżej (np. 25 postaci, 20 zaklęć) **nie są** regułą walidacji `km/data.py`, bo zalążki z `01` są mniejsze. Sprawdzają je testy stron właścicieli zbiorów (np. `tests/test_characters.py`).
 
 Aplikacja przy `DataError` pokazuje `st.error` z komunikatem i nie renderuje strony, ale nagłówek i nawigacja działają.
 

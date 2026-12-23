@@ -5,7 +5,8 @@ Wzór, z którego powstają pliki `.claude/agents/km-*.md`. Ten plik nie jest ag
 Zasady procesu (spec, DOCS/, cudze pliki, zależności, commity) są w `CLAUDE.md`, który subagenci dostają automatycznie. Szablon ich nie powtarza.
 
 Zestawy narzędzi:
-- budujący (km-foundation, km-page-builder, km-data-curator): `tools: Read, Write, Edit, Glob, Grep, PowerShell`
+- budujący (km-foundation, km-page-builder): `tools: Read, Write, Edit, Glob, Grep, PowerShell`
+- dane (km-data-curator): zestaw budujący oraz `WebSearch, WebFetch`. Źródło w polu `source` wpisuje tylko po otwarciu strony i sprawdzeniu, że potwierdza fakt; inaczej zostaje `"do weryfikacji"`
 - sprawdzający (km-visual-qa, km-ux-critic, km-reviewer): `tools: Read, Write, Glob, Grep, PowerShell` oraz hook `tylko_raporty.py` (blok niżej)
 
 ---
@@ -13,8 +14,8 @@ Zestawy narzędzi:
 ```markdown
 ---
 name: km-<rola>
-description: <kiedy orkiestrator go uruchamia i do czego>
-tools: <zestaw budujący albo sprawdzający>
+description: "<kiedy orkiestrator go uruchamia i do czego>"
+tools: <zestaw narzędzi roli>
 disallowedTools: Agent
 model: <inherit albo sonnet>
 <tylko agenci sprawdzający:>
