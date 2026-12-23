@@ -27,7 +27,7 @@ Układ (1600 px): opis pod H1 „Odpowiadaj szczerze. Tiara i tak wie swoje.”,
 - „Pytanie N z 7” (600, 15 px).
 - Pasek postępu: wysokość 8 px, tło `line`, wypełnienie `t` = N/7 szerokości, pełne zaokrąglenie. `role="progressbar"` z `aria-valuenow`.
 - Tekst pytania: Gelasio 700, 35 px, kolor `d`.
-- Cztery karty odpowiedzi w siatce 2×2 (odstęp 16 px, min. wysokość 150 px): ikona 32 px w kolorze `t` w lewym górnym rogu, tekst (16 px) przy dolnej krawędzi. Stan zwykły: tło `card`, obramowanie 1 px `line`. Wybrana: obramowanie 2 px `t`, tło `#FFF6E0`, tekst 600.
+- Cztery karty odpowiedzi w siatce 2×2 (odstęp 16 px, min. wysokość 96 px): sam tekst (16 px), do lewej, wyśrodkowany w pionie, bez ikon. Stan zwykły: tło `card`, obramowanie 1 px `line`. Wybrana: obramowanie 2 px `t`, tło `#FFF6E0`, tekst 600.
 - Na dole: „Wstecz” (przycisk tekstowy, `ink2`; niewidoczny przy pytaniu 1) po lewej i przycisk główny po prawej: „Następne pytanie”, a w pytaniu 7 „Poznaj swój dom”. Przycisk główny jest nieaktywny, dopóki nie wybrano odpowiedzi.
 
 **Prawa kolumna:**
@@ -57,23 +57,12 @@ Układ (1600 px): opis pod H1 „Odpowiadaj szczerze. Tiara i tak wie swoje.”,
 
 ## Dane
 
-`quiz.json`: 7 pytań. Pierwsze w kolejności to pytanie o drzwiach:
-
-„Nocą na korytarzu widzisz uchylone drzwi, których wczoraj tu nie było. Co robisz?”
-
-| Odpowiedź | `primary` | Ikona |
-|---|---|---|
-| Wchodzę od razu, zanim znikną | `courage` | `door` |
-| Najpierw szukam o nich wzmianki w bibliotece | `wisdom` | `book` |
-| Budzę przyjaciół, pójdziemy razem | `loyalty` | `link` |
-| Zapamiętuję miejsce i nikomu nie mówię | `ambition` | `moon` |
-
-Sześć kolejnych napisz sam. Wymagania:
-- Konkretna scena z życia szkoły magii, a nie pytanie wprost o cechę.
+`quiz.json`: 7 pytań zaakceptowanych przez właściciela projektu. Treść zmienia się tylko za jego zgodą. Zasady dla pytań:
+- Wymyślona sytuacja ze świata magii, która zdradza charakter nie wprost (portret, sowa, list), a nie problem do rozwiązania z pytaniem „Co robisz?”. Każde pytanie ma inny pomysł.
+- Ton pół żartem, pół serio.
 - Każda odpowiedź brzmi atrakcyjnie; ambicja nie oznacza bycia złym.
 - Bez nazw domów. Kolejność cech w odpowiedziach różna w każdym pytaniu.
 - Bez kopiowania pytań z oficjalnych ani innych quizów.
-- Ikony tylko z zestawu w `static/icons/`. Gdy potrzebujesz nowej, opisz to w raporcie i użyj istniejącej.
 
 ## Kryteria odbioru
 

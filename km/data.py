@@ -21,7 +21,6 @@ from km.geo import BOX, PROJECTION
 from km.theme import HOUSES
 
 ROOT = Path(__file__).resolve().parents[1]
-ICONS_DIR = ROOT / "static" / "icons"
 
 UNVERIFIED = "do weryfikacji"
 CATEGORIES = ("defensive", "utility", "transfiguration", "unforgivable")
@@ -279,11 +278,9 @@ def _rule_places(items: list[dict]) -> None:
 
 
 def _rule_quiz(items: list[dict]) -> None:
-    icons = sorted(path.stem for path in ICONS_DIR.glob("*.svg"))
     checks: dict[str, Check] = {
         "id": _SLUG_CHECK,
         "text": _text(60),
-        "icon": _one_of(icons),
         "primary": _one_of(TRAITS),
         "secondary": _nullable(_one_of(TRAITS)),
     }

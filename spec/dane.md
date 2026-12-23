@@ -115,7 +115,6 @@ Dziesięć miejsc i trasa domyślna są w `05`.
 | `answers` | list | dokładnie 4 elementy |
 | `answers[].id` | slug | unikalny w pytaniu |
 | `answers[].text` | str | ≤ 60 znaków |
-| `answers[].icon` | nazwa ikony z `static/icons/` | |
 | `answers[].primary` | `courage` \| `wisdom` \| `loyalty` \| `ambition` | |
 | `answers[].secondary` | cecha lub `null` | różna od `primary` |
 

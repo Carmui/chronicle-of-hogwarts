@@ -6,15 +6,14 @@ from collections.abc import Callable, Mapping, Sequence
 
 import streamlit as st
 
-from km.ui import COMPONENT_CSS, icon
+from km.ui import COMPONENT_CSS
 
 _HTML = '<div class="cards" role="radiogroup"></div>'
 
 _CSS = COMPONENT_CSS + """
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .card {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px;
-  min-height: 150px; padding: 22px; text-align: left; border-radius: 16px;
+  display: flex; align-items: center; min-height: 96px; padding: 22px; text-align: left; border-radius: 16px;
   background: var(--km-card); border: 1px solid var(--km-line);
   transition: border-color 150ms;
 }
@@ -24,7 +23,7 @@ _CSS = COMPONENT_CSS + """
 .text { font-size: 16px; line-height: 1.4; }
 @media (max-width: 599.98px) {
   .cards { grid-template-columns: 1fr; }
-  .card { min-height: 110px; }
+  .card { min-height: 72px; }
 }
 """
 
@@ -36,7 +35,6 @@ const buildCard = (answer) => {
   button.dataset.id = answer.id;
   button.setAttribute('role', 'radio');
   button.setAttribute('aria-label', answer.text);
-  button.insertAdjacentHTML('afterbegin', answer.icon);
   const text = document.createElement('span');
   text.className = 'text';
   text.textContent = answer.text;
@@ -112,10 +110,7 @@ def answer_cards(question: Mapping, selected: str | None, *, key: str, on_pick: 
             "question": question["id"],
             "label": question["text"],
             "selected": selected,
-            "answers": [
-                {"id": answer["id"], "text": answer["text"], "icon": icon(answer["icon"], 32, "var(--km-t)")}
-                for answer in question["answers"]
-            ],
+            "answers": [{"id": answer["id"], "text": answer["text"]} for answer in question["answers"]],
         },
         on_picked_change=picked,
     )

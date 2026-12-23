@@ -34,7 +34,7 @@ def _question(number):
         "id": f"pytanie-{number}",
         "text": "Scena",
         "answers": [
-            {"id": trait, "text": "Odpowiedź", "icon": "book", "primary": trait, "secondary": None} for trait in traits
+            {"id": trait, "text": "Odpowiedź", "primary": trait, "secondary": None} for trait in traits
         ],
     }
 
@@ -250,7 +250,7 @@ def test_quiz_rules(raw):
     assert "primary dokładnie raz" in broken(lambda q: q[2]["answers"][0].update(primary="wisdom"))
     assert "secondary jest takie samo" in broken(lambda q: q[0]["answers"][1].update(secondary="wisdom"))
     assert "powtórzone id odpowiedzi" in broken(lambda q: q[0]["answers"][1].update(id="courage"))
-    assert "„icon” ma niedozwoloną wartość" in broken(lambda q: q[0]["answers"][1].update(icon="smok"))
+    assert "nieznane pole: icon" in broken(lambda q: q[0]["answers"][1].update(icon="smok"))
     assert "61 znaków" in broken(lambda q: q[0]["answers"][1].update(text="x" * 61))
 
 

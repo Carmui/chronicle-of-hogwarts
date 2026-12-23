@@ -6,174 +6,123 @@
   },
   "items": [
     {
-      "id": "uchylone-drzwi",
-      "text": "Nocą na korytarzu widzisz uchylone drzwi, których wczoraj tu nie było. Co robisz?",
+      "id": "portret",
+      "text": "Za sto lat w zamku wisi twój portret. Co robi, gdy nikt nie patrzy?",
       "answers": [
         {
-          "id": "wchodze",
-          "text": "Wchodzę od razu, zanim znikną",
-          "icon": "door",
+          "id": "pierwszoroczni",
+          "text": "Pilnuje pierwszorocznych, którzy zabłądzili.",
+          "primary": "loyalty",
+          "secondary": "courage"
+        },
+        {
+          "id": "bitwy",
+          "text": "Wymyka się na obrazy z bitwami.",
           "primary": "courage",
-          "secondary": null
+          "secondary": "loyalty"
+        },
+        {
+          "id": "plotki",
+          "text": "Zbiera plotki z całego korytarza.",
+          "primary": "ambition",
+          "secondary": "wisdom"
+        },
+        {
+          "id": "tabliczki",
+          "text": "Poprawia błędy na tabliczkach sąsiadów.",
+          "primary": "wisdom",
+          "secondary": "ambition"
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "szuflada",
+      "text": "Woźny otwiera szufladę rzeczy skonfiskowanych sto lat temu. Możesz zabrać jedną:",
+      "answers": [
+        {
+          "id": "notes",
+          "text": "Notes zapisany szyfrem, złamanym do połowy.",
+          "primary": "wisdom",
+          "secondary": "ambition"
+        },
+        {
+          "id": "dlugi",
+          "text": "Listę długów, których nikt nie odebrał.",
+          "primary": "ambition",
+          "secondary": "loyalty"
+        },
+        {
+          "id": "klucz",
+          "text": "Klucz z karteczką „nie używać”.",
+          "primary": "courage",
+          "secondary": "wisdom"
+        },
+        {
+          "id": "medalion",
+          "text": "Pół medalionu, ktoś wciąż ma drugie pół.",
+          "primary": "loyalty",
+          "secondary": "courage"
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "sowa",
+      "text": "Twoja sowa znika na całe noce. Skąd wraca nad ranem?",
+      "answers": [
+        {
+          "id": "burza",
+          "text": "Ze środka burzy, wyraźnie zadowolona.",
+          "primary": "courage",
+          "secondary": "ambition"
+        },
+        {
+          "id": "chora-sowa",
+          "text": "Od chorej sowy sąsiada, zaniosła jej mysz.",
+          "primary": "loyalty",
+          "secondary": "wisdom"
+        },
+        {
+          "id": "wieza",
+          "text": "Z wieży astronomicznej, znów liczyła gwiazdy.",
+          "primary": "wisdom",
+          "secondary": "loyalty"
+        },
+        {
+          "id": "gabinet",
+          "text": "Z gabinetu dyrektora, z cudzym listem w dziobie.",
+          "primary": "ambition",
+          "secondary": "courage"
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "zwierciadlo",
+      "text": "Stajesz przed zwierciadłem Ain Eingarp. Co w nim widzisz?",
+      "answers": [
+        {
+          "id": "biurko",
+          "text": "Siebie za biurkiem dyrektora, z nogami na blacie.",
+          "primary": "ambition",
+          "secondary": "loyalty"
         },
         {
           "id": "biblioteka",
-          "text": "Najpierw szukam o nich wzmianki w bibliotece",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": null
-        },
-        {
-          "id": "przyjaciele",
-          "text": "Budzę przyjaciół, pójdziemy razem",
-          "icon": "link",
-          "primary": "loyalty",
-          "secondary": null
-        },
-        {
-          "id": "zapamietuje",
-          "text": "Zapamiętuję miejsce i nikomu nie mówię",
-          "icon": "moon",
-          "primary": "ambition",
-          "secondary": null
-        }
-      ],
-      "source": "opracowanie własne"
-    },
-    {
-      "id": "pytanie-2",
-      "text": "Na eliksirach kociołek sąsiada syczy i puchnie, a nauczyciel właśnie wyszedł. Co robisz?",
-      "answers": [
-        {
-          "id": "odpowiedz-2",
-          "text": "Gaszę płomień i sprawdzam, co poszło nie tak",
-          "icon": "search",
+          "text": "Bibliotekę, w której żadna książka nie jest zakazana.",
           "primary": "wisdom",
           "secondary": "courage"
         },
         {
-          "id": "odpowiedz-4",
-          "text": "Ratuję wywar po swojemu, może wyjdzie lepszy niż z przepisu",
-          "icon": "arrow-up",
-          "primary": "ambition",
-          "secondary": "wisdom"
-        },
-        {
-          "id": "odpowiedz-1",
-          "text": "Zasłaniam sąsiada i wynoszę kociołek na korytarz",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": "loyalty"
-        },
-        {
-          "id": "odpowiedz-3",
-          "text": "Dzielę się swoim wywarem, zaliczymy to razem",
-          "icon": "link",
-          "primary": "loyalty",
-          "secondary": "ambition"
-        }
-      ],
-      "source": "opracowanie własne"
-    },
-    {
-      "id": "pytanie-3",
-      "text": "Sowa upuszcza ci na talerz cudzy list. Koperta jest już rozdarta. Co robisz?",
-      "answers": [
-        {
-          "id": "odpowiedz-3",
-          "text": "Oddaję go od razu i mówię, jak do mnie trafił",
-          "icon": "door",
-          "primary": "loyalty",
-          "secondary": "courage"
-        },
-        {
-          "id": "odpowiedz-1",
-          "text": "Wsiadam na miotłę i lecę za sową do nadawcy",
-          "icon": "arrow-up",
-          "primary": "courage",
-          "secondary": "ambition"
-        },
-        {
-          "id": "odpowiedz-4",
-          "text": "Odnoszę go osobiście, dobrze mieć u kogoś przysługę",
-          "icon": "link",
-          "primary": "ambition",
-          "secondary": "loyalty"
-        },
-        {
-          "id": "odpowiedz-2",
-          "text": "Oglądam pieczęć i ustalam, kto używa takiego wosku",
-          "icon": "search",
-          "primary": "wisdom",
-          "secondary": "ambition"
-        }
-      ],
-      "source": "opracowanie własne"
-    },
-    {
-      "id": "pytanie-4",
-      "text": "Za godzinę mecz quidditcha, a twoja miotła skręca tylko w lewo. Co robisz?",
-      "answers": [
-        {
-          "id": "odpowiedz-1",
-          "text": "Wychodzę na boisko i układam grę pod same lewe skręty",
-          "icon": "door",
-          "primary": "courage",
-          "secondary": "wisdom"
-        },
-        {
-          "id": "odpowiedz-3",
-          "text": "Zwołuję drużynę, razem szybciej znajdziemy przyczynę",
-          "icon": "link",
+          "id": "stol",
+          "text": "Długi stół i wszystkich, za którymi tęsknisz.",
           "primary": "loyalty",
           "secondary": "wisdom"
         },
         {
-          "id": "odpowiedz-2",
-          "text": "Uczę się ją naprawić, przyda się to całej drużynie",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": "loyalty"
-        },
-        {
-          "id": "odpowiedz-4",
-          "text": "Zapowiadam rywalom, że wygram nawet na tej miotle",
-          "icon": "arrow-up",
-          "primary": "ambition",
-          "secondary": "courage"
-        }
-      ],
-      "source": "opracowanie własne"
-    },
-    {
-      "id": "pytanie-5",
-      "text": "Z najwyższej półki w bibliotece jakaś książka szepcze twoje imię. Co robisz?",
-      "answers": [
-        {
-          "id": "odpowiedz-4",
-          "text": "Słucham po cichu, może zna sekret, który da mi przewagę",
-          "icon": "moon",
-          "primary": "ambition",
-          "secondary": "wisdom"
-        },
-        {
-          "id": "odpowiedz-2",
-          "text": "Zapisuję każde słowo i odpowiadam jej pytaniem",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": "courage"
-        },
-        {
-          "id": "odpowiedz-3",
-          "text": "Pytam bibliotekarkę, czy książka nie potrzebuje pomocy",
-          "icon": "search",
-          "primary": "loyalty",
-          "secondary": "wisdom"
-        },
-        {
-          "id": "odpowiedz-1",
-          "text": "Wspinam się po nią i otwieram na pierwszej stronie",
-          "icon": "arrow-up",
+          "id": "smok",
+          "text": "Siebie na grzbiecie smoka, bez siodła.",
           "primary": "courage",
           "secondary": "ambition"
         }
@@ -181,71 +130,94 @@
       "source": "opracowanie własne"
     },
     {
-      "id": "pytanie-6",
-      "text": "Śnieżyca odcięła zamek, a w pokoju wspólnym gaśnie ostatni ogień. Co robisz?",
+      "id": "list",
+      "text": "Sowa przynosi list od ciebie, wysłany za dwadzieścia lat. Jest w nim jedno zdanie.",
       "answers": [
         {
-          "id": "odpowiedz-3",
-          "text": "Oddaję swój koc młodszym i czuwam przy nich do rana",
-          "icon": "moon",
-          "primary": "loyalty",
+          "id": "pytanie",
+          "text": "„Odpowiedź już znasz, zmień pytanie.”",
+          "primary": "wisdom",
           "secondary": "courage"
         },
         {
-          "id": "odpowiedz-4",
-          "text": "Rozdzielam zadania i biorę na siebie dowodzenie",
-          "icon": "arrow-up",
-          "primary": "ambition",
+          "id": "skok",
+          "text": "„Skacz, woda jest głębsza, niż wygląda.”",
+          "primary": "courage",
           "secondary": "loyalty"
         },
         {
-          "id": "odpowiedz-2",
-          "text": "Szukam zaklęcia, którego nikt tu jeszcze nie opanował",
-          "icon": "book",
-          "primary": "wisdom",
+          "id": "odpisz",
+          "text": "„Odpisz im dzisiaj, nie jutro.”",
+          "primary": "loyalty",
           "secondary": "ambition"
         },
         {
-          "id": "odpowiedz-1",
-          "text": "Idę po drewno trasą, którą wyliczam z planu zamku",
-          "icon": "door",
-          "primary": "courage",
+          "id": "propozycja",
+          "text": "„Nie zgadzaj się na pierwszą propozycję.”",
+          "primary": "ambition",
           "secondary": "wisdom"
         }
       ],
       "source": "opracowanie własne"
     },
     {
-      "id": "pytanie-7",
-      "text": "Duch zamku chce ci zdradzić jedną rzecz, której nie ma w podręcznikach. O co prosisz?",
+      "id": "zaplata",
+      "text": "Czarownica na targu chce zapłaty: jednej twojej rzeczy. Czego nie oddasz za nic?",
       "answers": [
         {
-          "id": "odpowiedz-2",
-          "text": "O historię tych murów, żeby opowiedzieć ją innym",
-          "icon": "book",
-          "primary": "wisdom",
-          "secondary": "loyalty"
+          "id": "szalik",
+          "text": "Krzywego szalika, który ktoś zrobił dla ciebie.",
+          "primary": "loyalty",
+          "secondary": "courage"
         },
         {
-          "id": "odpowiedz-1",
-          "text": "O drogę do komnaty, w której ktoś czeka na ratunek",
-          "icon": "door",
+          "id": "pioro",
+          "text": "Pióra, którym podpiszesz kiedyś coś ważnego.",
+          "primary": "ambition",
+          "secondary": "wisdom"
+        },
+        {
+          "id": "ksiazka",
+          "text": "Książki z twoimi dopiskami na każdym marginesie.",
+          "primary": "wisdom",
+          "secondary": "ambition"
+        },
+        {
+          "id": "miotla",
+          "text": "Miotły, która przeżyła z tobą trzy upadki.",
           "primary": "courage",
           "secondary": "loyalty"
+        }
+      ],
+      "source": "opracowanie własne"
+    },
+    {
+      "id": "tiara",
+      "text": "Tiara milczy już minutę. O czym tak myśli?",
+      "answers": [
+        {
+          "id": "nogi",
+          "text": "O tym, że nogi już niosą cię do stołu.",
+          "primary": "courage",
+          "secondary": "ambition"
         },
         {
-          "id": "odpowiedz-4",
-          "text": "O zaklęcie, którego wszyscy przede mną się bali",
-          "icon": "moon",
+          "id": "targi",
+          "text": "O tym, że próbujesz się z nią targować.",
           "primary": "ambition",
           "secondary": "courage"
         },
         {
-          "id": "odpowiedz-3",
-          "text": "O sposób, żeby cała nasza paczka zdała z wyróżnieniem",
-          "icon": "link",
+          "id": "mysl",
+          "text": "O pytaniu, które właśnie zadajesz jej w myślach.",
+          "primary": "wisdom",
+          "secondary": "loyalty"
+        },
+        {
+          "id": "inni",
+          "text": "O tym, że patrzysz, gdzie usiedli inni.",
           "primary": "loyalty",
-          "secondary": "ambition"
+          "secondary": "wisdom"
         }
       ],
       "source": "opracowanie własne"
