@@ -15,7 +15,7 @@ Wybierasz osobę i widzisz, z kim i jak jest związana. Klikając kolejne osoby 
 **Górny rząd:** H1 „Postacie”, pod nim „Wybierz osobę, żeby zobaczyć jej relacje i kartę”. Po prawej filtry-pigułki: „Wszystkie domy”, „Gryffindor”, „Slytherin”, „Ravenclaw”, „Hufflepuff”. Każda pigułka domu ma kropkę 10 px w kolorze `c`. Aktywna pigułka ma tło `d` i tekst `on_dark`, nieaktywne tło `card` i obramowanie `line`.
 
 **Pod spodem trzy kolumny:**
-1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (wysokość do dołu okna), alfabetycznie po `name` (polskie zasady sortowania: „Ł” po „L”). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (600, kolor `on_c` domu, na `neutral` biały), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
+1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (`km/components/pick_list.py` z fundamentu, wysokość do dołu okna), alfabetycznie po `name` (`sort_key_pl`). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (600, kolor `on_c` domu, na `neutral` biały), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
 2. **Sieć relacji, reszta szerokości:** H2 „Sieć relacji”, legenda stylów linii, komponent sieci.
 3. **Karta, 372 px:** karta kolekcjonerska.
 

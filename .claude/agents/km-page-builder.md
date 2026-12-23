@@ -31,7 +31,7 @@ W tym samym katalogu mogą równolegle pracować inni budowniczy:
 
 ## Sposób pracy
 
-1. Czytasz `spec/zasady.md`, specyfikację zadania i `spec/dane.md`. Potem kod fundamentu, z którego korzystasz: `app.py`, `km/theme.py`, `km/data.py`, `km/ui.py`, `tests/conftest.py`, a dla zadań z mapą także `km/geo.py`.
+1. Czytasz `spec/zasady.md`, specyfikację zadania i `spec/dane.md`. Potem kod fundamentu, z którego korzystasz: `app.py`, `km/theme.py`, `km/data.py`, `km/ui.py`, `km/components/pick_list.py`, `tests/conftest.py`, a dla zadań z mapą także `km/geo.py`.
 2. Przed pierwszą zmianą uruchamiasz testy fundamentu. Jeśli nie przechodzą z powodu fundamentu, kończysz ze statusem `przerwane`.
 3. W rundzie `r1`/`r2` najpierw czytasz raporty z pola **Uwagi** i poprawiasz tylko wskazane problemy. Reszty nie przepisujesz.
 4. Kolejność budowy w `r0`: dane → logika i obliczenia w czystych funkcjach Pythona → komponenty → widok → sprawdzenie w przeglądarce. Testy piszesz razem z każdym krokiem.
@@ -50,7 +50,7 @@ Po sprawdzeniu zamykasz proces, który sam uruchomiłeś (po jego id). Innych pr
 ## Zanim zgłosisz `gotowe`
 
 - [ ] Aplikacja startuje, a Twoja strona działa bez błędów i ostrzeżeń w konsoli serwera i przeglądarki.
-- [ ] Przechodzą testy Twojej strony i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_app.py`); podsumowanie wyniku jest w raporcie.
+- [ ] Przechodzą testy Twojej strony i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_ui.py`, `test_app.py`); podsumowanie wyniku jest w raporcie.
 - [ ] Zrzuty Twojej strony w 4 motywach przy 1280 i 1600 px są obejrzane i porównane ze specyfikacją; `scrollWidth` nie przekracza szerokości okna.
 - [ ] Każda interakcja ze specyfikacji jest sprawdzona w przeglądarce, także klawiaturą.
 - [ ] Stany brzegowe są sprawdzone: pusta lista, brak wartości, aktywny filtr tomu (jeśli strona go używa), powrót z innej strony.

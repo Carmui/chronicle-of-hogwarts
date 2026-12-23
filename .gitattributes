@@ -1,0 +1,6 @@
+# Pliki tekstowe zawsze z końcami linii LF, także na Windowsie
+* text=auto eol=lf
+
+*.ttf binary
+*.woff2 binary
+*.png binary

@@ -36,7 +36,7 @@ Nie zmieniasz `static/fonts/`, `requirements*.txt`, `spec/`, `CLAUDE.md` ani `.c
    1. `km/theme.py` i `tests/test_theme.py` (tokeny, kontrast z `zasady.md` §4),
    2. `km/data.py`, zalążki `data/*.json` i `tests/test_data.py`,
    3. `km/geo.py`, `tools/build_geo.py` (uruchamiasz raz, generuje `data/geo/uk_ie.json`) i `tests/test_geo.py`,
-   4. `app.py`, `km/ui.py`, `.streamlit/config.toml`, `static/icons/`, szkielety `views/*.py`, `tests/conftest.py`, `tests/test_app.py`,
+   4. `app.py`, `km/ui.py`, `km/components/pick_list.py`, `tests/test_ui.py`, `.streamlit/config.toml`, `static/icons/`, szkielety `views/*.py`, `tests/conftest.py`, `tests/test_app.py`,
    5. `tools/screenshot.py`, potem zrzuty i sprawdzenie interakcji.
 5. Fakty w zalążkach: tylko takie, które podaje specyfikacja. Czego nie znasz, wpisujesz jako `null` albo pustą listę, a `source` ustawiasz na `"do weryfikacji"`.
    Zalążki to dane startowe, nie kontrakt: strony 02–06 je rozbudują. Kod i testy nie zależą od liczby ani doboru rekordów. `tests/test_data.py` sprawdza walidatory na plikach tymczasowych; testy na prawdziwych danych sprawdzają reguły (np. każde miejsce z pliku mieści się w polu 470×520), nie liczności. Jedyny identyfikator wpisany na sztywno to domyślne `character_id` z `zasady.md` §7.
@@ -49,7 +49,7 @@ Po sprawdzeniu zamykasz proces, który sam uruchomiłeś (po jego id). Innych pr
 ## Zanim zgłosisz `gotowe`
 
 - [ ] Aplikacja startuje bez błędów i ostrzeżeń w konsoli.
-- [ ] `.venv\Scripts\python.exe -m pytest tests/test_theme.py tests/test_data.py tests/test_geo.py tests/test_app.py` przechodzi w całości; podsumowanie wyniku jest w raporcie.
+- [ ] `.venv\Scripts\python.exe -m pytest tests/test_theme.py tests/test_data.py tests/test_geo.py tests/test_ui.py tests/test_app.py` przechodzi w całości; podsumowanie wyniku jest w raporcie.
 - [ ] Zrzuty wszystkich 5 stron w 4 motywach przy 1280 i 1600 px są obejrzane; `scrollWidth` nigdzie nie przekracza szerokości okna.
 - [ ] Każde kryterium odbioru z `spec/01-fundament.md` jest odhaczone w raporcie albo opisane jako niespełnione.
 - [ ] Brak `st.config.set_option`, `components.v1`, adresów zewnętrznych w czasie działania aplikacji i nowych zależności.

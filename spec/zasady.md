@@ -30,7 +30,7 @@ Pięć stron:
 app.py                       konfiguracja strony, stan domyślny, motyw, nagłówek, nawigacja, stopka
 km/theme.py                  HOUSES, tokeny, get_house(), set_house(), inject_css(), selektory data-testid
 km/data.py                   wczytywanie, walidacja, st.cache_data, DataError
-km/ui.py                     ikony, plakietki, podpis „Dane przykładowe”, pusty stan, stopka
+km/ui.py                     elementy wspólne stron i pomocnicze funkcje tekstu (lista w 01)
 km/geo.py                    odwzorowanie mapy i haversine (bez importu Streamlita)
 km/quiz_logic.py             logika quizu (bez importu Streamlita)
 km/components/<nazwa>.py     jeden komponent v2 na plik
@@ -144,7 +144,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 ## 12. Definicja ukończenia (każde zadanie)
 
 1. `streamlit run app.py` startuje bez błędów i ostrzeżeń w konsoli.
-2. Przechodzą testy agenta i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_app.py`). Testy innych stron mogą w trakcie pracy równoległej chwilowo nie przechodzić; pełny `pytest` jest warunkiem rundy integracyjnej, którą prowadzi orkiestrator.
+2. Przechodzą testy agenta i testy fundamentu (`tests/test_theme.py`, `test_data.py`, `test_geo.py`, `test_ui.py`, `test_app.py`). Testy innych stron mogą w trakcie pracy równoległej chwilowo nie przechodzić; pełny `pytest` jest warunkiem rundy integracyjnej, którą prowadzi orkiestrator.
 3. Strona jest obejrzana na zrzutach w 4 motywach przy 1280 i 1600 px.
 4. Interakcje ze specyfikacji są sprawdzone w przeglądarce (Playwright), nie tylko w kodzie.
 5. Wszystkie kryteria odbioru ze specyfikacji są odhaczone albo opisane jako niespełnione.
@@ -168,4 +168,4 @@ Stosują ją budowniczy, a `km-ux-critic` według niej ocenia. Gdy specyfikacja 
 5. **Ikony tylko z `static/icons/`.** Bez emoji w interfejsie i w tekstach.
 6. **Strona ma jeden główny element** (półka, sieć, księga, mapa, pytanie) i to on pierwszy przyciąga wzrok. Reszta jest spokojniejsza. Bez kart w kartach.
 7. **Efekty tylko ze specyfikacji.** Bez dodatkowych gradientów, cieni, poświat i animacji.
-8. **To samo wygląda i nazywa się tak samo na każdej stronie:** pigułki filtrów, wybrany wiersz, przyciski, puste stany, odstępy, nazwy działań.
+8. **To samo wygląda i nazywa się tak samo na każdej stronie:** pigułki filtrów, wybrany wiersz, przyciski, puste stany, odstępy, nazwy działań. Elementy wspólne bierzesz z `km/ui.py` i `km/components/pick_list.py`, nie piszesz własnych wersji.

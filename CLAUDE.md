@@ -12,7 +12,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 - Python: `.venv\Scripts\python.exe` (Windows, PowerShell).
 - Uruchomienie: `.venv\Scripts\streamlit.exe run app.py` (agenci dodają `--server.port <Port> --server.headless true` z portem z polecenia orkiestratora)
 - Testy: `.venv\Scripts\python.exe -m pytest`
-- Zrzuty: `.venv\Scripts\python.exe tools\screenshot.py --page <strona> --house all --width all`
+- Zrzuty: `.venv\Scripts\python.exe tools\screenshot.py --page <strona> --house all --width all --out raporty\zrzuty\<agent>-<zadanie>-<runda>`
 - Zależności są przypięte. Nie dodawaj nowych bez zgody właściciela projektu.
 
 ## Praca agentów
@@ -26,11 +26,11 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 
 | Etap | Pliki |
 |---|---|
-| 01 Fundament | `app.py`, `km/theme.py`, `km/data.py`, `km/ui.py`, `km/geo.py`, `.streamlit/`, `static/`, `data/geo/`, `tools/`, `tests/conftest.py` |
+| 01 Fundament | `app.py`, `km/theme.py`, `km/data.py`, `km/ui.py`, `km/geo.py`, `km/components/pick_list.py`, `.streamlit/`, `static/icons/`, `data/geo/`, `tools/`, `tests/conftest.py` |
 | 02 Strona główna | `views/home.py`, `km/components/{bookshelf,house_vials,envelope,mini_map}.py`, `data/{volumes,houses}.json` |
 | 03 Postacie | `views/characters.py`, `km/components/{relation_graph,character_card}.py`, `data/{characters,relations}.json` |
 | 04 Zaklęcia | `views/spells.py`, `km/components/{spellbook,potion_shelf}.py`, `data/{spells,potions}.json` |
 | 05 Mapa | `views/map.py`, `km/components/parchment_map.py`, `data/places.json` |
 | 06 Quiz | `views/quiz.py`, `km/quiz_logic.py`, `km/components/answer_cards.py`, `data/quiz.json` |
 
-Etap 01 tworzy też szkielety `views/*.py` i zalążki `data/*.json`. Po jego zakończeniu przechodzą one na własność etapów 02–06 według tabeli.
+Etap 01 tworzy też szkielety `views/*.py` i zalążki `data/*.json`. Po jego zakończeniu przechodzą one na własność etapów 02–06 według tabeli. Fonty w `static/fonts/` dostarcza orkiestrator i nikt ich nie zmienia.

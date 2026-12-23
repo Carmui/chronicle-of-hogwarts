@@ -43,7 +43,7 @@ Przy 1280 px, gdy brakuje miejsca, spis przechodzi pod księgę.
 
 ## Spis zaklęć
 
-- H2 „Spis zaklęć”. Lista alfabetyczna (porównanie z polskimi znakami), przewijana, wysokość równa księdze.
+- H2 „Spis zaklęć”. Lista alfabetyczna (`sort_key_pl`), przewijana, wysokość równa księdze, zbudowana na `km/components/pick_list.py` z fundamentu.
 - Wiersz: nazwa (600, 16 px) i `effect_short` (`ink2`, 14 px). Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
 - Wiersze to przyciski; strzałki góra/dół przenoszą fokus.
 
