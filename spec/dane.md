@@ -38,7 +38,7 @@ Na start: 17, 18, 22, 37, 38, 30, 36 (tomy 1–7), wszystkie `"do weryfikacji"`.
 
 Na start: ravenclaw 431, gryffindor 412, slytherin 388, hufflepuff 365. Wszystkie cztery domy muszą wystąpić dokładnie raz.
 
-### `characters.json` (właściciel: 03), minimum 25 rekordów
+### `characters.json` (właściciel: 03), minimum 100 rekordów
 | Pole | Typ | Uwagi |
 |---|---|---|
 | `id` | slug | np. `hermione-granger` |
@@ -47,9 +47,17 @@ Na start: ravenclaw 431, gryffindor 412, slytherin 388, hufflepuff 365. Wszystki
 | `initials` | str | 1–3 wielkie litery |
 | `house` | klucz domu lub `null` | `null` = spoza czterech domów |
 | `affiliation` | str lub `null` | np. „Durmstrang”, gdy `house` to `null` |
-| `born` | str lub `null` | data słownie, np. „19 września 1979” |
+| `alias` | str lub `null` | przydomek albo pełne nazwisko, np. „Łapa” |
+| `born` | str lub `null` | data słownie, np. „19 września 1979”; gdy źródło podaje przedział, dwa lata: „1979/1980” |
+| `died` | str lub `null` | data słownie |
 | `ancestry` | str lub `null` | |
+| `occupation` | str lub `null` | zajęcie lub funkcja, krótko |
+| `quidditch` | str lub `null` | pozycja i drużyna |
+| `groups` | str lub `null` | organizacje, np. „Zakon Feniksa” |
 | `patronus` | str lub `null` | |
+| `animagus` | str lub `null` | postać zwierzęca |
+| `boggart` | str lub `null` | tylko gdy źródło podaje konkretny kształt |
+| `looks` | str lub `null` | włosy i oczy, krótko |
 | `wand` | str lub `null` | drewno i długość |
 | `wand_core` | str lub `null` | |
 | `volumes` | list[int] | niepusta, rosnąco, bez powtórzeń |
@@ -62,7 +70,7 @@ Wymagany rekord `hermione-granger` (patrz `03`).
 | `id` | dwa slugi połączone `--` | `<source_id>--<target_id>`, np. `hermione-granger--draco-malfoy` |
 | `source_id` | id postaci | przy `teacher` to nauczyciel |
 | `target_id` | id postaci | |
-| `type` | `friend` \| `conflict` \| `teacher` | |
+| `type` | `friend` \| `family` \| `family_conflict` \| `teacher` \| `conflict` | `family`: krewni, powinowaci i małżeństwa zawarte w trakcie tomów; `family_conflict`: rodzina w konflikcie |
 | `strength` | int 1–3 | |
 | `note` | str | jedno zdanie własnymi słowami |
 

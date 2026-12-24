@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 UNVERIFIED = "do weryfikacji"
 CATEGORIES = ("defensive", "utility", "transfiguration", "unforgivable")
-RELATION_TYPES = ("friend", "conflict", "teacher")
+RELATION_TYPES = ("friend", "family", "family_conflict", "teacher", "conflict")
 TRAITS = ("courage", "wisdom", "loyalty", "ambition")
 BOTTLES = ("cone", "round", "square")
 FILMS = ("1", "2", "3", "4", "5", "6", "7.1", "7.2")
@@ -132,9 +132,17 @@ _FIELDS: dict[str, dict[str, Check]] = {
         "initials": _initials,
         "house": _nullable(_one_of(HOUSES)),
         "affiliation": _nullable(_text()),
+        "alias": _nullable(_text()),
         "born": _nullable(_text()),
+        "died": _nullable(_text()),
         "ancestry": _nullable(_text()),
+        "occupation": _nullable(_text()),
+        "quidditch": _nullable(_text()),
+        "groups": _nullable(_text()),
         "patronus": _nullable(_text()),
+        "animagus": _nullable(_text()),
+        "boggart": _nullable(_text()),
+        "looks": _nullable(_text()),
         "wand": _nullable(_text()),
         "wand_core": _nullable(_text()),
         "volumes": _list(_VOLUME, empty=False, unique=True, ascending=True),

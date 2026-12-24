@@ -88,7 +88,7 @@ Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests
 - Tytuły: **Gelasio 700**. Treść: **Inter 400/500/600**. Pliki w `static/fonts/` z polskimi znakami, z dołączonymi licencjami OFL.
 - Rozmiary: H1 44 px, H2 22–27 px, treść 15–16 px, opis najmniejszy 12,5 px. Nic mniejszego.
 - Promienie: karty 16–20 px, przyciski 10 px, plakietki filtrów 999 px (pigułka).
-- Ikony: własne liniowe SVG w `static/icons/`, `viewBox="0 0 24 24"`, `stroke-width="1.8"`, `fill="none"`, `stroke="currentColor"`. Ikony domów i `moon` mogą mieć też pełne kształty (`fill="currentColor"`), bo sama linia jest w małym rozmiarze nieczytelna. Minimalny zestaw: `moon`, `lion`, `snake`, `eagle`, `badger`, `search`, `book`, `door`, `link`, `close`, `arrow-up`, `arrow-down`, `download`.
+- Ikony: własne liniowe SVG w `static/icons/`, `viewBox="0 0 24 24"`, `stroke-width="1.8"`, `fill="none"`, `stroke="currentColor"`. Ikony domów i `moon` mogą mieć też pełne kształty (`fill="currentColor"`), bo sama linia jest w małym rozmiarze nieczytelna. Minimalny zestaw: `moon`, `lion`, `snake`, `eagle`, `badger`, `search`, `book`, `door`, `link`, `close`, `arrow-up`, `arrow-down`, `download`, `heart`, `home`.
 
 ## 6. Układ i rozmiary
 

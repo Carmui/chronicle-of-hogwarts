@@ -24,7 +24,8 @@ SOURCE = "Przykładowe źródło"
 def _character(id):
     return {
         "id": id, "name": "Jan Testowy", "short_name": "Jan", "initials": "JT", "house": None, "affiliation": None,
-        "born": None, "ancestry": None, "patronus": None, "wand": None, "wand_core": None, "volumes": [1, 3],
+        "alias": None, "born": None, "died": None, "ancestry": None, "occupation": None, "quidditch": None, "groups": None,
+        "patronus": None, "animagus": None, "boggart": None, "looks": None, "wand": None, "wand_core": None, "volumes": [1, 3],
     }  # fmt: skip
 
 

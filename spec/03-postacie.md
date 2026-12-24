@@ -16,10 +16,10 @@ Wybierasz osobę i widzisz, z kim i jak jest związana. Klikając kolejne osoby 
 
 **Pod spodem trzy kolumny:**
 1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (`km/components/pick_list.py` z fundamentu, wysokość do dołu okna), alfabetycznie po `name` (`sort_key_pl`). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (600, kolor `on_c` domu, na `neutral` biały), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
-2. **Sieć relacji, reszta szerokości:** H2 „Sieć relacji”, legenda stylów linii, komponent sieci.
+2. **Sieć relacji, reszta szerokości:** H2 „Sieć relacji” i legenda typów relacji, oba wyśrodkowane nad siecią, pod nimi komponent sieci.
 3. **Karta, 372 px:** karta kolekcjonerska.
 
-Przy 1280 px karta przechodzi pod sieć. Poniżej 900 px wszystko jest w jednej kolumnie.
+Odstęp między kolumnami: 56 px, a poniżej 1536 px 48 px. Poniżej 1440 px karta przechodzi pod sieć. Poniżej 1000 px lista ma 252 px. Poniżej 900 px wszystko jest w jednej kolumnie.
 
 ## Sieć relacji (komponent v2, SVG)
 
@@ -30,16 +30,17 @@ Zawartość:
 - Relacje między osobami z obwodu: linie 1,5 px w kolorze `line`, pod głównymi liniami.
 
 Kodowanie:
-- **Typ relacji = styl linii** (czytelny bez koloru): przyjaźń ciągła, konflikt kreskowana `8 6`, nauczyciel kropkowana `2 6` z zaokrąglonymi końcami. Kolor linii `ink` z przezroczystością 80%, grubość 2 + `strength` × 0,5 px.
-- Legenda nad siecią: odcinek każdego stylu z podpisem „przyjaźń”, „konflikt”, „nauczyciel”.
+- **Typ relacji = znaczek w połowie linii** (czytelny bez koloru): koło 26 px (tło `card`, obwódka `ink`) z ikoną 16 px: przyjaźń `heart`, rodzina `home`, nauczyciel `book`, konflikt `close`. Rodzina w konflikcie (`family_conflict`) ma na linii dwa znaczki obok siebie, `home` i `close`, i opis „rodzina i konflikt”. Wszystkie linie są ciągłe, w kolorze `ink` z przezroczystością 80%, o grubości 1 + `strength` × 0,5 px.
+- Legenda nad siecią: odcinek linii ze znaczkiem i podpisem „przyjaźń”, „rodzina”, „nauczyciel”, „konflikt”.
+- Gdy w środku jest nauczyciel, jego uczeń ma w opisie typ „uczeń” (znaczek bez zmian).
 - Kolor koła = dom (`c`), `neutral` dla osób spoza domów.
 
 Rozkład:
-- **Deterministyczny**: ta sama osoba zawsze daje ten sam obraz. Osoby z obwodu leżą na okręgu, pogrupowane po typie (przyjaciele, potem nauczyciele, potem konflikty), w grupie alfabetycznie. Pierwszy kąt zaczyna się od góry. Bez symulacji fizycznej.
+- **Deterministyczny**: ta sama osoba zawsze daje ten sam obraz. Osoby z obwodu leżą na okręgu, pogrupowane po typie (przyjaciele, rodzina, rodzina w konflikcie, nauczyciele, konflikty), w grupie alfabetycznie. Pierwszy kąt zaczyna się od góry. Bez symulacji fizycznej.
 - Promień okręgu dobrany tak, żeby etykiety mieściły się w polu komponentu.
 
 Zachowanie:
-- Kliknięcie koła ustawia `character_id`: nowa osoba trafia do środka, karta i lista się aktualizują.
+- Kliknięcie koła, etykiety albo znaczka ustawia `character_id`: nowa osoba trafia do środka, karta i lista się aktualizują.
 - Najechanie lub fokus na kole: pozostałe węzły i linie przygasają do 25%, a pod siecią pojawia się `note` relacji.
 - Koła to `<button>` z `aria-label="<name>, <typ relacji>"`. Tab przechodzi po kołach w kolejności rozkładu.
 - Komponent zawiera ukrytą wizualnie listę relacji dla czytników ekranu.
@@ -49,7 +50,7 @@ Zachowanie:
 - Tło gradient `d` → `dd`, promień 20 px, wewnętrzna ramka 2 px w kolorze `a` z marginesem 12 px.
 - Pole portretowe (łuk u góry, 176×176 px, tło `t` przyciemnione) z inicjałami (Gelasio 700, 64 px, `on_dark`). **Bez zdjęć i podobizn.**
 - Imię i nazwisko (Gelasio 700, 27 px, `on_dark`), pod nim dom albo `affiliation`.
-- Wiersze etykieta/wartość z separatorami: Urodziny, Pochodzenie, Patronus, Różdżka, Rdzeń. Wiersze bez wartości są pominięte.
+- Wiersze etykieta/wartość z separatorami: Znany też jako, Urodziny, Śmierć, Pochodzenie, Zajęcie, Quidditch, Należy do, Patronus, Animag, Bogin, Wygląd, Różdżka, Rdzeń. Wiersze bez wartości są pominięte.
 - Na dole „Występuje w tomach”: 7 kwadratów 36 px z numerami 1–7. Obecne: tło jasne, tekst `ink`. Nieobecne: przygaszone do 30%. Każdy kwadrat ma `aria-label="Tom N: występuje|nie występuje"`.
 
 ## Zachowanie strony
@@ -62,10 +63,10 @@ Zachowanie:
 
 ## Dane
 
-Uzupełnij `characters.json` do co najmniej 25 osób, a `relations.json` tak, żeby każda postać miała przynajmniej 1 relację. Rekord wymagany, `"do weryfikacji"`:
+Uzupełnij `characters.json` do co najmniej 100 osób, a `relations.json` tak, żeby każda postać miała przynajmniej 1 relację. Rekord wymagany, `"do weryfikacji"`:
 
 - `hermione-granger`: Hermiona Granger, Gryffindor, urodzona 19 września 1979, rodzina mugolska, patronus wydra, różdżka z winorośli 10¾ cala, rdzeń z włókna smoczego serca, tomy 1–7.
-- Jej relacje: przyjaźń z Harrym, Ronem, Ginny, Luną, Neville'em, Hagridem i Wiktorem Krumem (Krum: `house: null`, `affiliation: "Durmstrang"`); konflikt z Draco; nauczyciele Snape i McGonagall.
+- Jej relacje: przyjaźń z Harrym, Ronem, Ginny, Luną, Neville'em, Hagridem i Wiktorem Krumem (Krum: `house: null`, `affiliation: "Durmstrang"`); konflikt z Draco; nauczyciele Snape i McGonagall. To relacje wymagane, może ich być więcej.
 
 Opisy relacji (`note`) piszesz własnymi słowami, bez cytatów.
 
@@ -79,5 +80,5 @@ Opisy relacji (`note`) piszesz własnymi słowami, bez cytatów.
 - [ ] Typ relacji jest czytelny na zrzucie w odcieniach szarości.
 - [ ] Etykiety nie przecinają linii ani innych etykiet (test geometryczny na wyniku funkcji rozkładu).
 - [ ] Test: każda relacja wskazuje istniejące postacie, para występuje raz.
-- [ ] Test: `characters.json` ma co najmniej 25 rekordów i każda postać ma co najmniej 1 relację.
+- [ ] Test: `characters.json` ma co najmniej 100 rekordów i każda postać ma co najmniej 1 relację.
 - [ ] Skala: na wygenerowanych danych (fixture `data_dir`, 300 postaci, 600 relacji) strona renderuje się w `AppTest` w mniej niż 3 s, a lista ma stałą liczbę widżetów Streamlita, niezależną od liczby postaci. Wygenerowane rekordy żyją tylko w teście, nie w `data/`.

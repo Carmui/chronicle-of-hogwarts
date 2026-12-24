@@ -455,6 +455,7 @@ def test_theme_changes_only_on_the_result(open_quiz):
     ]
     page.get_by_role("button", name="Zobacz postacie z twojego domu").click()
     page.wait_for_url("**/postacie?dom=slytherin")
+    wait_ready(page)  # nagłówek przerysowuje się po zmianie adresu
     page.locator(SEL_MENU).get_by_role("link", name="Tiara Przydziału").click()
     name.wait_for()
     assert curtain.count() == 0  # napięcie tylko przy pierwszym wejściu

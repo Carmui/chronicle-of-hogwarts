@@ -1,5 +1,139 @@
-"""Postacie."""
+"""Postacie: lista z filtrami, sieć relacji i karta wybranej osoby."""
 
-from km.ui import page_header
+import streamlit as st
 
-page_header("Postacie", "Wybierz osobę, żeby zobaczyć jej relacje i kartę")
+from km.components.character_card import character_card
+from km.components.pick_list import PickRow, pick_list
+from km.components.relation_graph import affiliation, circle_colors, relation_graph
+from km.data import load_characters, load_relations, load_volumes
+from km.theme import HOUSES
+from km.ui import Pill, active_filter, empty_state, filter_pills, normalize, page_header, sort_key_pl
+
+# Kolumny układa siatka, bo przy 1280 px karta ma stać pod siecią, a lista obok obu.
+CSS = """
+.st-key-ch_top { justify-content: space-between; align-items: flex-start; gap: 16px 24px; min-height: 90px; }
+.st-key-ch_filters { gap: 10px; align-items: flex-end; }
+.st-key-ch_layout {
+  display: grid; grid-template-columns: 292px minmax(0, 1fr) 372px; gap: 24px 56px; align-items: start; margin-top: 24px;
+}
+.st-key-ch_layout > *, .st-key-ch_layout > * > * { width: 100% !important; min-width: 0; max-width: none; }
+.st-key-ch_side { gap: 12px; }
+/* Od góry okna do listy jest 290 px, a pod nią zostaje margines strony. */
+.st-key-ch_list { --ch-list-height: max(320px, calc(100vh - 290px - var(--km-gutter))); }
+.st-key-ch_network { gap: 14px; }
+.st-key-ch_network h2 { text-align: center; }
+
+/* Mniejszy odstęp zostawia sieci pole 600 px przy oknie 1440 px. */
+@media (max-width: 1535.98px) {
+  .st-key-ch_layout { column-gap: 48px; }
+}
+@media (max-width: 1439.98px) {
+  .st-key-ch_layout { grid-template-columns: 292px minmax(0, 1fr); }
+  .st-key-ch_layout > :nth-child(1) { grid-row: 1 / span 2; }
+  .st-key-ch_layout > :nth-child(3) { grid-column: 2; }
+}
+/* Węższa lista zostawia sieci najmniejsze pole, 520 px. */
+@media (max-width: 999.98px) {
+  .st-key-ch_layout { grid-template-columns: 252px minmax(0, 1fr); }
+}
+@media (max-width: 899.98px) {
+  .st-key-ch_top { flex-direction: column; }
+  .st-key-ch_filters { align-items: flex-start; }
+  .st-key-ch_filters > * > * { justify-content: flex-start; }
+  .st-key-ch_layout { grid-template-columns: minmax(0, 1fr); }
+  .st-key-ch_layout > :nth-child(n) { grid-row: auto; grid-column: 1; }
+  .st-key-ch_list { --ch-list-height: 320px; }
+}
+"""
+
+
+# --- Zmiany stanu (callbacki) -------------------------------------------------
+
+
+def choose_character(character_id: str) -> None:
+    st.session_state["character_id"] = character_id
+
+
+def choose_house(house: str | None) -> None:
+    st.session_state["character_house_filter"] = house
+
+
+def clear_volume() -> None:
+    st.session_state["volume"] = None
+
+
+def clear_filters() -> None:
+    choose_house(None)
+    clear_volume()
+    st.session_state["ch_search"] = ""
+
+
+# --- Elementy -----------------------------------------------------------------
+
+
+def matching(characters: list[dict], query: str, house: str | None, volume: int | None) -> list[dict]:
+    """Postacie, które spełniają wszystkie filtry, alfabetycznie."""
+    text = normalize(query)
+    found = [
+        person
+        for person in characters
+        if text in normalize(person["name"])
+        and (house is None or person["house"] == house)
+        and (volume is None or volume in person["volumes"])
+    ]
+    return sorted(found, key=lambda person: sort_key_pl(person["name"]))
+
+
+def list_row(person: dict) -> PickRow:
+    return PickRow(person["id"], person["name"], affiliation(person), person["initials"], *circle_colors(person))
+
+
+def top_row(house: str | None, volume: int | None) -> None:
+    with st.container(key="ch_top", horizontal=True):
+        page_header("Postacie", "Wybierz osobę, żeby zobaczyć jej relacje i kartę")
+        with st.container(key="ch_filters", width="content"):
+            options = [Pill(None, "Wszystkie domy"), *(Pill(h.key, h.name, h.key) for h in HOUSES.values())]
+            filter_pills("ch_house", options, house, choose_house, align="right")
+            if volume is not None:
+                title = next(v["short_title"] for v in load_volumes()[0] if v["id"] == volume)
+                active_filter("ch_volume", "Tom", title, clear_volume)
+
+
+def main() -> None:
+    characters, _ = load_characters()
+    relations, _ = load_relations()
+    by_id = {person["id"]: person for person in characters}
+    state = st.session_state
+    house, volume = state["character_house_filter"], state["volume"]
+
+    st.html(f"<style>{CSS}</style>")
+    top_row(house, volume)
+    with st.container(key="ch_layout"):
+        with st.container(key="ch_side"):
+            query = st.text_input(
+                "Szukaj postaci",
+                key="ch_search",
+                placeholder="Szukaj postaci",
+                label_visibility="collapsed",
+                live=True,
+            )
+            if found := matching(characters, query, house, volume):
+                pick_list(
+                    [list_row(person) for person in found],
+                    state["character_id"],
+                    key="ch_list",
+                    label="Postacie",
+                    height="var(--ch-list-height)",
+                    on_pick=choose_character,
+                )
+            else:
+                empty_state("ch_none", "Nikt nie pasuje do filtrów", "Wyczyść filtry", clear_filters)
+        # Wybrana osoba zostaje w sieci i na karcie także wtedy, gdy filtry ukryją ją na liście.
+        if person := by_id.get(state["character_id"]):
+            with st.container(key="ch_network"):
+                st.html("<h2>Sieć relacji</h2>")
+                relation_graph(person, by_id, relations, key="ch_graph", on_pick=choose_character)
+            character_card(person)
+
+
+main()
