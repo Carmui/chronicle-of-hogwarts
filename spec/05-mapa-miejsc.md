@@ -65,7 +65,6 @@ W pierwszej wersji zamiast punktów nad mapą pojawia się karta: „Mapa świat
 | `durham` | Durham | 54.7734 | -1.5762 | krużganki szkoły | 7 |
 | `alnwick` | Alnwick | 55.4156 | -1.7060 | lekcje latania | 8 |
 | `glenfinnan` | Glenfinnan | 56.8762 | -5.4316 | wiadukt kolejowy | 9 |
-| `freshwater-west` | Freshwater West | 51.6600 | -5.0600 | plaża i domek | `null` |
 
 Pole `films` uzupełniaj tylko ze źródeł (z linkiem w `source`). Bez źródła zostaw pustą listę: takie miejsce nie jest przygaszane przy filtrze „Wszystkie”, a przy innym filtrze tak.
 

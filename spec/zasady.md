@@ -1,10 +1,10 @@
-# Zasady projektu „Chronicle of Hogwarts”
+# Zasady projektu „Kroniki Hogwartu”
 
 Ten plik czyta każdy agent przed każdym zadaniem. Jest nadrzędny wobec specyfikacji stron: gdy coś się kłóci, wygrywa ten plik, a konflikt opisz w raporcie.
 
 ## 1. Produkt
 
-Fanowski dashboard o świecie Harry'ego Pottera. Nazwa aplikacji to „Chronicle of Hogwarts” (zawsze w tej formie, nie tłumaczymy jej). Pozostały interfejs wyłącznie po polsku. Estetyka: biblioteka czarodzieja (książki, pergamin, fiolki, koperta). Zasada nadrzędna: **każda ozdoba albo pokazuje dane, albo jest klikalna i dokądś prowadzi**. Czysta dekoracja jest dozwolona tylko jako tło dla takich elementów.
+Fanowski dashboard o świecie Harry'ego Pottera. Nazwa aplikacji to „Kroniki Hogwartu” (zawsze w tej formie). Cały interfejs jest wyłącznie po polsku. Estetyka: biblioteka czarodzieja (książki, pergamin, fiolki, koperta). Zasada nadrzędna: **każda ozdoba albo pokazuje dane, albo jest klikalna i dokądś prowadzi**. Czysta dekoracja jest dozwolona tylko jako tło dla takich elementów.
 
 Pięć stron:
 

@@ -1,6 +1,6 @@
-# Chronicle of Hogwarts
+# Kroniki Hogwartu
 
-Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji jest po angielsku, reszta interfejsu po polsku.
+Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Cały interfejs, razem z nazwą aplikacji, jest po polsku.
 
 ## Zanim zaczniesz
 
@@ -27,7 +27,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Nazwa aplikacji j
 | Etap | Pliki |
 |---|---|
 | 01 Fundament | `app.py`, `km/theme.py`, `km/data.py`, `km/ui.py`, `km/geo.py`, `km/components/pick_list.py`, `.streamlit/`, `static/icons/`, `data/geo/`, `tools/`, `tests/conftest.py` |
-| 02 Strona główna | `views/home.py`, `km/components/{bookshelf,house_vials,envelope,mini_map}.py`, `data/{volumes,houses}.json` |
+| 02 Strona główna | `views/home.py`, `km/components/{bookshelf,drawers,house_vials,envelope,mini_map}.py`, `data/{volumes,houses}.json` |
 | 03 Postacie | `views/characters.py`, `km/components/{relation_graph,character_card}.py`, `data/{characters,relations}.json` |
 | 04 Zaklęcia | `views/spells.py`, `km/components/{spellbook,potion_shelf}.py`, `data/{spells,potions}.json` |
 | 05 Mapa | `views/map.py`, `km/components/parchment_map.py`, `data/places.json` |

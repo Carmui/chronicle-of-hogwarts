@@ -28,8 +28,9 @@ CSS = """
 .qu-badge { display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 .st-key-qu_start_buttons { justify-content: center; }
 
-.st-key-qu_layout { gap: 24px; flex-wrap: nowrap; align-items: flex-start; margin-top: 16px; }
-.st-key-qu_question, .st-key-qu_verdict { padding: 40px; gap: 24px; }
+.st-key-qu_layout { gap: 24px; flex-wrap: nowrap; align-items: stretch; margin-top: 16px; }
+.st-key-qu_question { padding: 40px; gap: 24px; }
+.st-key-qu_verdict { padding: 32px 40px; gap: 18px; }
 .qu-count { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
 .qu-track { height: 8px; border-radius: 999px; background: var(--km-line); overflow: hidden; }
 .qu-track > div { height: 100%; border-radius: 999px; }
@@ -37,8 +38,8 @@ CSS = """
 .st-key-qu_nav { justify-content: space-between; }
 .st-key-qu_nav > :last-child { margin-left: auto; }
 .st-key-qu_back button { padding-left: 0; padding-right: 0; }
-/* Streamlit odbiera nieaktywnemu przyciskowi tło, a sam napis jest wtedy nieczytelny. */
-.st-key-qu_next button:disabled { background: var(--km-t); border-color: var(--km-t); color: #FFFFFF; }
+/* Streamlit odbiera nieaktywnemu przyciskowi tło, także pod kursorem, a sam napis jest wtedy nieczytelny. */
+.st-key-qu_next button:is(:disabled, :disabled:hover) { background: var(--km-t); border-color: var(--km-t); color: #FFFFFF; }
 
 .st-key-qu_side { gap: 24px; }
 .st-key-qu_profile { padding: 24px; gap: 8px; }
@@ -55,12 +56,22 @@ CSS = """
 .qu-verdict > div { padding-top: 12px; border-top: 2px solid var(--km-t); }
 .qu-verdict dt { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--km-t); }
 .qu-verdict dd { margin: 0; font-size: 16px; line-height: 1.5; }
-.st-key-qu_verdict h3 { margin: 8px 0 16px; }
+.st-key-qu_verdict h3 { margin: 4px 0 16px; }
 .st-key-qu_verdict ul.qu-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .st-key-qu_verdict .qu-bars li { margin: 0; padding: 0; font-size: 15px; }
 .qu-bars li > div:first-child { display: flex; justify-content: space-between; margin-bottom: 6px; }
 .qu-bars strong { font-weight: 600; }
 
+/* Obie kolumny kończą się równo, a wysokość mieści najdłuższe pytanie, więc strona nie skacze.
+   Wolne miejsce biorą kafelki odpowiedzi i karta profilu. */
+@media (min-width: 900px) {
+  .st-key-qu_layout { min-height: 584px; }
+  .st-key-qu_question > .st-key-qu_cards { flex: 1 0 auto; }
+  .st-key-qu_cards div { height: 100%; }
+  .st-key-qu_side > :has(> .st-key-qu_profile) { flex: 1 0 auto; }
+  .st-key-qu_profile > .st-key-qu_radar { margin: auto 0; }
+  .st-key-qu_verdict > :last-child { margin-top: auto; }
+}
 @media (max-width: 899.98px) {
   .st-key-qu_layout { flex-direction: column; }
   .st-key-qu_layout > *, .st-key-qu_side { width: 100% !important; flex: none; }
@@ -130,7 +141,7 @@ def house_badge(house: House, size: int) -> str:
     )
 
 
-def radar_figure(values: dict[str, float], answered: bool) -> go.Figure:
+def radar_figure(values: dict[str, float], answered: bool, height: int) -> go.Figure:
     """Radar cech. Plotly nie zna zmiennych CSS, więc dostaje kolory z tokenów."""
     main = get_house().t
     red, green, blue = (int(main[i : i + 2], 16) for i in (1, 3, 5))
@@ -155,7 +166,7 @@ def radar_figure(values: dict[str, float], answered: bool) -> go.Figure:
         )  # fmt: skip
     line = COMMON["line"]
     figure.update_layout(
-        height=290,
+        height=height,
         margin={"l": 72, "r": 72, "t": 32, "b": 32},
         showlegend=False,
         paper_bgcolor="rgba(0,0,0,0)",
@@ -177,7 +188,7 @@ def radar_figure(values: dict[str, float], answered: bool) -> go.Figure:
     return figure
 
 
-def profile_card(title: str, questions: list[dict], answers: dict[str, str]) -> None:
+def profile_card(title: str, questions: list[dict], answers: dict[str, str], height: int) -> None:
     values = radar(questions, answers)
     if answers:
         summary = ", ".join(f"{TRAIT_LABELS[trait]} {value:.0%}" for trait, value in values.items())
@@ -186,7 +197,7 @@ def profile_card(title: str, questions: list[dict], answers: dict[str, str]) -> 
     with st.container(key="qu_profile"):
         st.html(f'<h2>{escape(title)}</h2>')
         st.plotly_chart(
-            radar_figure(values, bool(answers)),
+            radar_figure(values, bool(answers), height),
             key="qu_radar",
             theme=None,
             alt=summary,
@@ -243,7 +254,7 @@ def question_screen(questions: list[dict], quiz: dict) -> None:
                     args=(questions,) if last else (step + 1,),
                 )
         with st.container(key="qu_side", width=390):
-            profile_card("Twój profil do tej pory", questions, quiz["answers"])
+            profile_card("Twój profil do tej pory", questions, quiz["answers"], height=260)
             with st.container(key="qu_wait"):
                 badges = "".join(house_badge(house, 52) for house in HOUSES.values())
                 st.html(
@@ -288,7 +299,7 @@ def result_screen(questions: list[dict], quiz: dict) -> None:
                     st.switch_page("views/characters.py", query_params={"dom": st.session_state["house"]})
                 st.button("Zacznij od nowa", key="qu_restart", on_click=restart)
         with st.container(key="qu_side", width=390):
-            profile_card("Twój profil", questions, quiz["answers"])
+            profile_card("Twój profil", questions, quiz["answers"], height=290)
 
 
 def main() -> None:

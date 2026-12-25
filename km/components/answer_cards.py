@@ -11,7 +11,9 @@ from km.ui import COMPONENT_CSS
 _HTML = '<div class="cards" role="radiogroup"></div>'
 
 _CSS = COMPONENT_CSS + """
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Kafelki dzielą między siebie wysokość, którą da im strona. */
+div:has(.cards) { height: 100%; }
+.cards { height: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; }
 .card {
   display: flex; align-items: center; min-height: 96px; padding: 22px; text-align: left; border-radius: 16px;
   background: var(--km-card); border: 1px solid var(--km-line);

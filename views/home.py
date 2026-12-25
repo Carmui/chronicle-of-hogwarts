@@ -1,14 +1,17 @@
 """Strona główna: półka z tomami, wyszukiwarka, punkty domów, koperta i mini mapa."""
 
+from html import escape
+
 import streamlit as st
 
 from km.components.bookshelf import bookshelf
+from km.components.drawers import Drawer, drawers
 from km.components.envelope import envelope
 from km.components.house_vials import FULL, house_vials
 from km.components.mini_map import mini_map
 from km.data import load_characters, load_geo, load_houses, load_places, load_potions, load_spells, load_volumes
 from km.theme import SEL_INPUT, icon_mask
-from km.ui import active_filter, normalize, page_header, plural_pl, sample_note, sort_key_pl
+from km.ui import normalize, page_header, plural_pl, sample_note, sort_key_pl
 
 MAX_RESULTS = 8
 RESULT_LABELS = {"character": "Postać", "spell": "Zaklęcie", "potion": "Eliksir"}
@@ -58,10 +61,13 @@ CSS = f"""
 [class*="st-key-ho_result_spell"] button::after {{ content: "{RESULT_LABELS["spell"]}"; }}
 [class*="st-key-ho_result_potion"] button::after {{ content: "{RESULT_LABELS["potion"]}"; }}
 
-.st-key-ho_shelf {{ gap: 8px; }}
-/* Stała wysokość wiersza: plakietka filtra nie przesuwa półki. */
-.st-key-ho_shelf_top {{ align-items: center; gap: 8px 20px; min-height: 38px; }}
+.st-key-ho_shelf {{ gap: 0; margin-top: calc(-1 * var(--ho-gap, 32px) + 4px); }}
+/* Stała wysokość wiersza: zmienia się tylko treść zdania, półka stoi w miejscu. */
+.st-key-ho_shelf_top {{ align-items: center; flex: none; min-height: 38px; height: 38px; }}
+/* Szuflady zaczynają się zaraz pod listwą półki, w miejscu jej cienia. */
+.st-key-ho_drawers {{ position: relative; margin-top: -16px; }}
 .st-key-ho_shelf p {{ margin: 0; font-size: 16px; line-height: 1.5; }}
+.st-key-ho_shelf p strong {{ color: var(--km-t); }}
 
 .st-key-ho_cards {{ display: grid; grid-template-columns: 45fr 55fr; gap: 24px; align-items: stretch; }}
 .st-key-ho_cards > *, .st-key-ho_cards > * > * {{ width: 100% !important; min-width: 0; max-width: none; }}
@@ -73,7 +79,7 @@ CSS = f"""
 @media (min-width: 1280px) {{
   .st-key-ho_layout {{
     --ho-fit: clamp(0px, 100vh - 880px, 174px);
-    --ho-book-height: calc(195px + .32 * var(--ho-fit));
+    --ho-book-height: calc(197px + .41 * var(--ho-fit));
     --ho-vial-height: calc(130px + .34 * var(--ho-fit));
     --ho-gap: calc(16px + .09 * var(--ho-fit));
     --ho-card-padding: calc(18px + .035 * var(--ho-fit));
@@ -138,10 +144,6 @@ def toggle_volume(volume: int) -> None:
     st.session_state["volume"] = None if volume == current else volume
 
 
-def clear_volume() -> None:
-    st.session_state["volume"] = None
-
-
 def open_view(path: str) -> None:
     st.switch_page(path, query_params={"dom": st.session_state["house"]})
 
@@ -158,15 +160,9 @@ def open_result(kind: str, item_id: str) -> None:
 # --- Elementy -----------------------------------------------------------------
 
 
-def top_row(characters: list[dict], spells: list[dict], potions: list[dict], places: list[dict]) -> None:
-    people, magic = counts(characters, spells, potions, st.session_state["volume"])
+def top_row(characters: list[dict], spells: list[dict], potions: list[dict]) -> None:
     with st.container(key="ho_top", horizontal=True):
-        page_header(
-            "Co dziś otwieramy?",
-            f"**{people}** {plural_pl(people, 'postać', 'postacie', 'postaci')}, "
-            f"**{magic}** {plural_pl(magic, 'zaklęcie i eliksir', 'zaklęcia i eliksiry', 'zaklęć i eliksirów')}, "
-            f"**{len(places)}** {plural_pl(len(places), 'miejsce', 'miejsca', 'miejsc')} na mapie",
-        )
+        page_header("Co dziś otwieramy?")
         with st.container(key="ho_search_box"):
             query = st.text_input(
                 "Szukaj postaci lub zaklęcia",
@@ -190,14 +186,37 @@ def search_results(results: list[tuple[str, dict]]) -> None:
 
 def shelf(volumes: list[dict]) -> None:
     selected = st.session_state["volume"]
-    with st.container(key="ho_shelf"):
-        with st.container(key="ho_shelf_top", horizontal=True):
-            st.html("<h2>Półka z tomami</h2>", width="content")
-            if selected is not None:
-                title = next(volume["short_title"] for volume in volumes if volume["id"] == selected)
-                active_filter("ho_volume", "Filtr", title, clear_volume)
-        st.html("<p>Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, żeby filtrować cały dashboard.</p>")
-        bookshelf(volumes, selected, key="ho_books", on_pick=toggle_volume)
+    text = "Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, żeby filtrować cały dashboard."
+    if selected is not None:
+        title = next(volume["short_title"] for volume in volumes if volume["id"] == selected)
+        text = f"Postacie i zaklęcia są teraz tylko z tomu <strong>{escape(title)}</strong>."
+    with st.container(key="ho_shelf_top", horizontal=True):
+        st.html(f"<p>{text}</p>")
+    bookshelf(volumes, selected, key="ho_books", on_pick=toggle_volume)
+
+
+def drawer_row(characters: list[dict], spells: list[dict], potions: list[dict], places: list[dict]) -> None:
+    people, magic = counts(characters, spells, potions, st.session_state["volume"])
+    picked = drawers(
+        [
+            Drawer("views/characters.py", people, plural_pl(people, "postać", "postacie", "postaci"), "Postacie"),
+            Drawer(
+                "views/spells.py",
+                magic,
+                plural_pl(magic, "zaklęcie i eliksir", "zaklęcia i eliksiry", "zaklęć i eliksirów"),
+                "Zaklęcia i eliksiry",
+            ),
+            Drawer(
+                "views/map.py",
+                len(places),
+                f"{plural_pl(len(places), 'miejsce', 'miejsca', 'miejsc')} na mapie",
+                "Mapa miejsc",
+            ),
+        ],
+        key="ho_drawers",
+    )
+    if picked:
+        open_view(picked)
 
 
 def cards() -> None:
@@ -230,8 +249,10 @@ def main() -> None:
     st.html(f"<style>{CSS}</style>")
     with st.container(key="ho_layout"):
         with st.container(key="ho_content"):
-            top_row(characters, spells, potions, places)
-            shelf(volumes)
+            top_row(characters, spells, potions)
+            with st.container(key="ho_shelf"):
+                shelf(volumes)
+                drawer_row(characters, spells, potions, places)
             cards()
         map_panel(places)
 

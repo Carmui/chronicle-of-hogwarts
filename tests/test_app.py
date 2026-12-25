@@ -169,7 +169,7 @@ def _expect_house(page, key):
 def test_direct_address(open_app, name):
     page = open_app(name)
     title = VIEWS[name][1]
-    assert page.title() == f"{title} · Chronicle of Hogwarts"
+    assert page.title() == f"{title} · Kroniki Hogwartu"
     assert page.locator(f"{SEL_NAV_ACTIVE} a").inner_text() == title
     assert page.locator(f"{SEL_MENU} a[aria-current=page]").count() == 1
     assert page.locator(f"{SEL_PAGE} h1").count() == 1

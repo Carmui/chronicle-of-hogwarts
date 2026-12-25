@@ -60,7 +60,7 @@ Zachowanie:
 - Domyślnie wybrana jest `hermione-granger`.
 - Filtr domu (`character_house_filter`), wyszukiwarka i `volume` (postać musi mieć ten tom w `volumes`) zawężają listę.
 - Jeśli wybrana osoba wypadnie z listy, karta i sieć zostają bez zmian.
-- Aktywny filtr tomu jest widoczny jako plakietka „Tom: <short_title>” z przyciskiem zdjęcia filtru.
+- Aktywny filtr tomu jest widoczny jako mała otwarta książka (204×84 px) obok tytułu strony: „Tom” i numer, `short_title`, krzyżyk na rogu. Cała książka jest przyciskiem „Zamknij tom <short_title>”, który zdejmuje filtr. Opis pod H1 zmienia się wtedy na „Postacie z wybranego tomu”. Układ się nie przesuwa.
 - Pusta lista: „Nikt nie pasuje do filtrów” i przycisk „Wyczyść filtry” (czyści dom, wyszukiwanie i `volume`).
 
 ## Dane

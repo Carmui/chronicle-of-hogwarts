@@ -101,10 +101,11 @@ def volume_squares(volumes: Collection[int]) -> str:
 # --- Elementy stron ---------------------------------------------------------
 
 
-def page_header(title: str, subtitle: str) -> None:
-    """H1 i zdanie opisu. `**tekst**` w opisie daje pogrubienie w kolorze motywu."""
+def page_header(title: str, subtitle: str = "") -> None:
+    """H1 i opcjonalne zdanie opisu. `**tekst**` w opisie daje pogrubienie w kolorze motywu."""
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(subtitle))
-    st.html(f'<div class="km-page-header"><h1>{escape(title)}</h1><p>{text}</p></div>')
+    description = f"<p>{text}</p>" if text else ""
+    st.html(f'<div class="km-page-header"><h1>{escape(title)}</h1>{description}</div>')
 
 
 def sample_text(meta: dict, detail: str = "") -> str:

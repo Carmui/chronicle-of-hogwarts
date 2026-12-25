@@ -4,11 +4,11 @@ Wymaga ukończonego `01`.
 
 ## Pliki
 
-`views/home.py`, `km/components/bookshelf.py`, `km/components/house_vials.py`, `km/components/envelope.py`, `km/components/mini_map.py`, `data/volumes.json`, `data/houses.json`, `tests/test_home.py`.
+`views/home.py`, `km/components/bookshelf.py`, `km/components/drawers.py`, `km/components/house_vials.py`, `km/components/envelope.py`, `km/components/mini_map.py`, `data/volumes.json`, `data/houses.json`, `tests/test_home.py`.
 
 ## Cel
 
-Wejście do aplikacji. W ciągu kilku sekund widać, co tu jest, i są trzy drogi dalej: filtr tomu, quiz, mapa. Do tego wyszukiwarka.
+Wejście do aplikacji. W ciągu kilku sekund widać, co tu jest, i są drogi dalej: filtr tomu, szuflady do trzech stron, quiz i mapa. Do tego wyszukiwarka.
 
 ## Układ (1600 px)
 
@@ -22,18 +22,18 @@ Poniżej 1280 px panel mapy przechodzi pod treść i zajmuje pełną szerokość
 
 ### Lewa kolumna, od góry
 
-1. **Nagłówek strony:** H1 „Co dziś otwieramy?” (kolor `t`). Pod nim linia 16 px: „**N** postaci, **N** zaklęć i eliksirów, **N** miejsc na mapie”. Liczby są pogrubione w kolorze `t`, wyliczone z danych i z uwzględnieniem filtru `volume` (miejsca nie są filtrowane). Po prawej, w tym samym rzędzie: pole wyszukiwania 320 px, pigułka, ikona `search`, placeholder „Szukaj postaci lub zaklęcia”.
-2. **Półka z tomami:** H2 „Półka z tomami”, opis „Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, żeby filtrować cały dashboard.”, potem komponent półki.
+1. **Nagłówek strony:** H1 „Co dziś otwieramy?” (kolor `t`). Po prawej, w tym samym rzędzie: pole wyszukiwania 320 px, pigułka, ikona `search`, placeholder „Szukaj postaci lub zaklęcia”.
+2. **Regał:** pod H1 podpowiedź „Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, żeby filtrować cały dashboard.”, potem półka z tomami i pod nią szuflady. Półka i szuflady wyglądają jak jeden mebel. Regał nie ma własnego H2.
 3. **Dwie karty obok siebie:** „Punkty domów” (lewa, ok. 45%) i koperta z zaproszeniem do quizu (prawa).
 
 ### Prawy panel
 
-H2 „Gdzie kręcono magię” (`on_dark`), podtytuł „Plany filmowe w Wielkiej Brytanii”, mini mapa, pod nią lista wszystkich 9 miejsc trasy domyślnej (`route_order` różne od `null`) od północy: nazwa (600, `on_dark`) po lewej, `role` po prawej, separatory 1 px `on_dark` z przezroczystością 15%.
+H2 „Gdzie kręcono magię” (`on_dark`), podtytuł „Plany filmowe w Wielkiej Brytanii”, mini mapa, pod nią lista wszystkich 9 miejsc trasy domyślnej (`route_order` różne od `null`, tyle samo co na szufladzie) od północy: nazwa (600, `on_dark`) po lewej, `role` po prawej, separatory 1 px `on_dark` z przezroczystością 15%.
 
 ## Półka z tomami (kluczowy element)
 
 Kodowanie danych:
-- **Szerokość grzbietu = `chapters × k`**, gdzie `k` dobierasz tak, żeby półka z dekoracjami mieściła się w kolumnie (przy 1600 px `k ≈ 4,15 px`). Wszystkie książki mają tę samą wysokość (195–250 px, zależnie od wysokości okna). Słupki o różnych wysokościach są **wykluczone**.
+- **Szerokość grzbietu = `chapters × k`**, gdzie `k` dobierasz tak, żeby półka z dekoracjami mieściła się w kolumnie (przy 1600 px `k ≈ 4,15 px`). Wszystkie książki mają tę samą wysokość (197–270 px, zależnie od wysokości okna). Słupki o różnych wysokościach są **wykluczone**.
 - Odstęp między książkami 5 px. Książki stoją na listwie półki (12 px, gradient `wood`, cień pod spodem).
 
 Wygląd grzbietu:
@@ -47,11 +47,21 @@ Wygląd grzbietu:
 Zachowanie:
 - Najechanie lub fokus wysuwa książkę o 6 px w górę (przejście 150 ms).
 - Kliknięcie ustawia `volume`. Ponowne kliknięcie tego samego tomu zdejmuje filtr.
-- Wybrana książka zostaje wysunięta i ma `aria-pressed="true"`.
-- Gdy filtr jest aktywny, nad półką widać plakietkę „Filtr: <short_title>” z przyciskiem „Wyczyść”.
+- Wybrana książka otwiera się na półce i ma `aria-pressed="true"`. Ma szerokość 240–316 px i wysokość grzbietów. Na lewej stronie: „Tom” i duży numer, na prawej: `short_title` i liczba rozdziałów. Krzyżyk w kolorze `t` na prawym górnym rogu pokazuje, że kliknięcie zamyka książkę. Oprawa ma kolor grzbietu. Pozostałe tomy się zwężają, a ich proporcje zostają.
+- Otwieranie i zamykanie trwa 300 ms, bez animacji przy `prefers-reduced-motion`.
+- Kliknięcie w dowolne miejsce otwartej książki zdejmuje filtr. Kliknięcie innego grzbietu zamyka ją i otwiera nową.
+- Gdy filtr jest aktywny, podpowiedź nad półką zmienia się w zdanie „Postacie i zaklęcia są teraz tylko z tomu <short_title>.”. Półka się przy tym nie przesuwa. Strona główna nie używa plakietki `active_filter`.
 - Każda książka to `<button aria-label="<short_title>, <N> rozdziałów">`. Strzałki lewo/prawo przenoszą fokus między książkami, Enter/Spacja wybiera.
 
 Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje całość od nowa przy każdym przebiegu (najpierw czyści kontener).
+
+## Szuflady (komponent v2)
+
+- Trzy szuflady w jednym rzędzie pod listwą półki, na całą jej szerokość: „N postaci”, „N zaklęć i eliksirów”, „N miejsc na mapie”. Liczby są z danych i uwzględniają filtr `volume` (miejsca nie są filtrowane).
+- Korpus w odcieniach `wood`, front z fazą, na nim mosiężna ramka z etykietą `card` (liczba Gelasio 700, 21 px, kolor `t`; tekst 15 px, `ink`), pod nią mosiężny uchwyt.
+- Najechanie lub fokus wysuwa szufladę o 12 px (180 ms) i odsłania ciemne wnętrze z kartami.
+- Kliknięcie otwiera Postacie, Zaklęcia albo Mapę. Każda szuflada to `<button aria-label="<strona>: <N> <tekst>">`.
+- Poniżej 760 px szuflady stoją jedna pod drugą.
 
 ## Punkty domów
 
@@ -84,11 +94,12 @@ Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje
 
 ## Kryteria odbioru
 
-- [ ] Stosunek szerokości najgrubszego i najcieńszego grzbietu wynosi 38:17 (±2%).
+- [ ] Stosunek szerokości najgrubszego i najcieńszego grzbietu wynosi 38:17 (±2%), gdy żaden tom nie jest otwarty.
 - [ ] Wszystkie grzbiety mają tę samą wysokość.
-- [ ] Wybrany tom przetrwa przejście na Postacie i powrót; liczby pod H1 zmieniają się po wyborze tomu.
+- [ ] Wybrany tom przetrwa przejście na Postacie i powrót; liczby na szufladach zmieniają się po wyborze tomu.
 - [ ] Półkę da się w całości obsłużyć klawiaturą; czytnik odczytuje np. „Czara Ognia, 37 rozdziałów”.
 - [ ] Probówki: wysokość płynu proporcjonalna do punktów (test na danych komponentu), Gryffindor czerwony w każdym z 4 motywów.
+- [ ] Każda szuflada prowadzi na swoją stronę, myszą i klawiaturą.
 - [ ] Koperta prowadzi do quizu.
 - [ ] Wyszukanie „herm” pokazuje Hermionę; wybór otwiera jej kartę na stronie Postacie.
 - [ ] Etykiety mini mapy nie nachodzą na siebie przy 1280 i 1600 px.

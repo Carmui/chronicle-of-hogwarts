@@ -21,7 +21,7 @@ Wszystkie trzy ekrany mają H1 „Tiara Przydziału” (kolor `t`).
 
 ## Ekran 2: pytanie
 
-Układ (1600 px): opis pod H1 „Odpowiadaj szczerze. Tiara i tak wie swoje.”, potem dwie kolumny: karta pytania (reszta szerokości) i prawa kolumna 390 px.
+Układ (1600 px): opis pod H1 „Odpowiadaj szczerze. Tiara i tak wie swoje.”, potem dwie kolumny: karta pytania (reszta szerokości) i prawa kolumna 390 px. Od 900 px szerokości obie kolumny zaczynają się i kończą na tej samej wysokości, jednakowej dla wszystkich pytań (584 px). Wolne miejsce przejmują kafelki odpowiedzi i karta profilu.
 
 **Karta pytania** (`card`, obramowanie `line`, promień 20 px, padding 40 px):
 - „Pytanie N z 7” (600, 15 px).
@@ -41,7 +41,7 @@ Układ (1600 px): opis pod H1 „Odpowiadaj szczerze. Tiara i tak wie swoje.”,
 - Napięcie: ok. 1,5 s z napisem „Tiara się zastanawia…” i delikatną animacją ikon domów. Przy `prefers-reduced-motion` pomijane. Pokazywane tylko raz, przy pierwszym wejściu na wynik.
 - Nazwa domu (Gelasio 700, 44 px, kolor `t` nowego motywu), ikona domu 64 px, trzy zdania o dopasowaniu własnymi słowami (osobny tekst dla każdego domu, w `km/quiz_logic.py`) w trzech kolumnach z podpisami „Odruch”, „Działanie”, „Dom”; nad każdą kreska 2 px w kolorze `t`, poniżej 900 px jedna pod drugą.
 - Procent dopasowania do wszystkich czterech domów: poziome paski w kolorze `c` domu z nazwą i procentem, malejąco.
-- Końcowy radar (jak wyżej).
+- Końcowy radar (jak wyżej), w karcie tej samej wysokości co karta wyniku.
 - **Motyw zmienia się od razu** na ekranie wyniku przez `set_house()`, a nie w trakcie pytań.
 - Przyciski: „Zobacz postacie z twojego domu” (ustawia `character_house_filter` i otwiera Postacie), „Zacznij od nowa” (czyści `quiz`, motyw zostaje).
 

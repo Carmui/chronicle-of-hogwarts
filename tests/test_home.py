@@ -56,7 +56,7 @@ def test_books_have_order_label_and_two_lines():
         {"id": 1, "short_title": "Czara Ognia", "chapters": 37},
     ]
     first, second = books(volumes, ["red", "blue"])
-    assert first == {"id": 1, "chapters": 37, "lines": ["Czara", "Ognia"], "label": "Czara Ognia, 37 rozdziałów", "color": "red"}
+    assert first == {"id": 1, "chapters": 37, "noun": "rozdziałów", "lines": ["Czara", "Ognia"], "label": "Czara Ognia, 37 rozdziałów", "color": "red"}
     assert second["lines"] == ["Trzy słowa tutaj"] and second["label"].endswith("22 rozdziały")
 
 
@@ -113,13 +113,12 @@ def test_label_settings_from_data_win_when_they_fit():
     assert place_labels([alone]) == {alone["id"]: ("left", -3)}
 
 
-def test_map_shows_only_the_route_from_north():
+def test_map_shows_all_places_from_north():
     data = map_data([], PLACES)
     names = [place["name"] for place in data["places"]]
-    assert set(names) == {p["name"] for p in PLACES if p["route_order"] is not None}
+    assert set(names) == {p["name"] for p in PLACES}  # tyle samo co na szufladzie
     latitude = {p["name"]: p["lat"] for p in PLACES}
     assert names == sorted(names, key=latitude.get, reverse=True)
-    assert "Freshwater West" not in names
     first = next(p for p in data["places"] if p["id"] == ROUTE[0]["id"])
     assert data["route"].startswith(f"M{first['x']} {first['y']}L") and data["route"].count("L") == len(ROUTE) - 1
     assert map_data([], [])["places"] == [] and map_data([], [])["route"] == ""
@@ -149,9 +148,8 @@ def _html(at):
     return "\n".join(element.proto.body for element in at.html)
 
 
-def _header_numbers(at):
-    header = next(element.proto.body for element in at.html if "<h1>" in element.proto.body)
-    return [int(number) for number in re.findall(r"<strong>(\d+)</strong>", header)]
+def _drawer_numbers(at):
+    return [drawer["count"] for drawer in _component(at, "km_drawers")["drawers"]]
 
 
 def _edit(data_dir, name, change):
@@ -163,9 +161,9 @@ def _edit(data_dir, name, change):
 
 def test_default_view(home_app):
     at = home_app()
-    assert _header_numbers(at) == [len(PEOPLE), len(_items("spells")) + len(_items("potions")), len(PLACES)]
+    assert _drawer_numbers(at) == [len(PEOPLE), len(_items("spells")) + len(_items("potions")), len(PLACES)]
     assert _component(at, "km_bookshelf")["selected"] is None
-    assert "km_clear_ho_volume" not in {button.key for button in at.button}
+    assert "Im grubszy tom" in _html(at)
     assert "Dane przykładowe, pełna fiolka to 500 punktów" in _html(at)
 
 
@@ -184,16 +182,14 @@ def test_volume_filter_changes_numbers(home_app, data_dir):
     _edit(data_dir, "potions", potions)
     people = {volume: sum(volume in person["volumes"] for person in PEOPLE) for volume in range(1, 8)}
     for volume, magic in ((1, 1), (2, 2), (3, 2), (6, 1), (7, 0)):
-        assert _header_numbers(home_app(volume=volume)) == [people[volume], magic, len(PLACES)]
+        assert _drawer_numbers(home_app(volume=volume)) == [people[volume], magic, len(PLACES)]
 
 
-def test_filter_badge_and_clearing(home_app):
+def test_selected_volume_is_named_above_the_shelf(home_app):
     at = home_app(volume=4)
-    assert "Filtr: <strong>Czara Ognia</strong>" in _html(at)
+    assert "tylko z tomu <strong>Czara Ognia</strong>" in _html(at)
+    assert "Im grubszy tom" not in _html(at)
     assert _component(at, "km_bookshelf")["selected"] == 4
-    at.button(key="km_clear_ho_volume").click().run()
-    assert at.session_state["volume"] is None
-    assert _header_numbers(at)[0] == len(PEOPLE)
 
 
 def test_sample_note_depends_on_meta(home_app, data_dir):
@@ -274,9 +270,9 @@ def _books(page):
 
 
 def _wait_volume(page, number):
-    """Czeka, aż półka i liczby pod H1 pokażą tom (albo brak filtra)."""
+    """Czeka, aż półka i szuflady pokażą tom (albo brak filtra)."""
     people = len(PEOPLE) if number is None else sum(number in person["volumes"] for person in PEOPLE)
-    page.locator(".st-key-ho_top h1 + p strong").first.get_by_text(str(people), exact=True).wait_for()
+    page.locator(".st-key-ho_drawers .label strong").first.get_by_text(str(people), exact=True).wait_for()
     pressed = page.locator('.st-key-ho_books .book[aria-pressed="true"]')
     if number is None:
         pressed.wait_for(state="detached")
@@ -294,7 +290,7 @@ def test_spine_widths_and_heights(open_home, width):
     for box, volume in zip(boxes, VOLUMES, strict=True):
         assert box["width"] / volume["chapters"] == pytest.approx(widths[0] / 17, rel=0.02)
     assert len({round(box["height"], 1) for box in boxes}) == 1
-    assert 195 <= boxes[0]["height"] <= 250
+    assert 197 <= boxes[0]["height"] <= 270
     assert [b["x"] - a["x"] - a["width"] for a, b in zip(boxes, boxes[1:])] == pytest.approx([5] * 6, abs=0.1)
     content, vial = (page.locator(s).bounding_box() for s in (".st-key-ho_books", ".st-key-ho_books .vial"))
     assert vial["x"] + vial["width"] <= content["x"] + content["width"]
@@ -302,26 +298,48 @@ def test_spine_widths_and_heights(open_home, width):
     assert _books(page).evaluate_all(inside)
 
 
-def test_pick_with_mouse_toggle_and_clear(open_home):
+def test_pick_opens_the_book_and_second_click_closes_it(open_home):
     page = open_home("slytherin")
     top = page.locator(".st-key-ho_books").bounding_box()["y"]
     book = _books(page).nth(3)
-    resting = book.bounding_box()["y"]
+    closed = book.bounding_box()["width"]
+    assert not book.locator(".open").is_visible()
     book.click()
     _wait_volume(page, 4)
     page.mouse.move(5, 500)
-    page.wait_for_timeout(250)
-    assert book.bounding_box()["y"] == pytest.approx(resting - 6, abs=0.1)  # zostaje wysunięta
-    badge = page.locator(".st-key-km_active_ho_volume")
-    assert badge.inner_text().split() == ["Filtr:", "Czara", "Ognia", "Wyczyść"]
+    page.wait_for_timeout(400)  # otwieranie trwa 300 ms
+    assert book.locator(".open").inner_text().split() == "Tom 4 Czara Ognia 37 rozdziałów".split()
+    opened = book.locator(".open").bounding_box()
+    assert opened["height"] == pytest.approx(_books(page).nth(0).bounding_box()["height"], abs=0.5)
+    assert 240 <= opened["width"] <= 316
     assert page.locator(".st-key-ho_books").bounding_box()["y"] == top  # półka nie skacze
-    book.click()
-    _wait_volume(page, None)
-    badge.wait_for(state="detached")
-    _books(page).nth(0).click()
+    _books(page).nth(0).click()  # otwarcie innego tomu zamyka poprzedni
     _wait_volume(page, 1)
-    page.get_by_role("button", name="Wyczyść").click()
+    book.locator(".open").wait_for(state="hidden")
+    _books(page).nth(0).locator(".close").click()
     _wait_volume(page, None)
+    page.wait_for_timeout(400)
+    assert book.bounding_box()["width"] == pytest.approx(closed, abs=0.5)
+
+
+@pytest.mark.parametrize("width", (1280, 1440, 1600, 1920))
+def test_open_book_texts_fit(open_home, width):
+    """Tytuł mieści się na stronie, a grzbiety zwężone przez otwartą książkę mieszczą swoje tytuły."""
+    page = open_home(width=width)
+    for number in range(1, 8):
+        _books(page).nth(number - 1).click()
+        _wait_volume(page, number)
+        page.wait_for_timeout(400)
+        too_wide = _books(page).evaluate_all(
+            """all => all.flatMap((book) => {
+              const open = book.ariaPressed === 'true';
+              const pairs = open ? [...book.querySelectorAll('.page > span')].map((e) => [e, e.parentElement])
+                : [[book.querySelector('.title'), book]];
+              return pairs.filter(([e, box]) => e.getBoundingClientRect().width > box.getBoundingClientRect().width)
+                .map(([e]) => e.textContent);
+            })"""
+        )
+        assert too_wide == [], f"otwarty tom {number}"
 
 
 FOCUSED = """() => { let e = document.activeElement;
@@ -347,8 +365,8 @@ def test_shelf_with_keyboard_only(open_home):
     _wait_volume(page, 5)
     page.keyboard.press("Space")
     _wait_volume(page, None)
-    page.keyboard.press("Tab")  # cała półka to jeden przystanek
-    assert page.evaluate(FOCUSED) == "Złam pieczęć i zacznij quiz"
+    page.keyboard.press("Tab")  # cała półka to jeden przystanek, dalej są szuflady
+    assert page.evaluate(FOCUSED) == f"Postacie: {len(PEOPLE)} postaci"
 
 
 def test_volume_survives_other_page(open_home):
@@ -357,7 +375,7 @@ def test_volume_survives_other_page(open_home):
     _wait_volume(page, 5)
     page.locator(SEL_MENU).get_by_role("link", name="Postacie").click()
     page.wait_for_url("**/postacie?dom=hufflepuff")
-    page.locator(".st-key-km_active_ch_volume").get_by_text("Zakon Feniksa").wait_for()
+    page.get_by_role("button", name="Zamknij tom Zakon Feniksa").wait_for()
     wait_ready(page)
     page.locator(SEL_MENU).get_by_role("link", name="Strona główna").click()
     _wait_volume(page, 5)
@@ -377,6 +395,35 @@ def test_liquid_colors_do_not_follow_the_theme(open_home, house):
     expected = [[v["name"], v["points"], v["color"], pytest.approx(v["level"] / HEIGHT, abs=0.002)] for v in vials(HOUSE_POINTS)]
     assert drawn == expected
     assert ["Gryffindor", "#A3262A"] in [[row[0], row[2]] for row in drawn]
+
+
+@pytest.mark.parametrize(
+    ("index", "path", "key"), [(0, "postacie", None), (1, "zaklecia", "Enter"), (2, "mapa", "Space")]
+)
+def test_drawers_open_their_pages(open_home, index, path, key):
+    page = open_home("slytherin")
+    drawer = page.locator(".st-key-ho_drawers .drawer").nth(index)
+    front = drawer.locator(".front")
+    closed = front.bounding_box()["y"]
+    if key:
+        drawer.focus()
+        page.keyboard.press("Shift")  # fokus z klawiatury
+    else:
+        drawer.hover()
+    page.wait_for_timeout(300)
+    assert front.bounding_box()["y"] == pytest.approx(closed + 12, abs=0.5)
+    page.keyboard.press(key) if key else drawer.click()
+    page.wait_for_url(f"**/{path}?dom=slytherin")
+
+
+@pytest.mark.parametrize("width", (390, 760, 1280, 1600))
+def test_drawer_labels_fit(open_home, width):
+    page = open_home(width=width)
+    names = [drawer.get_attribute("aria-label") for drawer in page.locator(".drawer").all()]
+    assert names[0] == f"Postacie: {len(PEOPLE)} postaci" and len(names) == 3
+    fits = """all => all.every((e) => { const a = e.querySelector('.label').getBoundingClientRect(), b = e.getBoundingClientRect();
+      return a.left - 4 >= b.left && a.right + 4 <= b.right; })"""
+    assert page.locator(".drawer").evaluate_all(fits)
 
 
 @pytest.mark.parametrize("action", ("click", "Enter", "Space"))
@@ -487,7 +534,7 @@ def test_page_fits_without_vertical_scrolling(open_home, size):
     page = open_home(width=size[0])
     page.set_viewport_size({"width": size[0], "height": size[1]})
     _books(page).nth(3).click()
-    _wait_volume(page, 4)  # plakietka filtra też nie może wydłużyć strony
+    _wait_volume(page, 4)  # otwarta książka też nie może wydłużyć strony
     page.wait_for_function(
         "s => { const e = document.querySelector(s); return e.scrollHeight <= e.clientHeight; }", arg=SEL_SCROLLER, timeout=5000
     )

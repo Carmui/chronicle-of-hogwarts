@@ -16,13 +16,13 @@ Działająca aplikacja z pięcioma pustymi stronami, wspólnym nagłówkiem, prz
 
 Pasek na całą szerokość okna, wysokość **76 px**, tło `dd`, bez cienia. Elementy w jednym rzędzie, wyśrodkowane w pionie, poziome marginesy 40 px:
 
-1. **Logo:** ikona `moon` 26 px w kolorze `a`, obok „Chronicle of Hogwarts” (Gelasio 700, 24 px, `on_dark`, bez zawijania). Kliknięcie prowadzi na stronę główną.
+1. **Logo:** ikona `moon` 26 px w kolorze `a`, obok „Kroniki Hogwartu” (Gelasio 700, 24 px, `on_dark`, bez zawijania). Kliknięcie prowadzi na stronę główną.
 2. **Menu:** 5 linków (Inter 500, 15 px, `on_dark` z przezroczystością 80%; aktywny 100%), odstęp 34 px. Aktywny link ma pod tekstem kreskę **3 px** w kolorze `a` o szerokości tekstu linku, 14 px nad dolną krawędzią paska, a poniżej 900 px 4 px nad dolną krawędzią linku (na samej krawędzi biel zlewa się z tłem strony).
 3. **Przełącznik motywu** (wyrównany do prawej): tekst „Motyw: **<Nazwa domu>**” (15 px, `on_dark`), potem 4 okrągłe przyciski **38 px** z tłem `c` danego domu i ikoną 26 px w kolorze `on_c` tego domu (`zasady.md` §4), odstęp 8 px. Przycisk aktywnego domu ma obwódkę 2 px w kolorze `a` z odstępem 2 px. Każdy przycisk ma `aria-label="Motyw: <Nazwa domu>"` i `aria-pressed`.
 
 Przy 1280 px cały nagłówek mieści się w jednym rzędzie bez zawijania. Poniżej 1440 px: nazwa w logo ma 20 px, odstęp między linkami menu 22 px, a tekst „Motyw: …” jest ukryty wizualnie (zostaje dla czytników ekranu). Poniżej 900 px menu i przełącznik motywu przechodzą do drugiego rzędu.
 
-Tytuł karty przeglądarki (`st.set_page_config(page_title=...)`): „<Nazwa strony> · Chronicle of Hogwarts”.
+Tytuł karty przeglądarki (`st.set_page_config(page_title=...)`): „<Nazwa strony> · Kroniki Hogwartu”.
 
 ## Wzorzec techniczny
 
@@ -73,7 +73,7 @@ Czyste funkcje bez Streamlita, w tym samym pliku:
 - `km/data.py` według `dane.md`: funkcje `load_*`, czyste walidatory, `DataError`.
 - Katalog danych jest konfigurowalny: zmienna środowiskowa `KM_DATA_DIR`, domyślnie `data/`. Strony wołają `load_*()` bez argumentów, więc ta sama strona działa na danych prawdziwych i testowych.
 - `tests/conftest.py` daje fixture `data_dir`: kopiuje `data/` do katalogu tymczasowego, ustawia na niego `KM_DATA_DIR`, czyści `st.cache_data` przed testem i po nim, i zwraca ścieżkę. Test może podmienić w kopii dowolny plik (np. wygenerować 300 postaci) bez dotykania `data/`.
-- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 10 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"do weryfikacji"` (w `quiz` i `houses` na `"opracowanie własne"`).
+- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 9 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"do weryfikacji"` (w `quiz` i `houses` na `"opracowanie własne"`).
 
 ## Mapa: `km/geo.py` i `tools/build_geo.py`
 
@@ -101,7 +101,7 @@ Każdy plik `views/*.py` wywołuje `km.ui.page_header(title, subtitle)` i nic wi
 - [ ] Uszkodzony JSON (test z plikiem tymczasowym) daje komunikat z nazwą pliku i id rekordu.
 - [ ] Test z fixture `data_dir` i podmienionym plikiem pokazuje, że `load_*` czyta z `KM_DATA_DIR`, a `data/` zostaje nietknięty.
 - [ ] Testy kontrastu z `zasady.md` §4 przechodzą.
-- [ ] `project()` jest deterministyczne; wszystkie 10 miejsc z `05` mieści się w polu 470×520; Glenfinnan ma mniejsze `y` niż Londyn i mniejsze `x` niż Alnwick.
+- [ ] `project()` jest deterministyczne; wszystkie 9 miejsc z `05` mieści się w polu 470×520; Glenfinnan ma mniejsze `y` niż Londyn i mniejsze `x` niż Alnwick.
 - [ ] `route_km` dla trasy domyślnej z `05` daje `[82, 70, 51, 245, 101, 69, 72, 282]` i 972.
 - [ ] `AppTest` uruchamia każdą z 5 stron bez wyjątków.
 - [ ] `tests/test_ui.py` sprawdza `sort_key_pl`, `normalize` i `plural_pl` (także 12–14 i 22–24).

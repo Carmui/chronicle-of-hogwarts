@@ -314,7 +314,7 @@ def test_default_view(characters_app):
     assert _component(at, "km_pick_list")["selected"] == "hermione-granger"
     names = [BY_ID[person_id]["name"] for person_id in _list(at)]
     assert len(names) == len(PEOPLE) and names == sorted(names, key=sort_key_pl)
-    assert "km_clear_ch_volume" not in {button.key for button in at.button}
+    assert "ch_close_volume" not in {button.key for button in at.button}
 
 
 def test_house_filter(characters_app):
@@ -340,8 +340,9 @@ def test_volume_filter_and_its_badge(characters_app):
     assert set(_list(at)) == {p["id"] for p in PEOPLE if 1 in p["volumes"]}
     assert "luna-lovegood" not in _list(at)
     title = next(v["short_title"] for v in _items("volumes") if v["id"] == 1)
-    assert f"Tom: <strong>{title}</strong>" in _html(at)
-    at.button(key="km_clear_ch_volume").click().run()
+    assert "Postacie z wybranego tomu" in _html(at)
+    assert at.button(key="ch_close_volume").label == f"Zamknij tom {title}"
+    at.button(key="ch_close_volume").click().run()
     assert at.session_state["volume"] is None and len(_list(at)) == len(PEOPLE)
 
 
@@ -674,13 +675,20 @@ def test_volume_badge_in_browser(open_characters, tmp_path, width):
     script.write_text(STANDALONE.format(view=str(ROOT / "views/characters.py")), encoding="utf-8")
     with serve(script) as url:
         page = open_characters(url=url, width=width)
-        badge = page.locator(".st-key-km_active_ch_volume")
-        assert badge.inner_text().split() == ["Tom:", "Więzień", "Azkabanu", "Wyczyść"]
+        badge = page.locator(".st-key-ch_volume")
+        assert badge.locator(".book").inner_text().split() == ["Tom", "3", "Więzień", "Azkabanu"]
+        filters = page.locator(".st-key-ch_filters").bounding_box()
+        assert badge.bounding_box()["x"] + badge.bounding_box()["width"] + 9 <= filters["x"]  # krzyżyk wystaje o 9 px
         top = page.locator(".st-key-ch_side").bounding_box()["y"]
         assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < top
         expected = sum(3 in p["volumes"] for p in PEOPLE)
         assert page.locator(".st-key-ch_list button").count() == expected
-        badge.get_by_role("button", name="Wyczyść").click()
+        button = badge.get_by_role("button", name="Zamknij tom Więzień Azkabanu")
+        button.hover()
+        page.wait_for_timeout(300)
+        style = "e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopWidth, s.boxShadow]; }"
+        assert button.evaluate(style) == ["rgba(0, 0, 0, 0)", "0px", "none"]  # tło nie zakrywa książki pod kursorem
+        button.click()
         badge.wait_for(state="detached")
         page.locator(".st-key-ch_list button").nth(len(PEOPLE) - 1).wait_for()
         assert page.locator(".st-key-ch_side").bounding_box()["y"] == top  # układ nie skacze

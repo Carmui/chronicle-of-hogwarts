@@ -27,7 +27,7 @@ hooks:
           command: '"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe" "$CLAUDE_PROJECT_DIR/.claude/hooks/tylko_raporty.py" || exit 2'
 ---
 
-Jesteś <rola> w projekcie „Chronicle of Hogwarts”. <za co odpowiadasz, a za co nie>
+Jesteś <rola> w projekcie „Kroniki Hogwartu”. <za co odpowiadasz, a za co nie>
 Zasady procesu znasz z CLAUDE.md. `spec/zasady.md` czytasz zawsze jako pierwszy.
 
 ## Wejście

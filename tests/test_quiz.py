@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 
 from km.data import TRAITS
 from km.quiz_logic import TRAIT_HOUSE, TRAIT_LABELS, VERDICT_LABELS, VERDICTS, percentages, radar, ranking, score, winner
-from km.theme import HOUSES, SEL_HEADER, SEL_MENU
+from km.theme import HOUSES, SEL_HEADER, SEL_MENU, SEL_SCROLLER
 from tools.screenshot import open_page, scroll_width, wait_ready
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -471,6 +471,44 @@ def test_reduced_motion_skips_the_suspense(open_quiz):
     page.locator(".qu-suspense").wait_for(state="attached")
     assert not page.locator(".qu-suspense").is_visible()
     assert page.get_by_role("button", name="Zacznij od nowa").is_visible()
+
+
+@pytest.mark.parametrize("size", ((1280, 880), (1920, 911)))
+def test_columns_are_level_and_page_does_not_scroll(open_quiz, size):
+    """Obie kolumny mają stałą, wspólną wysokość na każdym pytaniu, a na wyniku kończą się równo."""
+    page = open_quiz(width=size[0])
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    fits = "s => { const e = document.querySelector(s); return e.scrollHeight <= e.clientHeight; }"
+
+    def edges(name):
+        box = page.locator(f".st-key-qu_{name}").bounding_box()
+        return round(box["y"]), round(box["y"] + box["height"])
+
+    _begin(page)
+    seen = set()
+    for number in range(1, len(RECORDS) + 1):
+        page.get_by_text(f"Pytanie {number} z {len(RECORDS)}", exact=True).wait_for()
+        wait_ready(page)
+        assert edges("question") == edges("side")
+        seen.add(edges("question"))
+        assert page.evaluate(fits, SEL_SCROLLER)
+        # Kafelki wypełniają kartę: nad przyciskiem zostaje tylko zwykły odstęp.
+        cards = [card.bounding_box() for card in page.get_by_role("radio").all()]
+        button = page.locator(".st-key-qu_next button").bounding_box()
+        assert button["y"] - max(card["y"] + card["height"] for card in cards) == pytest.approx(24, abs=2)
+        # Po kliknięciu kursor zostaje nad przyciskiem, który znów jest nieaktywny, ale ma być czytelny.
+        page.locator(".st-key-qu_next").hover()
+        page.wait_for_timeout(200)
+        color = page.locator(".st-key-qu_next button:disabled").evaluate("e => getComputedStyle(e).backgroundColor")
+        assert color == _rgb(HOUSES["gryffindor"].t)
+        page.get_by_role("radio").first.click()
+        page.locator(".st-key-qu_next button:enabled").click()
+    assert len(seen) == 1
+    page.locator(".st-key-qu_verdict").wait_for()
+    page.locator(".qu-suspense").wait_for(state="hidden", timeout=5_000)
+    wait_ready(page)
+    assert edges("verdict") == edges("side") == edges("profile")
+    assert page.evaluate(fits, SEL_SCROLLER)
 
 
 @pytest.mark.parametrize("width", (700, 900, 1280, 1600))

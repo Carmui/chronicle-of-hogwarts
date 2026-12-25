@@ -1,4 +1,4 @@
-"""Chronicle of Hogwarts: stan domyślny, motyw, nagłówek i nawigacja."""
+"""Kroniki Hogwartu: stan domyślny, motyw, nagłówek i nawigacja."""
 
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from km import ui
 from km.data import DataError, load_places
 from km.theme import DEFAULT_HOUSE, HOUSES, get_house, inject_css, set_house
 
-APP_NAME = "Chronicle of Hogwarts"
+APP_NAME = "Kroniki Hogwartu"
 ICON = Path(__file__).parent / "static" / "icons" / "moon.svg"
 
 
