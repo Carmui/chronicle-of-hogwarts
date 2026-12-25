@@ -28,7 +28,7 @@ from km.components.relation_graph import (
     ring_edges,
 )
 from km.data import RELATION_TYPES
-from km.theme import COMMON, HOUSES, SEL_MENU
+from km.theme import COMMON, HOUSES, SEL_MENU, SEL_SCROLLER
 from km.ui import sort_key_pl
 from tools.screenshot import open_page, scroll_width, serve, wait_ready
 
@@ -304,7 +304,7 @@ def _html(at):
 def _shown_person(at):
     """Osoba w środku sieci; sprawdza też kartę."""
     center = _component(at, "km_relation_graph")["center"]
-    assert f'<div class="ch-details"><h2>{center["name"]}</h2>' in _html(at)
+    assert f'<h2>{center["name"]}</h2>' in _html(at)
     return center["id"]
 
 
@@ -519,11 +519,13 @@ def test_walk_with_keyboard_only(open_characters):
 def test_hover_dims_the_rest_and_shows_the_note(open_characters):
     page = open_characters()
     note = page.locator(".st-key-ch_graph .note")
-    assert note.inner_text().strip() == ""
+    idle = hidden_text(max(_degree("hermione-granger") - MAX_NEIGHBOURS, 0))
+    assert note.inner_text().strip() == idle
     _node(page, "draco-malfoy").hover()
     text = next(r["note"] for r in RELATIONS if r["id"] == "hermione-granger--draco-malfoy")
     note.get_by_text(text, exact=True).wait_for()
     assert note.locator("strong").inner_text() == "Draco Malfoy · Slytherin · konflikt"
+    assert not note.locator(".hidden-count").is_visible()  # ustępuje opisowi
     page.wait_for_timeout(250)
     opacity = "all => [...new Set(all.map((e) => getComputedStyle(e).opacity))]"
     graph = page.locator(".st-key-ch_graph .stage")
@@ -533,7 +535,7 @@ def test_hover_dims_the_rest_and_shows_the_note(open_characters):
     page.mouse.move(5, 500)
     page.wait_for_timeout(250)
     assert graph.locator(".node, line").evaluate_all(opacity) == ["1"]
-    assert note.inner_text().strip() == ""
+    assert note.inner_text().strip() == idle
 
 
 def test_list_and_search(open_characters):
@@ -601,7 +603,7 @@ def test_badge_shows_the_relation_type_and_is_clickable(open_characters):
     _wait_person(page, "molly-weasley")
 
 
-@pytest.mark.parametrize("width", (700, 900, 1280, 1440, 1600))
+@pytest.mark.parametrize("width", (700, 900, 1100, 1280, 1440, 1600))
 def test_columns_follow_the_window(open_characters, width):
     page = open_characters(width=width)
     assert scroll_width(page) <= width
@@ -611,13 +613,43 @@ def test_columns_follow_the_window(open_characters, width):
     if width < 900:
         assert graph["y"] > side["y"] + side["height"] and card["y"] > graph["y"] + graph["height"]
         return
-    assert side["width"] == (292 if width >= 1000 else 252) and graph["x"] > side["x"] + side["width"]
-    if width >= 1440:
-        assert card["width"] == 372 and card["x"] > graph["x"] + graph["width"]
+    narrow = width < 1000 or 1280 <= width < 1440
+    assert side["width"] == (252 if narrow else 292) and graph["x"] > side["x"] + side["width"]
+    if width >= 1280:
+        assert card["width"] == (372 if width >= 1440 else 356) and card["x"] > graph["x"] + graph["width"]
         bottom = page.locator(".st-key-ch_list .list").bounding_box()
-        assert bottom["y"] + bottom["height"] == pytest.approx(960, abs=2)
+        assert bottom["y"] + bottom["height"] == pytest.approx(976, abs=2)
     else:
         assert card["x"] == graph["x"] and card["y"] >= graph["y"] + graph["height"]
+
+
+@pytest.mark.parametrize("size", ((1280, 880), (1440, 880), (1920, 911), (1920, 945)))
+def test_page_fits_without_vertical_scrolling(open_characters, size):
+    page = open_characters(width=size[0])
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    fits = "s => { const e = document.querySelector(s); return e.scrollHeight <= e.clientHeight; }"
+    page.wait_for_function(fits, arg=SEL_SCROLLER, timeout=5000)
+    # Harry ma ukryte relacje i jedną z najdłuższych kart. Opis relacji też nie może wydłużyć strony.
+    page.locator('.st-key-ch_graph .node[data-id="harry-potter"] button').click()
+    _wait_person(page, "harry-potter")
+    assert page.locator(".st-key-ch_graph .hidden-count").inner_text().startswith("Ukryto")
+    page.wait_for_function(fits, arg=SEL_SCROLLER, timeout=5000)
+    for node in page.locator(".st-key-ch_graph .node button").all():
+        node.hover()
+        assert page.evaluate(fits, SEL_SCROLLER)
+    # Każda inna karta wstawiona w to samo miejsce kończy się nad dolnym marginesem.
+    bottoms = page.locator(".st-key-ch_card .ch-card").evaluate(
+        """(card, all) => { const host = card.parentElement; return all.map((html) => {
+             host.querySelector('.ch-card').outerHTML = html;
+             const last = host.querySelector('.ch-card').lastElementChild; // kwadraty tomów
+             return last.getBoundingClientRect().bottom + 26; }); }""",
+        [card_html(person) for person in PEOPLE],
+    )
+    assert max(bottoms) <= size[1] - 24
+    # Karta sięga od tytułu sieci do dołu listy, a jej treść nie wychodzi poza ramkę.
+    card, title, people = (page.locator(s).bounding_box() for s in (".ch-card", ".st-key-ch_network h2", ".st-key-ch_list .list"))
+    assert card["y"] == pytest.approx(title["y"], abs=2)
+    assert card["y"] + card["height"] == pytest.approx(people["y"] + people["height"], abs=2)
 
 
 STANDALONE = """

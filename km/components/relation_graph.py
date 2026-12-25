@@ -42,8 +42,8 @@ LABEL_GAP = 8
 LABEL_H = 20
 LABEL_MAX = 116  # dłuższa etykieta kończy się wielokropkiem
 MARGIN = 4
-# Pola rysunku. Przeglądarka bierze największe, które mieści się w kolumnie.
-SIZES = ((720, 560), (600, 500), (520, 440))
+# Pola rysunku. Przeglądarka bierze największe, które mieści się w kolumnie i w wysokości `--ch-stage-height`.
+SIZES = ((720, 560), (600, 500), (560, 470), (520, 440))
 
 
 # --- Dobór osób ---------------------------------------------------------------
@@ -203,13 +203,12 @@ def affiliation(character: Mapping) -> str:
 _HTML = """
 <div class="legend"></div>
 <div class="scroll"><div class="stage" role="group"></div></div>
-<p class="hidden-count"></p>
-<div class="note"><strong></strong><span></span></div>
+<div class="note"><p class="hidden-count"></p><strong></strong><span></span></div>
 <ul class="km-sr"></ul>
 """
 
 _CSS = COMPONENT_CSS + f"""
-.legend {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin-bottom: 14px; }}
+.legend {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin-bottom: 10px; }}
 .legend > span {{ display: inline-flex; align-items: center; gap: 8px; }}
 .sample {{ position: relative; width: 56px; height: {2 * BADGE_R}px; }}
 .sample::before {{
@@ -221,7 +220,12 @@ _CSS = COMPONENT_CSS + f"""
   width: {2 * BADGE_R}px; height: {2 * BADGE_R}px; margin: -{BADGE_R}px; border-radius: 50%;
   background: var(--km-card); border: 1.5px solid var(--km-ink);
 }}
-.scroll {{ overflow-x: auto; }}
+@media (max-width: 1439.98px) {{
+  .legend {{ column-gap: 14px; }}
+  .sample {{ width: 40px; }}
+  .sample .badge {{ left: 20px; }}
+}}
+.scroll {{ overflow-x: auto; max-height: var(--ch-stage-height, none); }}
 .stage {{ position: relative; margin: 0 auto; }}
 svg {{ display: block; fill: none; }}
 .stage svg {{ position: absolute; inset: 0; }}
@@ -243,9 +247,10 @@ line {{ transition: opacity 150ms; }}
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }}
 .dimmed :is(.node, line):not(.on) {{ opacity: .25; }}
-.hidden-count {{ margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--km-ink2); }}
+/* Napis o ukrytych relacjach stoi w miejscu opisu i ustępuje mu przy wskazaniu osoby. */
+.hidden-count {{ margin: 0; font-size: 14px; color: var(--km-ink2); }}
 .hidden-count:empty {{ display: none; }}
-.note {{ min-height: 56px; margin-top: 8px; text-align: center; line-height: 1.5; }}
+.note {{ min-height: 68px; margin-top: 8px; text-align: center; line-height: 1.5; }}
 .note strong {{ display: block; font-weight: 600; }}
 """
 
@@ -345,13 +350,16 @@ export default function ({ data, parentElement, setTriggerValue }) {
     const item = data.nodes.find((node) => node.id === id);
     stage.classList.toggle('dimmed', Boolean(item));
     stage.querySelectorAll('.node, line').forEach((e) => e.classList.toggle('on', Boolean(item) && e.dataset.id === id));
+    find('.hidden-count').hidden = Boolean(item);
     find('.note strong').textContent = item ? [item.name, item.house, item.type_label].filter(Boolean).join(' · ') : '';
     find('.note span').textContent = item?.note ?? '';
   };
 
   const draw = () => {
-    const room = find('.scroll').clientWidth;
-    const drawing = data.drawings.find((d) => d.width <= room) ?? data.drawings.at(-1);
+    const scroll = find('.scroll');
+    const room = scroll.clientWidth;
+    const tall = parseFloat(getComputedStyle(scroll).maxHeight) || Infinity; // `none`, gdy strona nie ogranicza
+    const drawing = data.drawings.find((d) => d.width <= room && d.height <= tall) ?? data.drawings.at(-1);
     const signature = JSON.stringify([data.center, data.nodes, drawing]);
     if (stage.kmSignature === signature) return;
     // Zmiana osoby albo szerokości usuwa przycisk z fokusem. Oddajemy go tej samej
@@ -402,6 +410,7 @@ export default function ({ data, parentElement, setTriggerValue }) {
   stage.kmObserver?.disconnect();
   stage.kmObserver = new ResizeObserver(draw);
   stage.kmObserver.observe(find('.scroll'));
+  window.addEventListener('resize', draw, { signal }); // zmiana samej wysokości okna
   return () => { stage.kmObserver.disconnect(); stage.kmListeners.abort(); };
 }
 """

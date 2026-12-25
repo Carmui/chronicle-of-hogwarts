@@ -95,7 +95,7 @@ Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests
 - Projekt bazowy: okno 1600×1000. Nagłówek 76 px. Poziome marginesy treści 40 px.
 - Od 1280 px w górę: brak poziomego przewijania (mierzone funkcją `scroll_width(page)` z `tools/screenshot.py`; `document.documentElement.scrollWidth` w Streamlicie niczego nie wykrywa, bo treść przewija się w wewnętrznym elemencie).
 - Poniżej 900 px kolumny układają się jedna pod drugą.
-- Przewijanie w pionie jest dozwolone.
+- Aplikacja jest dashboardem: od 1280 px szerokości i 880 px wysokości okna strona mieści się bez przewijania w pionie, także z aktywnymi filtrami i dla najdłuższych danych. Przewijać się może tylko długa lista wewnątrz swojego pola. W mniejszym oknie przewijanie strony jest dozwolone.
 
 ## 7. Stan wspólny
 

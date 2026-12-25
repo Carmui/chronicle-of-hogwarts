@@ -17,16 +17,18 @@ Wybierasz osobę i widzisz, z kim i jak jest związana. Klikając kolejne osoby 
 **Pod spodem trzy kolumny:**
 1. **Lista, 292 px:** pole „Szukaj postaci”, pod nim przewijana lista (`km/components/pick_list.py` z fundamentu, wysokość do dołu okna), alfabetycznie po `name` (`sort_key_pl`). Wiersz: koło 36 px w kolorze `c` domu (albo `neutral`) z inicjałami (600, kolor `on_c` domu, na `neutral` biały), obok imię i nazwisko (600, 16 px) i dom (`ink2`, 14 px). Separatory `line`. Wybrany wiersz: tło `card`, obwódka 2 px `t`, promień 12 px.
 2. **Sieć relacji, reszta szerokości:** H2 „Sieć relacji” i legenda typów relacji, oba wyśrodkowane nad siecią, pod nimi komponent sieci.
-3. **Karta, 372 px:** karta kolekcjonerska.
+3. **Karta, 372 px:** karta kolekcjonerska, od góry tytułu „Sieć relacji” do dołu listy postaci. Wiersze rosną razem z kartą, najwyżej do 50 px, a tomy stoją na dole.
 
-Odstęp między kolumnami: 56 px, a poniżej 1536 px 48 px. Poniżej 1440 px karta przechodzi pod sieć. Poniżej 1000 px lista ma 252 px. Poniżej 900 px wszystko jest w jednej kolumnie.
+Przewija się tylko lista, strona nie (`zasady.md` §6). Pole sieci bierze największy rozmiar, który mieści się w kolumnie i w wysokości okna.
+
+Odstęp między kolumnami: 56 px, poniżej 1536 px 48 px, od 1280 do 1439 px 32 px (lista 252 px, karta 356 px). Poniżej 1280 px karta przechodzi pod sieć. Poniżej 1000 px lista ma 252 px. Poniżej 900 px wszystko jest w jednej kolumnie.
 
 ## Sieć relacji (komponent v2, SVG)
 
 Zawartość:
 - Wybrana osoba w środku: koło 88 px w kolorze `c` z inicjałami (Gelasio 700, 34 px, kolor `on_c` domu, na `neutral` biały) i jasną obwódką 5 px.
 - Bezpośrednie relacje dookoła: koła 44 px z pierwszą literą `short_name` (kolor `on_c` domu tej osoby, na `neutral` biały), etykieta `short_name` (15 px, `ink`) **na zewnątrz okręgu**, nigdy na linii.
-- Najwyżej **12** relacji. Przy większej liczbie zostają najsilniejsze (`strength` malejąco, potem alfabetycznie), a pod siecią jest napis „Ukryto N słabszych relacji”.
+- Najwyżej **12** relacji. Przy większej liczbie zostają najsilniejsze (`strength` malejąco, potem alfabetycznie), a pod siecią jest napis „Ukryto N słabszych relacji”. Stoi w miejscu opisu relacji i znika, gdy opis się pojawia.
 - Relacje między osobami z obwodu: linie 1,5 px w kolorze `line`, pod głównymi liniami.
 
 Kodowanie:
@@ -47,9 +49,9 @@ Zachowanie:
 
 ## Karta postaci (komponent v2 albo HTML w `st.html`)
 
-- Tło gradient `d` → `dd`, promień 20 px, wewnętrzna ramka 2 px w kolorze `a` z marginesem 12 px.
-- Pole portretowe (łuk u góry, 176×176 px, tło `t` przyciemnione) z inicjałami (Gelasio 700, 64 px, `on_dark`). **Bez zdjęć i podobizn.**
-- Imię i nazwisko (Gelasio 700, 27 px, `on_dark`), pod nim dom albo `affiliation`.
+- Tło gradient `d` → `dd`, promień 20 px, wewnętrzna ramka 2 px w kolorze `a` z marginesem 10 px.
+- Pole portretowe (łuk u góry, 96×96 px, tło `t` przyciemnione) z inicjałami (Gelasio 700, 36 px, `on_dark`), obok niego imię i nazwisko. Przy najwyżej 5 wierszach pole jest duże (200 px szerokości, 176–290 px wysokości, inicjały 64 px) i stoi nad nazwiskiem, żeby karta nie była pusta. **Bez zdjęć i podobizn.**
+- Imię i nazwisko (Gelasio 700, 24 px, `on_dark`), pod nim dom albo `affiliation`.
 - Wiersze etykieta/wartość z separatorami: Znany też jako, Urodziny, Śmierć, Pochodzenie, Zajęcie, Quidditch, Należy do, Patronus, Animag, Bogin, Wygląd, Różdżka, Rdzeń. Wiersze bez wartości są pominięte.
 - Na dole „Występuje w tomach”: 7 kwadratów 36 px z numerami 1–7. Obecne: tło jasne, tekst `ink`. Nieobecne: przygaszone do 30%. Każdy kwadrat ma `aria-label="Tom N: występuje|nie występuje"`.
 
@@ -79,6 +81,7 @@ Opisy relacji (`note`) piszesz własnymi słowami, bez cytatów.
 - [ ] Dwukrotne narysowanie tej samej osoby daje identyczne współrzędne (test na funkcji rozkładu).
 - [ ] Typ relacji jest czytelny na zrzucie w odcieniach szarości.
 - [ ] Etykiety nie przecinają linii ani innych etykiet (test geometryczny na wyniku funkcji rozkładu).
+- [ ] Od 1280×880 px brak pionowego przewijania strony dla każdej postaci.
 - [ ] Test: każda relacja wskazuje istniejące postacie, para występuje raz.
 - [ ] Test: `characters.json` ma co najmniej 100 rekordów i każda postać ma co najmniej 1 relację.
 - [ ] Skala: na wygenerowanych danych (fixture `data_dir`, 300 postaci, 600 relacji) strona renderuje się w `AppTest` w mniej niż 3 s, a lista ma stałą liczbę widżetów Streamlita, niezależną od liczby postaci. Wygenerowane rekordy żyją tylko w teście, nie w `data/`.

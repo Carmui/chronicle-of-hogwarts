@@ -9,7 +9,8 @@ from km.data import load_characters, load_relations, load_volumes
 from km.theme import HOUSES
 from km.ui import Pill, active_filter, empty_state, filter_pills, normalize, page_header, sort_key_pl
 
-# Kolumny układa siatka, bo przy 1280 px karta ma stać pod siecią, a lista obok obu.
+# Kolumny układa siatka, bo poniżej 1280 px karta ma stać pod siecią, a lista obok obu.
+# Od 1280 px szerokości strona mieści się w oknie o wysokości od 880 px: przewija się tylko lista.
 CSS = """
 .st-key-ch_top { justify-content: space-between; align-items: flex-start; gap: 16px 24px; min-height: 90px; }
 .st-key-ch_filters { gap: 10px; align-items: flex-end; }
@@ -23,12 +24,23 @@ CSS = """
 .st-key-ch_network { gap: 14px; }
 .st-key-ch_network h2 { text-align: center; }
 
+@media (min-width: 1280px) {
+  /* Nad kolumnami jest 226 px, pod nimi 24 px. Lista ma nad sobą jeszcze wyszukiwarkę, a sieć tytuł, legendę i opis. */
+  .st-key-ch_layout { margin-top: 12px; margin-bottom: calc(24px - var(--km-gutter)); }
+  .st-key-ch_card { --ch-card-height: max(630px, calc(100vh - 226px - 24px)); }
+  .st-key-ch_list { --ch-list-height: max(320px, calc(100vh - 278px - 24px)); }
+  .st-key-ch_network { gap: 10px; --ch-stage-height: max(440px, calc(100vh - 402px)); }
+}
 /* Mniejszy odstęp zostawia sieci pole 600 px przy oknie 1440 px. */
 @media (max-width: 1535.98px) {
   .st-key-ch_layout { column-gap: 48px; }
 }
+/* Węższe kolumny zostawiają sieci najmniejsze pole, 520 px. */
 @media (max-width: 1439.98px) {
-  .st-key-ch_layout { grid-template-columns: 292px minmax(0, 1fr); }
+  .st-key-ch_layout { grid-template-columns: 252px minmax(0, 1fr) 356px; column-gap: 32px; }
+}
+@media (max-width: 1279.98px) {
+  .st-key-ch_layout { grid-template-columns: 292px minmax(0, 1fr); column-gap: 48px; }
   .st-key-ch_layout > :nth-child(1) { grid-row: 1 / span 2; }
   .st-key-ch_layout > :nth-child(3) { grid-column: 2; }
 }

@@ -16,6 +16,8 @@ Dwie kolumny pod nagłówkiem:
 - **Treść** (szerokość reszty okna, ok. 1090 px, marginesy 40 px).
 - **Panel mapy** (510 px), tło gradient `d` → `dd` od góry do dołu, przyklejony do prawej krawędzi okna i rozciągnięty na całą wysokość od nagłówka w dół.
 
+Od 1280 px szerokości cała strona mieści się bez przewijania w oknie o wysokości od 880 px. Książki, probówki, mapa i odstępy rosną razem z wysokością okna, aż do rozmiarów podanych niżej. W niższym oknie strona się przewija.
+
 Poniżej 1280 px panel mapy przechodzi pod treść i zajmuje pełną szerokość.
 
 ### Lewa kolumna, od góry
@@ -26,12 +28,12 @@ Poniżej 1280 px panel mapy przechodzi pod treść i zajmuje pełną szerokość
 
 ### Prawy panel
 
-H2 „Gdzie kręcono magię” (`on_dark`), podtytuł „Plany filmowe w Wielkiej Brytanii”, mini mapa, pod nią lista 7 miejsc trasy domyślnej od północy: nazwa (600, `on_dark`) po lewej, `role` po prawej, separatory 1 px `on_dark` z przezroczystością 15%.
+H2 „Gdzie kręcono magię” (`on_dark`), podtytuł „Plany filmowe w Wielkiej Brytanii”, mini mapa, pod nią lista wszystkich 9 miejsc trasy domyślnej (`route_order` różne od `null`) od północy: nazwa (600, `on_dark`) po lewej, `role` po prawej, separatory 1 px `on_dark` z przezroczystością 15%.
 
 ## Półka z tomami (kluczowy element)
 
 Kodowanie danych:
-- **Szerokość grzbietu = `chapters × k`**, gdzie `k` dobierasz tak, żeby półka z dekoracjami mieściła się w kolumnie (przy 1600 px `k ≈ 4,15 px`). Wszystkie książki mają tę samą wysokość (ok. 250 px). Słupki o różnych wysokościach są **wykluczone**.
+- **Szerokość grzbietu = `chapters × k`**, gdzie `k` dobierasz tak, żeby półka z dekoracjami mieściła się w kolumnie (przy 1600 px `k ≈ 4,15 px`). Wszystkie książki mają tę samą wysokość (195–250 px, zależnie od wysokości okna). Słupki o różnych wysokościach są **wykluczone**.
 - Odstęp między książkami 5 px. Książki stoją na listwie półki (12 px, gradient `wood`, cień pod spodem).
 
 Wygląd grzbietu:
@@ -53,7 +55,7 @@ Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje
 
 ## Punkty domów
 
-- Cztery pionowe probówki (szerokość ok. 58 px, wysokość ok. 190 px, zaokrąglone dno), kolejność malejąco po `points`.
+- Cztery pionowe probówki (szerokość ok. 58 px, wysokość 130–190 px zależnie od wysokości okna, proporcje stałe, zaokrąglone dno), kolejność malejąco po `points`.
 - Wypełnienie kolorem `c` domu. Skala od zera, pełna probówka = 500 punktów. Wysokość płynu = `points / 500` wysokości wnętrza.
 - Wartość liczbowa nad probówką (600, 17 px, `ink`), nazwa domu pod nią (15 px, `ink`).
 - Podpis pod wykresem (12,5 px, `ink2`): „Dane przykładowe, pełna fiolka to 500 punktów” (pierwsza część tylko przy `is_sample: true`).
@@ -76,7 +78,7 @@ Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje
 ## Mini mapa
 
 - Ląd z `load_geo()` w kolorze `on_dark` z przezroczystością 12%, linia brzegowa `on_dark` 25%.
-- Punkty miejsc trasy domyślnej (7 z listy) jako małe koła w kolorze `a` z poświatą; trasa jako kropkowana linia `a`.
+- Punkty wszystkich 9 miejsc trasy domyślnej (te same co na liście) jako małe koła w kolorze `a` z poświatą; trasa jako kropkowana linia `a` w kolejności `route_order`.
 - Etykiety 12,5 px `on_dark`, rozmieszczone według `label_side` i `label_dy`. Etykiety nie nachodzą na siebie ani na punkty.
 - Kliknięcie punktu albo wiersza listy ustawia `place_id` i otwiera Mapę miejsc.
 
@@ -91,3 +93,4 @@ Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje
 - [ ] Wyszukanie „herm” pokazuje Hermionę; wybór otwiera jej kartę na stronie Postacie.
 - [ ] Etykiety mini mapy nie nachodzą na siebie przy 1280 i 1600 px.
 - [ ] Przy 1280 px brak poziomego przewijania.
+- [ ] Od 1280 px szerokości i 880 px wysokości okna brak pionowego przewijania, także z aktywnym filtrem tomu.
