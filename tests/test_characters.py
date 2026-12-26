@@ -115,9 +115,9 @@ def test_family_and_family_in_conflict():
 
 
 def test_data_covers_required_views():
-    """Zrzuty wymagają osoby z 1 relacją i z pełnym okręgiem."""
+    """Zrzuty wymagają osoby z małą siecią i z pełnym okręgiem. Układ dla 1 relacji sprawdza test `layout()`."""
     degrees = {_degree(person["id"]) for person in PEOPLE}
-    assert 1 in degrees and max(degrees) > MAX_NEIGHBOURS
+    assert min(degrees) <= 3 and max(degrees) > MAX_NEIGHBOURS
 
 
 # --- Dobór osób ---------------------------------------------------------------
@@ -310,8 +310,8 @@ def _shown_person(at):
 
 def test_default_view(characters_app):
     at = characters_app()
-    assert _shown_person(at) == "hermione-granger"
-    assert _component(at, "km_pick_list")["selected"] == "hermione-granger"
+    assert _shown_person(at) == "harry-potter"
+    assert _component(at, "km_pick_list")["selected"] == "harry-potter"
     names = [BY_ID[person_id]["name"] for person_id in _list(at)]
     assert len(names) == len(PEOPLE) and names == sorted(names, key=sort_key_pl)
     assert "ch_close_volume" not in {button.key for button in at.button}
@@ -322,7 +322,7 @@ def test_house_filter(characters_app):
     at.button(key="km_pill_ch_house_hufflepuff_dot_hufflepuff").click().run()
     assert at.session_state["character_house_filter"] == "hufflepuff"
     assert set(_list(at)) == {p["id"] for p in PEOPLE if p["house"] == "hufflepuff"}
-    assert _shown_person(at) == "hermione-granger"  # wypadła z listy, ale zostaje
+    assert _shown_person(at) == "harry-potter"  # wypadła z listy, ale zostaje
     at.button(key="km_pill_ch_house_all").click().run()
     assert len(_list(at)) == len(PEOPLE)
 
@@ -330,7 +330,8 @@ def test_house_filter(characters_app):
 def test_search_ignores_case_and_polish_letters(characters_app):
     at = characters_app()
     at.text_input(key="ch_search").input("  LÚNA ").run()
-    assert _list(at) == ["luna-lovegood"]
+    assert "luna-lovegood" in _list(at)
+    assert set(_list(at)) == {p["id"] for p in PEOPLE if "Luna" in p["name"]}
     at.text_input(key="ch_search").input("weasley").run()
     assert set(_list(at)) == {p["id"] for p in PEOPLE if "Weasley" in p["name"]}
 
@@ -351,7 +352,7 @@ def test_empty_list_and_clearing_all_filters(characters_app):
     at.text_input(key="ch_search").input("harry").run()
     assert _component(at, "km_pick_list") is None
     assert "No one matches the filters" in _html(at)
-    assert _shown_person(at) == "hermione-granger"
+    assert _shown_person(at) == "harry-potter"
     assert at.button(key="km_reset_ch_none").label == "Clear filters"
     at.button(key="km_reset_ch_none").click().run()
     assert not at.exception
@@ -383,10 +384,10 @@ def _write(path, dataset, items):
 
 
 def _generate(data_dir, people, relations):
-    """Zapisuje w kopii danych wygenerowane postacie i relacje. Id Hermiony zostaje."""
+    """Zapisuje w kopii danych wygenerowane postacie i relacje. Id Harry'ego zostaje, bo od niego zaczyna strona."""
     generator = random.Random(3)
     houses = [*HOUSES, None]
-    base = {**BY_ID["hermione-granger"], "source": "own work"}
+    base = {**BY_ID["harry-potter"], "source": "own work"}
     items = [base] + [
         {**base, "id": f"osoba-{i}", "name": f"Osoba {i}", "short_name": f"Osoba {i}", "initials": "O",
          "house": houses[i % 5], "affiliation": None}
@@ -486,7 +487,7 @@ FOCUSED = """() => { let e = document.activeElement;
 
 def test_walk_through_the_network(open_characters):
     page = open_characters()
-    for person_id in ("harry-potter", "draco-malfoy"):
+    for person_id in ("hermione-granger", "draco-malfoy"):
         _node(page, person_id).click()
         _wait_person(page, person_id)
     row = _row(page, "draco-malfoy").bounding_box()
@@ -496,8 +497,8 @@ def test_walk_through_the_network(open_characters):
 
 def test_walk_with_keyboard_only(open_characters):
     page = open_characters()
-    shown, _ = neighbours("hermione-granger", BY_ID, RELATIONS)
-    _row(page, "hermione-granger").focus()
+    shown, _ = neighbours("harry-potter", BY_ID, RELATIONS)
+    _row(page, "harry-potter").focus()
     for neighbour in shown:  # Tab idzie w kolejności rozkładu
         page.keyboard.press("Tab")
         assert page.evaluate(FOCUSED) == f"{neighbour.person['name']}, {neighbour.type_label}"
@@ -520,10 +521,10 @@ def test_walk_with_keyboard_only(open_characters):
 def test_hover_dims_the_rest_and_shows_the_note(open_characters):
     page = open_characters()
     note = page.locator(".st-key-ch_graph .note")
-    idle = hidden_text(max(_degree("hermione-granger") - MAX_NEIGHBOURS, 0))
+    idle = hidden_text(max(_degree("harry-potter") - MAX_NEIGHBOURS, 0))
     assert note.inner_text().strip() == idle
     _node(page, "draco-malfoy").hover()
-    text = next(r["note"] for r in RELATIONS if r["id"] == "hermione-granger--draco-malfoy")
+    text = next(r["note"] for r in RELATIONS if r["id"] == "harry-potter--draco-malfoy")
     note.get_by_text(text, exact=True).wait_for()
     assert note.locator("strong").inner_text() == "Draco Malfoy · Slytherin · conflict"
     assert not note.locator(".hidden-count").is_visible()  # ustępuje opisowi
@@ -561,7 +562,7 @@ def test_list_and_search(open_characters):
 
 def test_filter_and_person_survive_other_page(open_characters):
     page = open_characters("hufflepuff")
-    _node(page, "luna-lovegood").click()
+    _row(page, "luna-lovegood").click()
     _wait_person(page, "luna-lovegood")
     page.get_by_role("button", name="Ravenclaw", exact=True).click()
     page.locator('.st-key-ch_list button[data-id="harry-potter"]').wait_for(state="detached")
@@ -578,7 +579,8 @@ def test_filter_and_person_survive_other_page(open_characters):
 def test_labels_fit_and_relation_styles_differ(open_characters):
     page = open_characters()
     clipped = "all => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent)"
-    for person_id in ("harry-potter", _with_degree(lambda n: n > MAX_NEIGHBOURS)["id"], _with_degree(lambda n: n == 1)["id"]):
+    fewest = min(PEOPLE, key=lambda person: _degree(person["id"]))["id"]
+    for person_id in ("harry-potter", _with_degree(lambda n: n > MAX_NEIGHBOURS)["id"], fewest):
         # Wybór z listy działa też, gdy osoby nie widać w bieżącej sieci.
         _row(page, person_id).click()
         _wait_person(page, person_id)
@@ -631,7 +633,6 @@ def test_page_fits_without_vertical_scrolling(open_characters, size):
     fits = "s => { const e = document.querySelector(s); return e.scrollHeight <= e.clientHeight; }"
     page.wait_for_function(fits, arg=SEL_SCROLLER, timeout=5000)
     # Harry ma ukryte relacje i jedną z najdłuższych kart. Opis relacji też nie może wydłużyć strony.
-    page.locator('.st-key-ch_graph .node[data-id="harry-potter"] button').click()
     _wait_person(page, "harry-potter")
     assert page.locator(".st-key-ch_graph .hidden-count").inner_text().endswith("relationships hidden")
     page.wait_for_function(fits, arg=SEL_SCROLLER, timeout=5000)

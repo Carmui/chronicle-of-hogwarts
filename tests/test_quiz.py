@@ -261,7 +261,7 @@ def test_characters_button_sets_the_filter(quiz_app):
 def test_characters_button_keeps_a_person_from_the_house(quiz_app):
     at = quiz_app(answers=_answers("courage"), step=TOTAL - 1, done=True)
     at.button(key="qu_characters").click().run()
-    assert at.session_state["character_id"] == "hermione-granger"
+    assert at.session_state["character_id"] == "harry-potter"
 
 
 def test_result_does_not_claim_a_theme_that_is_not_there(quiz_app):

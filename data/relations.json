@@ -173,7 +173,7 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 3,
-      "note": "In sixth year Dumbledore shows Harry the memories that make up his enemy's story.",
+      "note": "In sixth year Albus Dumbledore shows Harry the memories that make up his enemy's story.",
       "source": "to be verified"
     },
     {
@@ -524,7 +524,7 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 3,
-      "note": "Dumbledore won Hagrid a post at the school when others believed he was guilty.",
+      "note": "Albus Dumbledore won Hagrid a post at the school when others believed he was guilty.",
       "source": "to be verified"
     },
     {
@@ -578,7 +578,7 @@
       "target_id": "draco-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "Draco has been ordered to kill Dumbledore, but on the tower he lowers his wand.",
+      "note": "Draco has been ordered to kill Albus Dumbledore, but on the tower he lowers his wand.",
       "source": "to be verified"
     },
     {
@@ -596,7 +596,7 @@
       "target_id": "severus-snape",
       "type": "friend",
       "strength": 3,
-      "note": "Dumbledore trusts Snape against everyone's advice and tells no one why.",
+      "note": "Albus Dumbledore trusts Snape against everyone's advice and tells no one why.",
       "source": "to be verified"
     },
     {
@@ -605,7 +605,7 @@
       "target_id": "minerva-mcgonagall",
       "type": "friend",
       "strength": 3,
-      "note": "McGonagall is Dumbledore's deputy, and after his death she takes charge of the school for a time.",
+      "note": "McGonagall is Albus Dumbledore's deputy, and after his death she takes charge of the school for a time.",
       "source": "to be verified"
     },
     {
@@ -614,7 +614,7 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Dumbledore once brought him news of Hogwarts at the orphanage; later he was the only one Voldemort feared.",
+      "note": "Albus Dumbledore once brought him news of Hogwarts at the orphanage; later he was the only one Voldemort feared.",
       "source": "to be verified"
     },
     {
@@ -622,8 +622,8 @@
       "source_id": "albus-dumbledore",
       "target_id": "horace-slughorn",
       "type": "friend",
-      "strength": 2,
-      "note": "Slughorn is an old colleague whom Dumbledore talked into coming out of retirement.",
+      "strength": 3,
+      "note": "Slughorn is an old colleague whom Albus Dumbledore talked into coming out of retirement.",
       "source": "to be verified"
     },
     {
@@ -632,7 +632,7 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Umbridge took over as Head, but the door to Dumbledore's office would not open for her.",
+      "note": "Umbridge took over as Head, but the door to Albus Dumbledore's office would not open for her.",
       "source": "to be verified"
     },
     {
@@ -1298,7 +1298,7 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 3,
-      "note": "Fudge once asked Dumbledore for advice every day, then decided he was after his job.",
+      "note": "Fudge once asked Albus Dumbledore for advice every day, then decided he was after his job.",
       "source": "to be verified"
     },
     {
@@ -1433,7 +1433,7 @@
       "target_id": "winky",
       "type": "conflict",
       "strength": 3,
-      "note": "Crouch dismisses his loyal elf to save his own name.",
+      "note": "Crouch Senior dismisses his loyal elf to save his own name.",
       "source": "to be verified"
     },
     {
@@ -1442,7 +1442,7 @@
       "target_id": "percy-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Percy adores his boss without limit, and Crouch cannot remember his surname.",
+      "note": "Percy adores his boss without limit, and Crouch Senior cannot remember his surname.",
       "source": "to be verified"
     },
     {
@@ -1451,7 +1451,7 @@
       "target_id": "ludo-bagman",
       "type": "conflict",
       "strength": 1,
-      "note": "They organise the Tournament together, though Crouch lives by the rules and Bagman by his bets.",
+      "note": "They organise the Tournament together, though Crouch Senior lives by the rules and Bagman by his bets.",
       "source": "to be verified"
     },
     {
@@ -1460,7 +1460,7 @@
       "target_id": "sirius-black",
       "type": "conflict",
       "strength": 2,
-      "note": "Crouch sent Sirius to Azkaban without a trial.",
+      "note": "Crouch Senior sent Sirius to Azkaban without a trial.",
       "source": "to be verified"
     },
     {
@@ -1775,7 +1775,7 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 2,
-      "note": "Skeeter publishes a biography of Dumbledore before the flowers on his grave have wilted.",
+      "note": "Skeeter publishes a biography of Albus Dumbledore before the flowers on his grave have wilted.",
       "source": "to be verified"
     },
     {
@@ -1793,7 +1793,7 @@
       "target_id": "elphias-doge",
       "type": "conflict",
       "strength": 1,
-      "note": "In an interview Skeeter calls Doge an old fool, and his tribute to Dumbledore a fairy tale.",
+      "note": "In an interview Skeeter calls Doge an old fool, and his tribute to Albus Dumbledore a fairy tale.",
       "source": "to be verified"
     },
     {
@@ -1820,7 +1820,7 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 1,
-      "note": "Karkaroff arrives at Dumbledore's school with a warm smile and leaves shouting about a plot.",
+      "note": "Karkaroff arrives at Albus Dumbledore's school with a warm smile and leaves shouting about a plot.",
       "source": "to be verified"
     },
     {
@@ -2333,7 +2333,7 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "A former Headmaster who grumbles, but carries Dumbledore's messages between his portraits.",
+      "note": "A former Headmaster who grumbles, but carries Albus Dumbledore's messages between his portraits.",
       "source": "to be verified"
     },
     {
@@ -2396,7 +2396,7 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "Bathilda introduced Dumbledore to a relative of hers, and more came of it than she intended.",
+      "note": "Bathilda introduced Albus Dumbledore to a relative of hers, and more came of it than she intended.",
       "source": "to be verified"
     },
     {
@@ -2504,7 +2504,7 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "Firenze accepts a post from Dumbledore, though it means exile from his herd.",
+      "note": "Firenze accepts a post from Albus Dumbledore, though it means exile from his herd.",
       "source": "to be verified"
     },
     {
@@ -2625,24 +2625,6 @@
       "source": "to be verified"
     },
     {
-      "id": "marvolo-gaunt--bob-ogden",
-      "source_id": "marvolo-gaunt",
-      "target_id": "bob-ogden",
-      "type": "conflict",
-      "strength": 2,
-      "note": "Marvolo waves a ring in front of Ogden's eyes instead of answering the summons.",
-      "source": "to be verified"
-    },
-    {
-      "id": "morfin-gaunt--bob-ogden",
-      "source_id": "morfin-gaunt",
-      "target_id": "bob-ogden",
-      "type": "conflict",
-      "strength": 2,
-      "note": "Morfin greets Ogden with a spell to the nose and a knife in his hand.",
-      "source": "to be verified"
-    },
-    {
       "id": "morfin-gaunt--lord-voldemort",
       "source_id": "morfin-gaunt",
       "target_id": "lord-voldemort",
@@ -2657,7 +2639,7 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 3,
-      "note": "After Dumbledore's death Fawkes sings over the grounds and flies away for good.",
+      "note": "After Albus Dumbledore's death Fawkes sings over the grounds and flies away for good.",
       "source": "to be verified"
     },
     {
@@ -2675,7 +2657,7 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Frank saw a light in the empty house and went to check, and Voldemort was inside.",
+      "note": "Frank Bryce saw a light in the empty house and went to check, and Voldemort was inside.",
       "source": "to be verified"
     },
     {
@@ -2684,7 +2666,7 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 1,
-      "note": "Frank listens at the door as Pettigrew raises one doubt after another.",
+      "note": "Frank Bryce listens at the door as Pettigrew raises one doubt after another.",
       "source": "to be verified"
     },
     {
@@ -2692,7 +2674,7 @@
       "source_id": "elphias-doge",
       "target_id": "albus-dumbledore",
       "type": "friend",
-      "strength": 3,
+      "strength": 2,
       "note": "They became friends on the first day, when no one else would sit next to Doge after his dragon pox.",
       "source": "to be verified"
     },
@@ -2721,6 +2703,2688 @@
       "type": "friend",
       "strength": 1,
       "note": "Katie has played on the same team as Harry since his first match.",
+      "source": "to be verified"
+    },
+    {
+      "id": "angelina-johnson--alicia-spinnet",
+      "source_id": "angelina-johnson",
+      "target_id": "alicia-spinnet",
+      "type": "friend",
+      "strength": 3,
+      "note": "Angelina and Alicia play Chaser for Gryffindor together for years, with Katie as the third.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alicia-spinnet--katie-bell",
+      "source_id": "alicia-spinnet",
+      "target_id": "katie-bell",
+      "type": "friend",
+      "strength": 2,
+      "note": "Alicia and Katie train together under Wood and later under Angelina.",
+      "source": "to be verified"
+    },
+    {
+      "id": "oliver-wood--alicia-spinnet",
+      "source_id": "oliver-wood",
+      "target_id": "alicia-spinnet",
+      "type": "friend",
+      "strength": 1,
+      "note": "Wood drags Alicia and the rest of the team out of bed for training at dawn.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alicia-spinnet--harry-potter",
+      "source_id": "alicia-spinnet",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Alicia plays Quidditch with Harry and learns from him in Dumbledore's Army.",
+      "source": "to be verified"
+    },
+    {
+      "id": "colin-creevey--dennis-creevey",
+      "source_id": "colin-creevey",
+      "target_id": "dennis-creevey",
+      "type": "family",
+      "strength": 3,
+      "note": "Colin is overjoyed when his little brother Dennis comes to Hogwarts too.",
+      "source": "to be verified"
+    },
+    {
+      "id": "dennis-creevey--harry-potter",
+      "source_id": "dennis-creevey",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Dennis looks up to Harry just as much as his brother Colin does.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rubeus-hagrid--dennis-creevey",
+      "source_id": "rubeus-hagrid",
+      "target_id": "dennis-creevey",
+      "type": "friend",
+      "strength": 1,
+      "note": "Dennis falls into the lake on the way to the castle and arrives wrapped in Hagrid's coat.",
+      "source": "to be verified"
+    },
+    {
+      "id": "romilda-vane--harry-potter",
+      "source_id": "romilda-vane",
+      "target_id": "harry-potter",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Romilda gives Harry chocolates laced with love potion, hoping he will fall for her.",
+      "source": "to be verified"
+    },
+    {
+      "id": "romilda-vane--ron-weasley",
+      "source_id": "romilda-vane",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Ron eats the chocolates Romilda meant for Harry and falls madly in love with her.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hermione-granger--romilda-vane",
+      "source_id": "hermione-granger",
+      "target_id": "romilda-vane",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Hermione overhears Romilda's plan with the love potion and warns Harry.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--romilda-vane",
+      "source_id": "ginny-weasley",
+      "target_id": "romilda-vane",
+      "type": "friend",
+      "strength": 1,
+      "note": "Romilda asks Ginny whether Harry really has a Hippogriff tattooed on his chest.",
+      "source": "to be verified"
+    },
+    {
+      "id": "parvati-patil--padma-patil",
+      "source_id": "parvati-patil",
+      "target_id": "padma-patil",
+      "type": "family",
+      "strength": 3,
+      "note": "Twin sisters, but the Hat put Parvati in Gryffindor and Padma in Ravenclaw.",
+      "source": "to be verified"
+    },
+    {
+      "id": "padma-patil--ron-weasley",
+      "source_id": "padma-patil",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Ron takes Padma to the Yule Ball and hardly speaks to her all evening.",
+      "source": "to be verified"
+    },
+    {
+      "id": "anthony-goldstein--padma-patil",
+      "source_id": "anthony-goldstein",
+      "target_id": "padma-patil",
+      "type": "friend",
+      "strength": 2,
+      "note": "Anthony and Padma are the Ravenclaw prefects of their year.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ernie-macmillan--hannah-abbott",
+      "source_id": "ernie-macmillan",
+      "target_id": "hannah-abbott",
+      "type": "friend",
+      "strength": 2,
+      "note": "Ernie and Hannah become Hufflepuff prefects together.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hannah-abbott--neville-longbottom",
+      "source_id": "hannah-abbott",
+      "target_id": "neville-longbottom",
+      "type": "friend",
+      "strength": 2,
+      "note": "Hannah and Neville learn to fight together in Dumbledore's Army, and years later they marry.",
+      "source": "to be verified"
+    },
+    {
+      "id": "pomona-sprout--hannah-abbott",
+      "source_id": "pomona-sprout",
+      "target_id": "hannah-abbott",
+      "type": "teacher",
+      "strength": 2,
+      "note": "Sprout is Hannah's Head of House, and Hannah is in her lesson when news comes of her mother's death.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hannah-abbott--susan-bones",
+      "source_id": "hannah-abbott",
+      "target_id": "susan-bones",
+      "type": "friend",
+      "strength": 2,
+      "note": "Hannah and Susan are sorted into Hufflepuff one after the other.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amelia-bones--susan-bones",
+      "source_id": "amelia-bones",
+      "target_id": "susan-bones",
+      "type": "family",
+      "strength": 3,
+      "note": "Amelia is Susan's aunt, and her murder is one of the first of the new war.",
+      "source": "to be verified"
+    },
+    {
+      "id": "susan-bones--harry-potter",
+      "source_id": "susan-bones",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "At the Hog's Head Susan asks Harry whether he can really conjure a Patronus.",
+      "source": "to be verified"
+    },
+    {
+      "id": "justin-finch-fletchley--harry-potter",
+      "source_id": "justin-finch-fletchley",
+      "target_id": "harry-potter",
+      "type": "conflict",
+      "strength": 2,
+      "note": "A snake goes for Justin at the Duelling Club, and he is sure that Harry set it on him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "justin-finch-fletchley--ernie-macmillan",
+      "source_id": "justin-finch-fletchley",
+      "target_id": "ernie-macmillan",
+      "type": "friend",
+      "strength": 2,
+      "note": "Ernie tells Justin to hide from Harry, whom he takes for the Heir of Slytherin.",
+      "source": "to be verified"
+    },
+    {
+      "id": "justin-finch-fletchley--nearly-headless-nick",
+      "source_id": "justin-finch-fletchley",
+      "target_id": "nearly-headless-nick",
+      "type": "friend",
+      "strength": 1,
+      "note": "Justin survives the Basilisk because he sees it only through Nick.",
+      "source": "to be verified"
+    },
+    {
+      "id": "terry-boot--michael-corner",
+      "source_id": "terry-boot",
+      "target_id": "michael-corner",
+      "type": "friend",
+      "strength": 2,
+      "note": "Terry and Michael join Dumbledore's Army together.",
+      "source": "to be verified"
+    },
+    {
+      "id": "terry-boot--hermione-granger",
+      "source_id": "terry-boot",
+      "target_id": "hermione-granger",
+      "type": "friend",
+      "strength": 1,
+      "note": "Terry cannot believe that Hermione, with spells like hers, is not in Ravenclaw.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amycus-carrow--terry-boot",
+      "source_id": "amycus-carrow",
+      "target_id": "terry-boot",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Amycus and his sister have Terry beaten for shouting about the break-in at Gringotts.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--michael-corner",
+      "source_id": "ginny-weasley",
+      "target_id": "michael-corner",
+      "type": "friend",
+      "strength": 2,
+      "note": "Ginny and Michael go out for a year, until he sulks over a lost Quidditch match.",
+      "source": "to be verified"
+    },
+    {
+      "id": "cho-chang--michael-corner",
+      "source_id": "cho-chang",
+      "target_id": "michael-corner",
+      "type": "friend",
+      "strength": 2,
+      "note": "After Harry and Ginny, Cho and Michael find comfort in each other.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alecto-carrow--michael-corner",
+      "source_id": "alecto-carrow",
+      "target_id": "michael-corner",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Alecto and her brother have Michael tortured for freeing a first-year from chains.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ron-weasley--michael-corner",
+      "source_id": "ron-weasley",
+      "target_id": "michael-corner",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Ron cannot stand the thought that Michael is going out with his sister.",
+      "source": "to be verified"
+    },
+    {
+      "id": "anthony-goldstein--terry-boot",
+      "source_id": "anthony-goldstein",
+      "target_id": "terry-boot",
+      "type": "friend",
+      "strength": 2,
+      "note": "Anthony and Terry share a house and the secret of Dumbledore's Army.",
+      "source": "to be verified"
+    },
+    {
+      "id": "anthony-goldstein--draco-malfoy",
+      "source_id": "anthony-goldstein",
+      "target_id": "draco-malfoy",
+      "type": "conflict",
+      "strength": 1,
+      "note": "When Draco ambushes Harry on the train, Anthony and his friends hex him until he looks like a slug.",
+      "source": "to be verified"
+    },
+    {
+      "id": "cho-chang--marietta-edgecombe",
+      "source_id": "cho-chang",
+      "target_id": "marietta-edgecombe",
+      "type": "friend",
+      "strength": 3,
+      "note": "Cho brings Marietta to Dumbledore's Army and defends her even after the betrayal.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hermione-granger--marietta-edgecombe",
+      "source_id": "hermione-granger",
+      "target_id": "marietta-edgecombe",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Marietta betrays the group, and Hermione's jinx writes it across her face in pimples.",
+      "source": "to be verified"
+    },
+    {
+      "id": "marietta-edgecombe--dolores-umbridge",
+      "source_id": "marietta-edgecombe",
+      "target_id": "dolores-umbridge",
+      "type": "friend",
+      "strength": 1,
+      "note": "Marietta goes to Umbridge's office and gives away the secret meetings.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kingsley-shacklebolt--marietta-edgecombe",
+      "source_id": "kingsley-shacklebolt",
+      "target_id": "marietta-edgecombe",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Kingsley quietly changes Marietta's memory before she can say too much.",
+      "source": "to be verified"
+    },
+    {
+      "id": "roger-davies--fleur-delacour",
+      "source_id": "roger-davies",
+      "target_id": "fleur-delacour",
+      "type": "friend",
+      "strength": 2,
+      "note": "Roger is Fleur's partner at the Yule Ball and cannot take his eyes off her.",
+      "source": "to be verified"
+    },
+    {
+      "id": "roger-davies--cho-chang",
+      "source_id": "roger-davies",
+      "target_id": "cho-chang",
+      "type": "friend",
+      "strength": 1,
+      "note": "Roger captains Cho's Quidditch team and once asked her out.",
+      "source": "to be verified"
+    },
+    {
+      "id": "percy-weasley--penelope-clearwater",
+      "source_id": "percy-weasley",
+      "target_id": "penelope-clearwater",
+      "type": "friend",
+      "strength": 3,
+      "note": "Percy keeps quiet about his girlfriend Penelope until Ginny catches them kissing.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hermione-granger--penelope-clearwater",
+      "source_id": "hermione-granger",
+      "target_id": "penelope-clearwater",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hermione and Penelope are petrified together, and a mirror saves both their lives.",
+      "source": "to be verified"
+    },
+    {
+      "id": "blaise-zabini--draco-malfoy",
+      "source_id": "blaise-zabini",
+      "target_id": "draco-malfoy",
+      "type": "friend",
+      "strength": 1,
+      "note": "Blaise listens to Draco's boasting on the train and does not hide his doubts.",
+      "source": "to be verified"
+    },
+    {
+      "id": "horace-slughorn--blaise-zabini",
+      "source_id": "horace-slughorn",
+      "target_id": "blaise-zabini",
+      "type": "teacher",
+      "strength": 1,
+      "note": "Slughorn invites Blaise to his club because of his famous, many times widowed mother.",
+      "source": "to be verified"
+    },
+    {
+      "id": "blaise-zabini--ginny-weasley",
+      "source_id": "blaise-zabini",
+      "target_id": "ginny-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Blaise says he would never touch a blood traitor like Ginny, however pretty she is.",
+      "source": "to be verified"
+    },
+    {
+      "id": "blaise-zabini--pansy-parkinson",
+      "source_id": "blaise-zabini",
+      "target_id": "pansy-parkinson",
+      "type": "friend",
+      "strength": 1,
+      "note": "Pansy teases Blaise for being so hard to please.",
+      "source": "to be verified"
+    },
+    {
+      "id": "theodore-nott--draco-malfoy",
+      "source_id": "theodore-nott",
+      "target_id": "draco-malfoy",
+      "type": "friend",
+      "strength": 1,
+      "note": "Theodore and Draco both have fathers among the Death Eaters.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rubeus-hagrid--theodore-nott",
+      "source_id": "rubeus-hagrid",
+      "target_id": "theodore-nott",
+      "type": "teacher",
+      "strength": 1,
+      "note": "In Hagrid's lesson Theodore is one of the few who can see the Thestrals.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hermione-granger--millicent-bulstrode",
+      "source_id": "hermione-granger",
+      "target_id": "millicent-bulstrode",
+      "type": "conflict",
+      "strength": 1,
+      "note": "At the Duelling Club Millicent drops her wand and puts Hermione in a headlock.",
+      "source": "to be verified"
+    },
+    {
+      "id": "millicent-bulstrode--pansy-parkinson",
+      "source_id": "millicent-bulstrode",
+      "target_id": "pansy-parkinson",
+      "type": "friend",
+      "strength": 1,
+      "note": "Millicent and Pansy are in the same year in Slytherin and both help Umbridge.",
+      "source": "to be verified"
+    },
+    {
+      "id": "millicent-bulstrode--dolores-umbridge",
+      "source_id": "millicent-bulstrode",
+      "target_id": "dolores-umbridge",
+      "type": "friend",
+      "strength": 1,
+      "note": "Millicent pins Hermione to the wall when Umbridge catches her in the office.",
+      "source": "to be verified"
+    },
+    {
+      "id": "oliver-wood--marcus-flint",
+      "source_id": "oliver-wood",
+      "target_id": "marcus-flint",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Before every match Wood and Flint try to crush each other's fingers in the handshake.",
+      "source": "to be verified"
+    },
+    {
+      "id": "marcus-flint--draco-malfoy",
+      "source_id": "marcus-flint",
+      "target_id": "draco-malfoy",
+      "type": "friend",
+      "strength": 1,
+      "note": "Flint takes Draco into the team once his father has bought everyone new brooms.",
+      "source": "to be verified"
+    },
+    {
+      "id": "marcus-flint--harry-potter",
+      "source_id": "marcus-flint",
+      "target_id": "harry-potter",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Flint fouls Harry in his very first match, just as he is flying for the Snitch.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rolanda-hooch--marcus-flint",
+      "source_id": "rolanda-hooch",
+      "target_id": "marcus-flint",
+      "type": "teacher",
+      "strength": 1,
+      "note": "Hooch referees Flint's matches and awards penalties for his fouls.",
+      "source": "to be verified"
+    },
+    {
+      "id": "demelza-robins--harry-potter",
+      "source_id": "demelza-robins",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 2,
+      "note": "Harry picks Demelza for the team because she is so good at dodging Bludgers.",
+      "source": "to be verified"
+    },
+    {
+      "id": "demelza-robins--ron-weasley",
+      "source_id": "demelza-robins",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "In a hopeless training session Ron punches Demelza in the mouth by accident.",
+      "source": "to be verified"
+    },
+    {
+      "id": "demelza-robins--ginny-weasley",
+      "source_id": "demelza-robins",
+      "target_id": "ginny-weasley",
+      "type": "friend",
+      "strength": 1,
+      "note": "Demelza and Ginny play Chaser in the same Gryffindor team.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-sr--bartemius-crouch-jr",
+      "source_id": "bartemius-crouch-sr",
+      "target_id": "bartemius-crouch-jr",
+      "type": "family_conflict",
+      "strength": 3,
+      "note": "Crouch Senior sends his son to Azkaban, then hides him at home, and in the end dies by his hand.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-jr--alastor-moody",
+      "source_id": "bartemius-crouch-jr",
+      "target_id": "alastor-moody",
+      "type": "conflict",
+      "strength": 3,
+      "note": "Crouch Junior keeps Moody locked in his own trunk and teaches in his place for a year.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-jr--lord-voldemort",
+      "source_id": "bartemius-crouch-jr",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 2,
+      "note": "Crouch Junior is Voldemort's most faithful servant and sends Harry straight to him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-jr--harry-potter",
+      "source_id": "bartemius-crouch-jr",
+      "target_id": "harry-potter",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Disguised as Moody, Crouch Junior helps Harry through the Tournament only to hand him over.",
+      "source": "to be verified"
+    },
+    {
+      "id": "winky--bartemius-crouch-jr",
+      "source_id": "winky",
+      "target_id": "bartemius-crouch-jr",
+      "type": "friend",
+      "strength": 3,
+      "note": "Winky looks after Crouch Junior in secret and begs his father to let him see the World Cup.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-jr--neville-longbottom",
+      "source_id": "bartemius-crouch-jr",
+      "target_id": "neville-longbottom",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Crouch Junior was tried for torturing Neville's parents; as Moody, he gives him a book on water plants.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-jr--draco-malfoy",
+      "source_id": "bartemius-crouch-jr",
+      "target_id": "draco-malfoy",
+      "type": "conflict",
+      "strength": 1,
+      "note": "As Moody, Crouch Junior turns Draco into a ferret and bounces him off the floor.",
+      "source": "to be verified"
+    },
+    {
+      "id": "cornelius-fudge--bartemius-crouch-jr",
+      "source_id": "cornelius-fudge",
+      "target_id": "bartemius-crouch-jr",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Fudge brings a Dementor to the castle, and it takes Crouch Junior's soul before he can testify.",
+      "source": "to be verified"
+    },
+    {
+      "id": "andromeda-tonks--nymphadora-tonks",
+      "source_id": "andromeda-tonks",
+      "target_id": "nymphadora-tonks",
+      "type": "family",
+      "strength": 3,
+      "note": "Andromeda is Tonks's mother and waits at home for news of her on the night of the battle.",
+      "source": "to be verified"
+    },
+    {
+      "id": "andromeda-tonks--bellatrix-lestrange",
+      "source_id": "andromeda-tonks",
+      "target_id": "bellatrix-lestrange",
+      "type": "family_conflict",
+      "strength": 2,
+      "note": "Andromeda married a Muggle-born, and her sister Bellatrix no longer counts her as family.",
+      "source": "to be verified"
+    },
+    {
+      "id": "andromeda-tonks--narcissa-malfoy",
+      "source_id": "andromeda-tonks",
+      "target_id": "narcissa-malfoy",
+      "type": "family_conflict",
+      "strength": 1,
+      "note": "Narcissa broke off contact with her sister Andromeda when she married a Muggle-born.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sirius-black--andromeda-tonks",
+      "source_id": "sirius-black",
+      "target_id": "andromeda-tonks",
+      "type": "family",
+      "strength": 1,
+      "note": "Sirius calls Andromeda his favourite cousin; both were burned off the family tree.",
+      "source": "to be verified"
+    },
+    {
+      "id": "andromeda-tonks--ted-tonks",
+      "source_id": "andromeda-tonks",
+      "target_id": "ted-tonks",
+      "type": "family",
+      "strength": 3,
+      "note": "Andromeda gave up a pure-blood family for Ted.",
+      "source": "to be verified"
+    },
+    {
+      "id": "andromeda-tonks--teddy-lupin",
+      "source_id": "andromeda-tonks",
+      "target_id": "teddy-lupin",
+      "type": "family",
+      "strength": 3,
+      "note": "Teddy loses both parents in the battle, and his grandmother Andromeda brings him up.",
+      "source": "to be verified"
+    },
+    {
+      "id": "andromeda-tonks--harry-potter",
+      "source_id": "andromeda-tonks",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Harry sees Andromeda for the first time and takes her for Bellatrix.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ted-tonks--nymphadora-tonks",
+      "source_id": "ted-tonks",
+      "target_id": "nymphadora-tonks",
+      "type": "family",
+      "strength": 3,
+      "note": "Tonks says she inherited her untidiness from her father Ted.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ted-tonks--harry-potter",
+      "source_id": "ted-tonks",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Ted mends Harry's ribs and tooth after the escape from Privet Drive.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ted-tonks--dean-thomas",
+      "source_id": "ted-tonks",
+      "target_id": "dean-thomas",
+      "type": "friend",
+      "strength": 2,
+      "note": "Ted and Dean hide in the woods together from the Snatchers.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ted-tonks--griphook",
+      "source_id": "ted-tonks",
+      "target_id": "griphook",
+      "type": "friend",
+      "strength": 1,
+      "note": "On the run, Ted shares a camp fire and fresh salmon with Griphook.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nymphadora-tonks--teddy-lupin",
+      "source_id": "nymphadora-tonks",
+      "target_id": "teddy-lupin",
+      "type": "family",
+      "strength": 3,
+      "note": "Tonks leaves Teddy, only a few weeks old, with her mother and goes to fight.",
+      "source": "to be verified"
+    },
+    {
+      "id": "remus-lupin--teddy-lupin",
+      "source_id": "remus-lupin",
+      "target_id": "teddy-lupin",
+      "type": "family",
+      "strength": 3,
+      "note": "Lupin bursts into Shell Cottage beaming, to announce that his son Teddy is born.",
+      "source": "to be verified"
+    },
+    {
+      "id": "harry-potter--teddy-lupin",
+      "source_id": "harry-potter",
+      "target_id": "teddy-lupin",
+      "type": "friend",
+      "strength": 2,
+      "note": "Harry is Teddy's godfather and has him round for dinner several times a week.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sirius-black--regulus-black",
+      "source_id": "sirius-black",
+      "target_id": "regulus-black",
+      "type": "family_conflict",
+      "strength": 3,
+      "note": "Sirius took his brother Regulus for a fool who joined Voldemort and then lost his nerve.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walburga-black--regulus-black",
+      "source_id": "walburga-black",
+      "target_id": "regulus-black",
+      "type": "family",
+      "strength": 2,
+      "note": "Walburga thought Regulus a much better son than his brother.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kreacher--regulus-black",
+      "source_id": "kreacher",
+      "target_id": "regulus-black",
+      "type": "friend",
+      "strength": 3,
+      "note": "Kreacher loved Regulus and for years tried to carry out his last order: destroy the locket.",
+      "source": "to be verified"
+    },
+    {
+      "id": "regulus-black--lord-voldemort",
+      "source_id": "regulus-black",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Regulus turned against Voldemort, stole one of his Horcruxes and died in the cave.",
+      "source": "to be verified"
+    },
+    {
+      "id": "horace-slughorn--regulus-black",
+      "source_id": "horace-slughorn",
+      "target_id": "regulus-black",
+      "type": "teacher",
+      "strength": 1,
+      "note": "Slughorn had Regulus in his house and regrets that he missed his brother Sirius.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walburga-black--sirius-black",
+      "source_id": "walburga-black",
+      "target_id": "sirius-black",
+      "type": "family_conflict",
+      "strength": 3,
+      "note": "Walburga burned Sirius off the family tree when he ran away from home at sixteen.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kreacher--walburga-black",
+      "source_id": "kreacher",
+      "target_id": "walburga-black",
+      "type": "friend",
+      "strength": 2,
+      "note": "Kreacher still obeys Walburga's portrait and saves her things from the rubbish.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walburga-black--nymphadora-tonks",
+      "source_id": "walburga-black",
+      "target_id": "nymphadora-tonks",
+      "type": "family_conflict",
+      "strength": 1,
+      "note": "Whenever Tonks knocks something over in the hall, Walburga's portrait starts to scream.",
+      "source": "to be verified"
+    },
+    {
+      "id": "augusta-longbottom--neville-longbottom",
+      "source_id": "augusta-longbottom",
+      "target_id": "neville-longbottom",
+      "type": "family",
+      "strength": 3,
+      "note": "Augusta brings Neville up strictly, and only after years tells him she is proud of him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "augusta-longbottom--frank-longbottom",
+      "source_id": "augusta-longbottom",
+      "target_id": "frank-longbottom",
+      "type": "family",
+      "strength": 3,
+      "note": "Augusta takes her grandson to the hospital to visit Frank, her only son.",
+      "source": "to be verified"
+    },
+    {
+      "id": "augusta-longbottom--alice-longbottom",
+      "source_id": "augusta-longbottom",
+      "target_id": "alice-longbottom",
+      "type": "family",
+      "strength": 2,
+      "note": "Augusta tells her grandson to throw away the sweet wrappers Alice gives him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "augusta-longbottom--john-dawlish",
+      "source_id": "augusta-longbottom",
+      "target_id": "john-dawlish",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Dawlish comes to arrest Augusta and ends up in hospital, while she gets away.",
+      "source": "to be verified"
+    },
+    {
+      "id": "minerva-mcgonagall--augusta-longbottom",
+      "source_id": "minerva-mcgonagall",
+      "target_id": "augusta-longbottom",
+      "type": "friend",
+      "strength": 1,
+      "note": "McGonagall means to remind Augusta that she once failed her own Charms exam.",
+      "source": "to be verified"
+    },
+    {
+      "id": "frank-longbottom--neville-longbottom",
+      "source_id": "frank-longbottom",
+      "target_id": "neville-longbottom",
+      "type": "family",
+      "strength": 3,
+      "note": "Frank no longer recognises his son Neville, who visits him in hospital.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alice-longbottom--neville-longbottom",
+      "source_id": "alice-longbottom",
+      "target_id": "neville-longbottom",
+      "type": "family",
+      "strength": 3,
+      "note": "Alice gives Neville empty sweet wrappers, and he puts them in his pocket.",
+      "source": "to be verified"
+    },
+    {
+      "id": "frank-longbottom--alice-longbottom",
+      "source_id": "frank-longbottom",
+      "target_id": "alice-longbottom",
+      "type": "family",
+      "strength": 3,
+      "note": "Frank and Alice Longbottom, both Aurors, lost their minds under torture and share a hospital ward.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bellatrix-lestrange--frank-longbottom",
+      "source_id": "bellatrix-lestrange",
+      "target_id": "frank-longbottom",
+      "type": "conflict",
+      "strength": 3,
+      "note": "Bellatrix tortured Frank Longbottom into madness, looking for news of Voldemort.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bellatrix-lestrange--alice-longbottom",
+      "source_id": "bellatrix-lestrange",
+      "target_id": "alice-longbottom",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Bellatrix and her companions tortured Alice as cruelly as her husband.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rodolphus-lestrange--frank-longbottom",
+      "source_id": "rodolphus-lestrange",
+      "target_id": "frank-longbottom",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Rodolphus was sentenced for torturing Frank Longbottom together with his wife and brother.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rabastan-lestrange--alice-longbottom",
+      "source_id": "rabastan-lestrange",
+      "target_id": "alice-longbottom",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Rabastan went to Azkaban for torturing Alice and her husband.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alastor-moody--frank-longbottom",
+      "source_id": "alastor-moody",
+      "target_id": "frank-longbottom",
+      "type": "friend",
+      "strength": 1,
+      "note": "Moody shows Harry an old photo of the Order with Frank Longbottom in it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alastor-moody--alice-longbottom",
+      "source_id": "alastor-moody",
+      "target_id": "alice-longbottom",
+      "type": "friend",
+      "strength": 1,
+      "note": "Alice stands beside Moody's other old friends in his photo of the first Order.",
+      "source": "to be verified"
+    },
+    {
+      "id": "albus-dumbledore--ariana-dumbledore",
+      "source_id": "albus-dumbledore",
+      "target_id": "ariana-dumbledore",
+      "type": "family",
+      "strength": 3,
+      "note": "Albus blamed himself all his life for the death of his sister Ariana.",
+      "source": "to be verified"
+    },
+    {
+      "id": "aberforth-dumbledore--ariana-dumbledore",
+      "source_id": "aberforth-dumbledore",
+      "target_id": "ariana-dumbledore",
+      "type": "family",
+      "strength": 3,
+      "note": "Aberforth could calm Ariana better than anyone, and he keeps her portrait above the fire.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kendra-dumbledore--ariana-dumbledore",
+      "source_id": "kendra-dumbledore",
+      "target_id": "ariana-dumbledore",
+      "type": "family",
+      "strength": 3,
+      "note": "Kendra hid Ariana from the world and died when her daughter's magic burst out.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ariana-dumbledore--gellert-grindelwald",
+      "source_id": "ariana-dumbledore",
+      "target_id": "gellert-grindelwald",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Ariana died in the duel between Grindelwald and her two brothers.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ariana-dumbledore--neville-longbottom",
+      "source_id": "ariana-dumbledore",
+      "target_id": "neville-longbottom",
+      "type": "friend",
+      "strength": 1,
+      "note": "Ariana walks into her portrait's tunnel and brings Neville back from the castle.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kendra-dumbledore--albus-dumbledore",
+      "source_id": "kendra-dumbledore",
+      "target_id": "albus-dumbledore",
+      "type": "family",
+      "strength": 2,
+      "note": "Albus had to give up his journey round the world when Kendra died.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kendra-dumbledore--aberforth-dumbledore",
+      "source_id": "kendra-dumbledore",
+      "target_id": "aberforth-dumbledore",
+      "type": "family",
+      "strength": 2,
+      "note": "Aberforth says his brother learned secrets and lies from Kendra, their mother.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kendra-dumbledore--bathilda-bagshot",
+      "source_id": "kendra-dumbledore",
+      "target_id": "bathilda-bagshot",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Bathilda came to welcome her new neighbour, and Kendra shut the door in her face.",
+      "source": "to be verified"
+    },
+    {
+      "id": "marvolo-gaunt--merope-gaunt",
+      "source_id": "marvolo-gaunt",
+      "target_id": "merope-gaunt",
+      "type": "family_conflict",
+      "strength": 3,
+      "note": "Marvolo bullies his daughter Merope and calls her a Squib.",
+      "source": "to be verified"
+    },
+    {
+      "id": "morfin-gaunt--merope-gaunt",
+      "source_id": "morfin-gaunt",
+      "target_id": "merope-gaunt",
+      "type": "family_conflict",
+      "strength": 2,
+      "note": "Morfin tells their father that Merope watches a Muggle from behind the hedge.",
+      "source": "to be verified"
+    },
+    {
+      "id": "merope-gaunt--lord-voldemort",
+      "source_id": "merope-gaunt",
+      "target_id": "lord-voldemort",
+      "type": "family",
+      "strength": 2,
+      "note": "Merope lived just long enough to give her son his name: Tom Marvolo Riddle.",
+      "source": "to be verified"
+    },
+    {
+      "id": "merope-gaunt--tom-riddle-sr",
+      "source_id": "merope-gaunt",
+      "target_id": "tom-riddle-sr",
+      "type": "family_conflict",
+      "strength": 3,
+      "note": "Merope won Tom Riddle Senior with a love potion, and he left when she stopped giving it to him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "lord-voldemort--tom-riddle-sr",
+      "source_id": "lord-voldemort",
+      "target_id": "tom-riddle-sr",
+      "type": "family_conflict",
+      "strength": 2,
+      "note": "Voldemort killed the Muggle father whose name he bore, and his grandparents too.",
+      "source": "to be verified"
+    },
+    {
+      "id": "morfin-gaunt--tom-riddle-sr",
+      "source_id": "morfin-gaunt",
+      "target_id": "tom-riddle-sr",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Morfin once hexed Tom Riddle Senior, and later went to prison for a murder he had not committed.",
+      "source": "to be verified"
+    },
+    {
+      "id": "frank-bryce--tom-riddle-sr",
+      "source_id": "frank-bryce",
+      "target_id": "tom-riddle-sr",
+      "type": "friend",
+      "strength": 1,
+      "note": "Frank Bryce worked for the Riddles, and the village blamed him for their deaths.",
+      "source": "to be verified"
+    },
+    {
+      "id": "muriel--ron-weasley",
+      "source_id": "muriel",
+      "target_id": "ron-weasley",
+      "type": "family_conflict",
+      "strength": 1,
+      "note": "Ron keeps out of sight of his great-aunt Muriel, who finds fault with everyone.",
+      "source": "to be verified"
+    },
+    {
+      "id": "muriel--ginny-weasley",
+      "source_id": "muriel",
+      "target_id": "ginny-weasley",
+      "type": "family_conflict",
+      "strength": 1,
+      "note": "Muriel announces at the wedding that Ginny's dress is cut far too low.",
+      "source": "to be verified"
+    },
+    {
+      "id": "muriel--fleur-delacour",
+      "source_id": "muriel",
+      "target_id": "fleur-delacour",
+      "type": "family",
+      "strength": 1,
+      "note": "Muriel lends Fleur a goblin-made tiara for the wedding.",
+      "source": "to be verified"
+    },
+    {
+      "id": "muriel--elphias-doge",
+      "source_id": "muriel",
+      "target_id": "elphias-doge",
+      "type": "conflict",
+      "strength": 2,
+      "note": "At the wedding table Muriel argues with Doge about Albus Dumbledore's past.",
+      "source": "to be verified"
+    },
+    {
+      "id": "muriel--molly-weasley",
+      "source_id": "muriel",
+      "target_id": "molly-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Muriel takes Molly and her family in when they have to leave the Burrow.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fleur-delacour--gabrielle-delacour",
+      "source_id": "fleur-delacour",
+      "target_id": "gabrielle-delacour",
+      "type": "family",
+      "strength": 3,
+      "note": "Fleur is terrified that she has lost her little sister Gabrielle at the bottom of the lake.",
+      "source": "to be verified"
+    },
+    {
+      "id": "harry-potter--gabrielle-delacour",
+      "source_id": "harry-potter",
+      "target_id": "gabrielle-delacour",
+      "type": "friend",
+      "strength": 2,
+      "note": "Harry brings Gabrielle up from the lake, although she was not his to rescue.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gabrielle-delacour--ginny-weasley",
+      "source_id": "gabrielle-delacour",
+      "target_id": "ginny-weasley",
+      "type": "friend",
+      "strength": 1,
+      "note": "Gabrielle and Ginny are bridesmaids together at Fleur's wedding.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arabella-figg--harry-potter",
+      "source_id": "arabella-figg",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 2,
+      "note": "Mrs Figg looked after Harry for years before admitting that she was watching over him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "albus-dumbledore--arabella-figg",
+      "source_id": "albus-dumbledore",
+      "target_id": "arabella-figg",
+      "type": "friend",
+      "strength": 2,
+      "note": "Albus Dumbledore asked Mrs Figg to keep an eye on Harry in Privet Drive.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arabella-figg--mundungus-fletcher",
+      "source_id": "arabella-figg",
+      "target_id": "mundungus-fletcher",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Mrs Figg hits Mundungus with a bag of cat food for leaving Harry unguarded.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arabella-figg--amelia-bones",
+      "source_id": "arabella-figg",
+      "target_id": "amelia-bones",
+      "type": "friend",
+      "strength": 1,
+      "note": "At the hearing Mrs Figg tells Amelia how the Dementors attacked.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arabella-figg--petunia-dursley",
+      "source_id": "arabella-figg",
+      "target_id": "petunia-dursley",
+      "type": "friend",
+      "strength": 1,
+      "note": "Petunia leaves Harry with her neighbour Mrs Figg and has no idea who she really is.",
+      "source": "to be verified"
+    },
+    {
+      "id": "antonin-dolohov--lord-voldemort",
+      "source_id": "antonin-dolohov",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Dolohov escapes from Azkaban and returns at once to Voldemort's side.",
+      "source": "to be verified"
+    },
+    {
+      "id": "antonin-dolohov--remus-lupin",
+      "source_id": "antonin-dolohov",
+      "target_id": "remus-lupin",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Lupin dies in the Battle of Hogwarts in a duel with Dolohov.",
+      "source": "to be verified"
+    },
+    {
+      "id": "antonin-dolohov--hermione-granger",
+      "source_id": "antonin-dolohov",
+      "target_id": "hermione-granger",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Dolohov's curse knocks Hermione out in the fight at the Ministry.",
+      "source": "to be verified"
+    },
+    {
+      "id": "antonin-dolohov--filius-flitwick",
+      "source_id": "antonin-dolohov",
+      "target_id": "filius-flitwick",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Flitwick defeats Dolohov in the last battle.",
+      "source": "to be verified"
+    },
+    {
+      "id": "antonin-dolohov--thorfinn-rowle",
+      "source_id": "antonin-dolohov",
+      "target_id": "thorfinn-rowle",
+      "type": "friend",
+      "strength": 2,
+      "note": "Dolohov and Rowle attack Harry in a London café and lose their memories of it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "antonin-dolohov--igor-karkaroff",
+      "source_id": "antonin-dolohov",
+      "target_id": "igor-karkaroff",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Karkaroff gave the court Dolohov's name, but he had already been caught.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walden-macnair--buckbeak",
+      "source_id": "walden-macnair",
+      "target_id": "buckbeak",
+      "type": "conflict",
+      "strength": 3,
+      "note": "Macnair comes with an axe to execute Buckbeak and finds him gone.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walden-macnair--rubeus-hagrid",
+      "source_id": "walden-macnair",
+      "target_id": "rubeus-hagrid",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Macnair wins the giants for Voldemort, and Hagrid throws him across the hall in the last battle.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walden-macnair--cornelius-fudge",
+      "source_id": "walden-macnair",
+      "target_id": "cornelius-fudge",
+      "type": "friend",
+      "strength": 1,
+      "note": "Fudge brings Macnair to Hogwarts to carry out the sentence on the Hippogriff.",
+      "source": "to be verified"
+    },
+    {
+      "id": "walden-macnair--lord-voldemort",
+      "source_id": "walden-macnair",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Voldemort promises Macnair better victims than dangerous beasts.",
+      "source": "to be verified"
+    },
+    {
+      "id": "corban-yaxley--lord-voldemort",
+      "source_id": "corban-yaxley",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Yaxley reports to Voldemort how he is taking over the Ministry.",
+      "source": "to be verified"
+    },
+    {
+      "id": "corban-yaxley--pius-thicknesse",
+      "source_id": "corban-yaxley",
+      "target_id": "pius-thicknesse",
+      "type": "conflict",
+      "strength": 3,
+      "note": "Yaxley controls Thicknesse with the Imperius Curse.",
+      "source": "to be verified"
+    },
+    {
+      "id": "corban-yaxley--hermione-granger",
+      "source_id": "corban-yaxley",
+      "target_id": "hermione-granger",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Yaxley grabs hold of Hermione as she Disapparates, and so discovers their hiding place.",
+      "source": "to be verified"
+    },
+    {
+      "id": "corban-yaxley--dolores-umbridge",
+      "source_id": "corban-yaxley",
+      "target_id": "dolores-umbridge",
+      "type": "friend",
+      "strength": 1,
+      "note": "Yaxley sits beside Umbridge when she questions Muggle-borns.",
+      "source": "to be verified"
+    },
+    {
+      "id": "corban-yaxley--severus-snape",
+      "source_id": "corban-yaxley",
+      "target_id": "severus-snape",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Yaxley and Snape bring Voldemort two different dates for Harry's journey.",
+      "source": "to be verified"
+    },
+    {
+      "id": "corban-yaxley--john-dawlish",
+      "source_id": "corban-yaxley",
+      "target_id": "john-dawlish",
+      "type": "friend",
+      "strength": 1,
+      "note": "Yaxley believes what Dawlish let slip about Harry, and it is a false trail.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alecto-carrow--amycus-carrow",
+      "source_id": "alecto-carrow",
+      "target_id": "amycus-carrow",
+      "type": "family",
+      "strength": 3,
+      "note": "Alecto and Amycus are siblings who rule the school by punishment.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alecto-carrow--luna-lovegood",
+      "source_id": "alecto-carrow",
+      "target_id": "luna-lovegood",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Luna stuns Alecto in Ravenclaw Tower, but not before she has called Voldemort.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alecto-carrow--neville-longbottom",
+      "source_id": "alecto-carrow",
+      "target_id": "neville-longbottom",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Neville asks Alecto in class how much Muggle blood she has, and pays for it with a scar.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alecto-carrow--severus-snape",
+      "source_id": "alecto-carrow",
+      "target_id": "severus-snape",
+      "type": "friend",
+      "strength": 1,
+      "note": "Alecto and her brother are Snape's deputies when he becomes Headmaster.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amycus-carrow--minerva-mcgonagall",
+      "source_id": "amycus-carrow",
+      "target_id": "minerva-mcgonagall",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Amycus spits in McGonagall's face, and Harry curses him for it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amycus-carrow--albus-dumbledore",
+      "source_id": "amycus-carrow",
+      "target_id": "albus-dumbledore",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Amycus stands on the tower and urges Draco to kill Albus Dumbledore.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amycus-carrow--neville-longbottom",
+      "source_id": "amycus-carrow",
+      "target_id": "neville-longbottom",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Neville refuses to practise the Cruciatus Curse in Amycus's lessons.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bellatrix-lestrange--rodolphus-lestrange",
+      "source_id": "bellatrix-lestrange",
+      "target_id": "rodolphus-lestrange",
+      "type": "family",
+      "strength": 1,
+      "note": "Bellatrix and Rodolphus are married, but she is devoted only to Voldemort.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rodolphus-lestrange--rabastan-lestrange",
+      "source_id": "rodolphus-lestrange",
+      "target_id": "rabastan-lestrange",
+      "type": "family",
+      "strength": 3,
+      "note": "The brothers Rodolphus and Rabastan served Voldemort together and were jailed together.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rodolphus-lestrange--lord-voldemort",
+      "source_id": "rodolphus-lestrange",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Rodolphus chose Azkaban rather than deny Voldemort.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rodolphus-lestrange--nymphadora-tonks",
+      "source_id": "rodolphus-lestrange",
+      "target_id": "nymphadora-tonks",
+      "type": "family_conflict",
+      "strength": 1,
+      "note": "Tonks wounds Rodolphus, her aunt's husband, in the chase from Privet Drive.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rabastan-lestrange--bartemius-crouch-jr",
+      "source_id": "rabastan-lestrange",
+      "target_id": "bartemius-crouch-jr",
+      "type": "friend",
+      "strength": 2,
+      "note": "Rabastan and Crouch Junior were sentenced at the same trial.",
+      "source": "to be verified"
+    },
+    {
+      "id": "draco-malfoy--thorfinn-rowle",
+      "source_id": "draco-malfoy",
+      "target_id": "thorfinn-rowle",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Voldemort makes Draco torture Rowle for letting Harry escape.",
+      "source": "to be verified"
+    },
+    {
+      "id": "thorfinn-rowle--rubeus-hagrid",
+      "source_id": "thorfinn-rowle",
+      "target_id": "rubeus-hagrid",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Rowle sets fire to Hagrid's hut on the night Albus Dumbledore dies.",
+      "source": "to be verified"
+    },
+    {
+      "id": "thorfinn-rowle--lord-voldemort",
+      "source_id": "thorfinn-rowle",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Rowle serves Voldemort and pays dearly for every failure.",
+      "source": "to be verified"
+    },
+    {
+      "id": "scabior--fenrir-greyback",
+      "source_id": "scabior",
+      "target_id": "fenrir-greyback",
+      "type": "friend",
+      "strength": 2,
+      "note": "Scabior hunts Muggle-borns for gold in Greyback's gang.",
+      "source": "to be verified"
+    },
+    {
+      "id": "scabior--hermione-granger",
+      "source_id": "scabior",
+      "target_id": "hermione-granger",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Hermione tells Scabior that she is Penelope Clearwater, and he looks for her on his list.",
+      "source": "to be verified"
+    },
+    {
+      "id": "scabior--ron-weasley",
+      "source_id": "scabior",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Ron says he is Stan Shunpike, but Scabior knows Stan.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rufus-scrimgeour--pius-thicknesse",
+      "source_id": "rufus-scrimgeour",
+      "target_id": "pius-thicknesse",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Thicknesse becomes Minister on the day Scrimgeour is murdered.",
+      "source": "to be verified"
+    },
+    {
+      "id": "percy-weasley--pius-thicknesse",
+      "source_id": "percy-weasley",
+      "target_id": "pius-thicknesse",
+      "type": "conflict",
+      "strength": 2,
+      "note": "In the middle of the battle Percy jinxes Thicknesse and tells him that he is resigning.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amelia-bones--harry-potter",
+      "source_id": "amelia-bones",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 2,
+      "note": "Amelia listens to Harry at his hearing and votes to clear him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amelia-bones--cornelius-fudge",
+      "source_id": "amelia-bones",
+      "target_id": "cornelius-fudge",
+      "type": "conflict",
+      "strength": 1,
+      "note": "At the hearing Amelia does not let Fudge hurry the court to a verdict.",
+      "source": "to be verified"
+    },
+    {
+      "id": "lord-voldemort--amelia-bones",
+      "source_id": "lord-voldemort",
+      "target_id": "amelia-bones",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Voldemort probably killed Amelia himself, because she was a gifted witch.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bertha-jorkins--lord-voldemort",
+      "source_id": "bertha-jorkins",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Voldemort tortured the news of the Tournament out of Bertha and then killed her.",
+      "source": "to be verified"
+    },
+    {
+      "id": "peter-pettigrew--bertha-jorkins",
+      "source_id": "peter-pettigrew",
+      "target_id": "bertha-jorkins",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Pettigrew met Bertha at an inn in Albania and led her to Voldemort.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bartemius-crouch-sr--bertha-jorkins",
+      "source_id": "bartemius-crouch-sr",
+      "target_id": "bertha-jorkins",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Bertha discovered Crouch Senior's hidden son, so he took away her memory of it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ludo-bagman--bertha-jorkins",
+      "source_id": "ludo-bagman",
+      "target_id": "bertha-jorkins",
+      "type": "friend",
+      "strength": 1,
+      "note": "Bagman is Bertha's boss and is in no hurry to look for her.",
+      "source": "to be verified"
+    },
+    {
+      "id": "john-dawlish--albus-dumbledore",
+      "source_id": "john-dawlish",
+      "target_id": "albus-dumbledore",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Albus Dumbledore knocks Dawlish out in his office and escapes arrest.",
+      "source": "to be verified"
+    },
+    {
+      "id": "john-dawlish--cornelius-fudge",
+      "source_id": "john-dawlish",
+      "target_id": "cornelius-fudge",
+      "type": "friend",
+      "strength": 1,
+      "note": "Dawlish comes with Fudge to take the Headmaster to Azkaban.",
+      "source": "to be verified"
+    },
+    {
+      "id": "kingsley-shacklebolt--john-dawlish",
+      "source_id": "kingsley-shacklebolt",
+      "target_id": "john-dawlish",
+      "type": "friend",
+      "strength": 1,
+      "note": "Kingsley and Dawlish are both Aurors, but only Kingsley works for the Order in secret.",
+      "source": "to be verified"
+    },
+    {
+      "id": "albus-dumbledore--newt-scamander",
+      "source_id": "albus-dumbledore",
+      "target_id": "newt-scamander",
+      "type": "friend",
+      "strength": 2,
+      "note": "Albus Dumbledore wrote the foreword to Newt's famous book on fantastic beasts.",
+      "source": "to be verified"
+    },
+    {
+      "id": "newt-scamander--luna-lovegood",
+      "source_id": "newt-scamander",
+      "target_id": "luna-lovegood",
+      "type": "family",
+      "strength": 1,
+      "note": "After the war Luna marries Newt's grandson.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hestia-jones--dedalus-diggle",
+      "source_id": "hestia-jones",
+      "target_id": "dedalus-diggle",
+      "type": "friend",
+      "strength": 2,
+      "note": "Hestia and Dedalus take the Dursleys into hiding together.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hestia-jones--vernon-dursley",
+      "source_id": "hestia-jones",
+      "target_id": "vernon-dursley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Hestia is outraged that Vernon does not understand what danger Harry is in.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hestia-jones--harry-potter",
+      "source_id": "hestia-jones",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hestia is one of the guards who bring Harry from Privet Drive to London.",
+      "source": "to be verified"
+    },
+    {
+      "id": "dedalus-diggle--harry-potter",
+      "source_id": "dedalus-diggle",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 2,
+      "note": "Dedalus bowed to little Harry in a shop and is thrilled that he remembers it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "minerva-mcgonagall--dedalus-diggle",
+      "source_id": "minerva-mcgonagall",
+      "target_id": "dedalus-diggle",
+      "type": "friend",
+      "strength": 1,
+      "note": "McGonagall suspects Dedalus of the shooting stars that celebrated Voldemort's fall.",
+      "source": "to be verified"
+    },
+    {
+      "id": "dedalus-diggle--vernon-dursley",
+      "source_id": "dedalus-diggle",
+      "target_id": "vernon-dursley",
+      "type": "friend",
+      "strength": 1,
+      "note": "Dedalus admires Vernon for knowing how to drive a car.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rolanda-hooch--harry-potter",
+      "source_id": "rolanda-hooch",
+      "target_id": "harry-potter",
+      "type": "teacher",
+      "strength": 2,
+      "note": "Harry's first flying lesson with Hooch wins him a place in the team.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rolanda-hooch--neville-longbottom",
+      "source_id": "rolanda-hooch",
+      "target_id": "neville-longbottom",
+      "type": "teacher",
+      "strength": 1,
+      "note": "Neville takes off before Hooch blows her whistle and breaks his wrist.",
+      "source": "to be verified"
+    },
+    {
+      "id": "irma-pince--argus-filch",
+      "source_id": "irma-pince",
+      "target_id": "argus-filch",
+      "type": "friend",
+      "strength": 1,
+      "note": "Harry suspects that Pince and Filch are secretly in love.",
+      "source": "to be verified"
+    },
+    {
+      "id": "irma-pince--harry-potter",
+      "source_id": "irma-pince",
+      "target_id": "harry-potter",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Pince chases Harry out of the library for eating chocolate among the books.",
+      "source": "to be verified"
+    },
+    {
+      "id": "irma-pince--hermione-granger",
+      "source_id": "irma-pince",
+      "target_id": "hermione-granger",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hermione spends more time in Pince's library than anyone else.",
+      "source": "to be verified"
+    },
+    {
+      "id": "charity-burbage--lord-voldemort",
+      "source_id": "charity-burbage",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Voldemort kills Burbage for teaching respect for Muggles.",
+      "source": "to be verified"
+    },
+    {
+      "id": "charity-burbage--severus-snape",
+      "source_id": "charity-burbage",
+      "target_id": "severus-snape",
+      "type": "friend",
+      "strength": 1,
+      "note": "Burbage begs Snape, her colleague, for help, and he does not stir.",
+      "source": "to be verified"
+    },
+    {
+      "id": "charity-burbage--nagini",
+      "source_id": "charity-burbage",
+      "target_id": "nagini",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Voldemort leaves Burbage's body to Nagini.",
+      "source": "to be verified"
+    },
+    {
+      "id": "armando-dippet--lord-voldemort",
+      "source_id": "armando-dippet",
+      "target_id": "lord-voldemort",
+      "type": "teacher",
+      "strength": 1,
+      "note": "Dippet trusted young Voldemort, his model pupil, and never suspected him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "armando-dippet--albus-dumbledore",
+      "source_id": "armando-dippet",
+      "target_id": "albus-dumbledore",
+      "type": "friend",
+      "strength": 2,
+      "note": "Albus Dumbledore taught under Dippet and later took his place as Headmaster.",
+      "source": "to be verified"
+    },
+    {
+      "id": "armando-dippet--rubeus-hagrid",
+      "source_id": "armando-dippet",
+      "target_id": "rubeus-hagrid",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Dippet expelled Hagrid because he believed young Voldemort.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rowena-ravenclaw--helena-ravenclaw",
+      "source_id": "rowena-ravenclaw",
+      "target_id": "helena-ravenclaw",
+      "type": "family_conflict",
+      "strength": 3,
+      "note": "Helena stole the diadem of her mother Rowena to become wiser than her.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rowena-ravenclaw--helga-hufflepuff",
+      "source_id": "rowena-ravenclaw",
+      "target_id": "helga-hufflepuff",
+      "type": "friend",
+      "strength": 2,
+      "note": "Rowena and Helga founded Hogwarts together with two wizards.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rowena-ravenclaw--godric-gryffindor",
+      "source_id": "rowena-ravenclaw",
+      "target_id": "godric-gryffindor",
+      "type": "friend",
+      "strength": 1,
+      "note": "Rowena looked for wisdom in pupils, and Godric for courage.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rowena-ravenclaw--salazar-slytherin",
+      "source_id": "rowena-ravenclaw",
+      "target_id": "salazar-slytherin",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Rowena judged pupils by their minds, and Salazar by their blood.",
+      "source": "to be verified"
+    },
+    {
+      "id": "helga-hufflepuff--salazar-slytherin",
+      "source_id": "helga-hufflepuff",
+      "target_id": "salazar-slytherin",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Helga taught everyone who came, while Salazar wanted only pure-bloods.",
+      "source": "to be verified"
+    },
+    {
+      "id": "helga-hufflepuff--godric-gryffindor",
+      "source_id": "helga-hufflepuff",
+      "target_id": "godric-gryffindor",
+      "type": "friend",
+      "strength": 1,
+      "note": "Helga and Godric both opposed the idea of admitting only pure-bloods.",
+      "source": "to be verified"
+    },
+    {
+      "id": "helena-ravenclaw--bloody-baron",
+      "source_id": "helena-ravenclaw",
+      "target_id": "bloody-baron",
+      "type": "conflict",
+      "strength": 3,
+      "note": "The Baron loved Helena, killed her in a rage and then took his own life.",
+      "source": "to be verified"
+    },
+    {
+      "id": "helena-ravenclaw--lord-voldemort",
+      "source_id": "helena-ravenclaw",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Young Voldemort charmed Helena into telling him where the diadem was hidden.",
+      "source": "to be verified"
+    },
+    {
+      "id": "helena-ravenclaw--harry-potter",
+      "source_id": "helena-ravenclaw",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 2,
+      "note": "Helena tells Harry the story of the lost diadem in the middle of the battle.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bloody-baron--peeves",
+      "source_id": "bloody-baron",
+      "target_id": "peeves",
+      "type": "conflict",
+      "strength": 2,
+      "note": "The Baron is the only ghost Peeves is really afraid of.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bloody-baron--nearly-headless-nick",
+      "source_id": "bloody-baron",
+      "target_id": "nearly-headless-nick",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Nick complains that the Baron is unbearable now that Slytherin keeps winning the Cup.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fat-friar--nearly-headless-nick",
+      "source_id": "fat-friar",
+      "target_id": "nearly-headless-nick",
+      "type": "friend",
+      "strength": 2,
+      "note": "Two house ghosts: the Friar argues with Nick for forgiveness, even for Peeves.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fat-friar--peeves",
+      "source_id": "fat-friar",
+      "target_id": "peeves",
+      "type": "friend",
+      "strength": 1,
+      "note": "The Friar always wants to give Peeves another chance.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sir-cadogan--fat-lady",
+      "source_id": "sir-cadogan",
+      "target_id": "fat-lady",
+      "type": "friend",
+      "strength": 2,
+      "note": "Cadogan guards the tower when the Fat Lady's painting has been slashed.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sir-cadogan--neville-longbottom",
+      "source_id": "sir-cadogan",
+      "target_id": "neville-longbottom",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Cadogan changes the password so often that Neville writes them down and loses the list.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sir-cadogan--sirius-black",
+      "source_id": "sir-cadogan",
+      "target_id": "sirius-black",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Cadogan lets Sirius in, because he reads the passwords from a piece of paper.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sir-cadogan--harry-potter",
+      "source_id": "sir-cadogan",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Cadogan shows Harry and his friends the way to their first Divination lesson.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rosmerta--ron-weasley",
+      "source_id": "rosmerta",
+      "target_id": "ron-weasley",
+      "type": "friend",
+      "strength": 1,
+      "note": "Ron blushes whenever Rosmerta serves him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "draco-malfoy--rosmerta",
+      "source_id": "draco-malfoy",
+      "target_id": "rosmerta",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Draco controls Rosmerta with the Imperius Curse for months.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rosmerta--cornelius-fudge",
+      "source_id": "rosmerta",
+      "target_id": "cornelius-fudge",
+      "type": "friend",
+      "strength": 1,
+      "note": "Over a drink Fudge tells Rosmerta who betrayed the Potters.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rosmerta--albus-dumbledore",
+      "source_id": "rosmerta",
+      "target_id": "albus-dumbledore",
+      "type": "friend",
+      "strength": 1,
+      "note": "Rosmerta shows Albus Dumbledore the Dark Mark above the castle and lends him a broom.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rosmerta--katie-bell",
+      "source_id": "rosmerta",
+      "target_id": "katie-bell",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Under the Imperius Curse Rosmerta hands Katie the cursed necklace.",
+      "source": "to be verified"
+    },
+    {
+      "id": "borgin--lucius-malfoy",
+      "source_id": "borgin",
+      "target_id": "lucius-malfoy",
+      "type": "friend",
+      "strength": 2,
+      "note": "Borgin bows to Lucius and mutters insults as soon as he has left the shop.",
+      "source": "to be verified"
+    },
+    {
+      "id": "borgin--draco-malfoy",
+      "source_id": "borgin",
+      "target_id": "draco-malfoy",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Draco frightens Borgin into helping him mend the Vanishing Cabinet.",
+      "source": "to be verified"
+    },
+    {
+      "id": "borgin--lord-voldemort",
+      "source_id": "borgin",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Long before he was feared, Voldemort worked in the shop that Borgin runs.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gregorovitch--lord-voldemort",
+      "source_id": "gregorovitch",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Voldemort kills Gregorovitch, who no longer has the wand he is looking for.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gellert-grindelwald--gregorovitch",
+      "source_id": "gellert-grindelwald",
+      "target_id": "gregorovitch",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Young Grindelwald stole the Elder Wand from Gregorovitch's workshop.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gregorovitch--viktor-krum",
+      "source_id": "gregorovitch",
+      "target_id": "viktor-krum",
+      "type": "friend",
+      "strength": 1,
+      "note": "Gregorovitch made Krum's wand, one of his last.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gregorovitch--garrick-ollivander",
+      "source_id": "gregorovitch",
+      "target_id": "garrick-ollivander",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Ollivander knows Gregorovitch's wands at a glance and is not fond of their style.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nicolas-flamel--albus-dumbledore",
+      "source_id": "nicolas-flamel",
+      "target_id": "albus-dumbledore",
+      "type": "friend",
+      "strength": 2,
+      "note": "Flamel and Albus Dumbledore worked on alchemy together and agreed to destroy the Stone.",
+      "source": "to be verified"
+    },
+    {
+      "id": "quirinus-quirrell--nicolas-flamel",
+      "source_id": "quirinus-quirrell",
+      "target_id": "nicolas-flamel",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Quirrell breaks into Gringotts for Flamel's Stone and finds the vault empty.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nicolas-flamel--harry-potter",
+      "source_id": "nicolas-flamel",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 1,
+      "note": "Harry finds Flamel's name on a Chocolate Frog card and solves the riddle of the Stone.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rubeus-hagrid--aragog",
+      "source_id": "rubeus-hagrid",
+      "target_id": "aragog",
+      "type": "friend",
+      "strength": 3,
+      "note": "Hagrid raised Aragog from an egg and cried over his grave.",
+      "source": "to be verified"
+    },
+    {
+      "id": "aragog--ron-weasley",
+      "source_id": "aragog",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Ron faces his worst fear when Aragog lets his children eat him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "aragog--harry-potter",
+      "source_id": "aragog",
+      "target_id": "harry-potter",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Aragog tells Harry that Hagrid is innocent, then offers him to his children.",
+      "source": "to be verified"
+    },
+    {
+      "id": "aragog--horace-slughorn",
+      "source_id": "aragog",
+      "target_id": "horace-slughorn",
+      "type": "friend",
+      "strength": 1,
+      "note": "Slughorn comes to Aragog's funeral mainly for his precious venom.",
+      "source": "to be verified"
+    },
+    {
+      "id": "aragog--basilisk",
+      "source_id": "aragog",
+      "target_id": "basilisk",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Aragog fears the Basilisk so much that he will not say its name.",
+      "source": "to be verified"
+    },
+    {
+      "id": "lord-voldemort--nagini",
+      "source_id": "lord-voldemort",
+      "target_id": "nagini",
+      "type": "friend",
+      "strength": 3,
+      "note": "Nagini hardly ever leaves Voldemort and carries a part of his soul.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nagini--arthur-weasley",
+      "source_id": "nagini",
+      "target_id": "arthur-weasley",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Nagini bites Arthur when he is on guard at the Ministry.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nagini--neville-longbottom",
+      "source_id": "nagini",
+      "target_id": "neville-longbottom",
+      "type": "conflict",
+      "strength": 3,
+      "note": "Neville cuts off Nagini's head with the sword of Gryffindor.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nagini--severus-snape",
+      "source_id": "nagini",
+      "target_id": "severus-snape",
+      "type": "conflict",
+      "strength": 2,
+      "note": "On Voldemort's orders Nagini bites Snape to death.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nagini--bathilda-bagshot",
+      "source_id": "nagini",
+      "target_id": "bathilda-bagshot",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Nagini waits for Harry hidden in Bathilda's dead body.",
+      "source": "to be verified"
+    },
+    {
+      "id": "nagini--frank-bryce",
+      "source_id": "nagini",
+      "target_id": "frank-bryce",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Nagini tells Voldemort that Frank Bryce is listening at the door.",
+      "source": "to be verified"
+    },
+    {
+      "id": "argus-filch--mrs-norris",
+      "source_id": "argus-filch",
+      "target_id": "mrs-norris",
+      "type": "friend",
+      "strength": 3,
+      "note": "Filch loves Mrs Norris more than anyone, and she helps him to catch pupils.",
+      "source": "to be verified"
+    },
+    {
+      "id": "basilisk--mrs-norris",
+      "source_id": "basilisk",
+      "target_id": "mrs-norris",
+      "type": "conflict",
+      "strength": 2,
+      "note": "The Basilisk's first victim is Mrs Norris, saved by a puddle on the floor.",
+      "source": "to be verified"
+    },
+    {
+      "id": "neville-longbottom--trevor",
+      "source_id": "neville-longbottom",
+      "target_id": "trevor",
+      "type": "friend",
+      "strength": 2,
+      "note": "Neville keeps losing Trevor, starting with his first journey to school.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hermione-granger--trevor",
+      "source_id": "hermione-granger",
+      "target_id": "trevor",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hermione first meets Harry and Ron while looking for Trevor on the train.",
+      "source": "to be verified"
+    },
+    {
+      "id": "severus-snape--trevor",
+      "source_id": "severus-snape",
+      "target_id": "trevor",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Snape tests Neville's potion on Trevor and hopes for the worst.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rubeus-hagrid--fluffy",
+      "source_id": "rubeus-hagrid",
+      "target_id": "fluffy",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hagrid bought Fluffy in a pub and lent him to Albus Dumbledore to guard the Stone.",
+      "source": "to be verified"
+    },
+    {
+      "id": "quirinus-quirrell--fluffy",
+      "source_id": "quirinus-quirrell",
+      "target_id": "fluffy",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Quirrell gets past Fluffy by lulling him to sleep with a harp.",
+      "source": "to be verified"
+    },
+    {
+      "id": "severus-snape--fluffy",
+      "source_id": "severus-snape",
+      "target_id": "fluffy",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Fluffy bites Snape in the leg on Halloween.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rubeus-hagrid--norberta",
+      "source_id": "rubeus-hagrid",
+      "target_id": "norberta",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hagrid hatches a dragon in his hut and calls it Norbert, not knowing it is a female.",
+      "source": "to be verified"
+    },
+    {
+      "id": "charlie-weasley--norberta",
+      "source_id": "charlie-weasley",
+      "target_id": "norberta",
+      "type": "friend",
+      "strength": 2,
+      "note": "Charlie takes the young dragon to Romania and later finds out that Norbert is Norberta.",
+      "source": "to be verified"
+    },
+    {
+      "id": "norberta--ron-weasley",
+      "source_id": "norberta",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "The baby dragon bites Ron, and his hand swells to twice its size.",
+      "source": "to be verified"
+    },
+    {
+      "id": "salazar-slytherin--basilisk",
+      "source_id": "salazar-slytherin",
+      "target_id": "basilisk",
+      "type": "friend",
+      "strength": 2,
+      "note": "Slytherin left the Basilisk in the Chamber for his heir.",
+      "source": "to be verified"
+    },
+    {
+      "id": "lord-voldemort--basilisk",
+      "source_id": "lord-voldemort",
+      "target_id": "basilisk",
+      "type": "friend",
+      "strength": 1,
+      "note": "Voldemort's memory in the diary sets the Basilisk on Muggle-borns.",
+      "source": "to be verified"
+    },
+    {
+      "id": "harry-potter--basilisk",
+      "source_id": "harry-potter",
+      "target_id": "basilisk",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Harry kills the Basilisk with the sword of Gryffindor.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fawkes--basilisk",
+      "source_id": "fawkes",
+      "target_id": "basilisk",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Fawkes blinds the Basilisk and so saves Harry from its gaze.",
+      "source": "to be verified"
+    },
+    {
+      "id": "moaning-myrtle--basilisk",
+      "source_id": "moaning-myrtle",
+      "target_id": "basilisk",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Myrtle died when she looked into the Basilisk's eyes in the bathroom.",
+      "source": "to be verified"
+    },
+    {
+      "id": "hermione-granger--basilisk",
+      "source_id": "hermione-granger",
+      "target_id": "basilisk",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Hermione works out that the monster is a Basilisk and is petrified the same day.",
+      "source": "to be verified"
+    },
+    {
+      "id": "colin-creevey--basilisk",
+      "source_id": "colin-creevey",
+      "target_id": "basilisk",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Colin survives the Basilisk because he looks at it through his camera.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ron-weasley--pigwidgeon",
+      "source_id": "ron-weasley",
+      "target_id": "pigwidgeon",
+      "type": "friend",
+      "strength": 2,
+      "note": "Ron grumbles about tiny Pigwidgeon, but is glad to have an owl of his own.",
+      "source": "to be verified"
+    },
+    {
+      "id": "sirius-black--pigwidgeon",
+      "source_id": "sirius-black",
+      "target_id": "pigwidgeon",
+      "type": "friend",
+      "strength": 1,
+      "note": "Sirius gives Ron the owl Pigwidgeon to make up for the lost rat.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--pigwidgeon",
+      "source_id": "ginny-weasley",
+      "target_id": "pigwidgeon",
+      "type": "friend",
+      "strength": 1,
+      "note": "It was Ginny who gave Pigwidgeon his name.",
+      "source": "to be verified"
+    },
+    {
+      "id": "pigwidgeon--hedwig",
+      "source_id": "pigwidgeon",
+      "target_id": "hedwig",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Hedwig finds the way Pigwidgeon fusses beneath an owl's dignity.",
+      "source": "to be verified"
+    },
+    {
+      "id": "errol--ron-weasley",
+      "source_id": "errol",
+      "target_id": "ron-weasley",
+      "type": "friend",
+      "strength": 1,
+      "note": "Errol brings Ron the Howler after his flight in the car.",
+      "source": "to be verified"
+    },
+    {
+      "id": "molly-weasley--errol",
+      "source_id": "molly-weasley",
+      "target_id": "errol",
+      "type": "friend",
+      "strength": 2,
+      "note": "Molly sends her letters with old Errol, who often faints on arrival.",
+      "source": "to be verified"
+    },
+    {
+      "id": "errol--hedwig",
+      "source_id": "errol",
+      "target_id": "hedwig",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hedwig helps to carry Errol when he faints on the way to Harry.",
+      "source": "to be verified"
+    },
+    {
+      "id": "peter-pettigrew--lord-voldemort",
+      "source_id": "peter-pettigrew",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 3,
+      "note": "Pettigrew betrayed his friends to Voldemort and later cut off his own hand to bring him back to life.",
+      "source": "to be verified"
+    },
+    {
+      "id": "alecto-carrow--lord-voldemort",
+      "source_id": "alecto-carrow",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Alecto did not look for Voldemort after his first fall, but he forgave her and took her back.",
+      "source": "to be verified"
+    },
+    {
+      "id": "amycus-carrow--lord-voldemort",
+      "source_id": "amycus-carrow",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Amycus believed Voldemort was gone for good, but served him again as soon as he returned.",
+      "source": "to be verified"
+    },
+    {
+      "id": "rabastan-lestrange--lord-voldemort",
+      "source_id": "rabastan-lestrange",
+      "target_id": "lord-voldemort",
+      "type": "friend",
+      "strength": 1,
+      "note": "Rabastan was one of the few who searched for Voldemort after his fall, and paid for it with Azkaban.",
+      "source": "to be verified"
+    },
+    {
+      "id": "igor-karkaroff--lord-voldemort",
+      "source_id": "igor-karkaroff",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Karkaroff betrayed Voldemort's servants to save himself, fled when he returned and was hunted down.",
+      "source": "to be verified"
+    },
+    {
+      "id": "narcissa-malfoy--lord-voldemort",
+      "source_id": "narcissa-malfoy",
+      "target_id": "lord-voldemort",
+      "type": "conflict",
+      "strength": 2,
+      "note": "Narcissa lies to Voldemort that Harry is dead, so that she can go and look for her son.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bill-weasley--ginny-weasley",
+      "source_id": "bill-weasley",
+      "target_id": "ginny-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Ginny likes her eldest brother Bill's long hair, whatever their mother says about it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bill-weasley--fred-weasley",
+      "source_id": "bill-weasley",
+      "target_id": "fred-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Fred cheers when Bill makes the garden tables fight before the World Cup.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bill-weasley--george-weasley",
+      "source_id": "bill-weasley",
+      "target_id": "george-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "When the family visits Bill in Egypt, George and his twin try to shut Percy in a pyramid.",
+      "source": "to be verified"
+    },
+    {
+      "id": "bill-weasley--percy-weasley",
+      "source_id": "bill-weasley",
+      "target_id": "percy-weasley",
+      "type": "family",
+      "strength": 1,
+      "note": "Percy shouts from his window at Bill, whose table duel disturbs his work on a report.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--fred-weasley",
+      "source_id": "ginny-weasley",
+      "target_id": "fred-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Ginny says that growing up with Fred and his twin taught her that nerve can achieve anything.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--george-weasley",
+      "source_id": "ginny-weasley",
+      "target_id": "george-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "George promises little Ginny a toilet seat from Hogwarts when she cries at the station.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--percy-weasley",
+      "source_id": "ginny-weasley",
+      "target_id": "percy-weasley",
+      "type": "family",
+      "strength": 1,
+      "note": "Ginny walks in on Percy kissing his girlfriend and promises not to tell anyone.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arthur-weasley--ginny-weasley",
+      "source_id": "arthur-weasley",
+      "target_id": "ginny-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Arthur is horrified that Ginny trusted a diary that could write back.",
+      "source": "to be verified"
+    },
+    {
+      "id": "ginny-weasley--charlie-weasley",
+      "source_id": "ginny-weasley",
+      "target_id": "charlie-weasley",
+      "type": "family",
+      "strength": 1,
+      "note": "Ginny and Charlie have both played Seeker for Gryffindor, years apart.",
+      "source": "to be verified"
+    },
+    {
+      "id": "molly-weasley--fred-weasley",
+      "source_id": "molly-weasley",
+      "target_id": "fred-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "At the station Fred makes Molly believe he is George, then admits he was only joking.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arthur-weasley--fred-weasley",
+      "source_id": "arthur-weasley",
+      "target_id": "fred-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Arthur loses his temper when Fred drops an enchanted toffee for Dudley to find.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fred-weasley--charlie-weasley",
+      "source_id": "fred-weasley",
+      "target_id": "charlie-weasley",
+      "type": "family",
+      "strength": 1,
+      "note": "Charlie hints at a secret about the coming school year, and Fred cannot get it out of him.",
+      "source": "to be verified"
+    },
+    {
+      "id": "molly-weasley--george-weasley",
+      "source_id": "molly-weasley",
+      "target_id": "george-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Molly tends George when he comes home without an ear.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arthur-weasley--george-weasley",
+      "source_id": "arthur-weasley",
+      "target_id": "george-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "Arthur refuses to answer any security questions until he has seen his wounded son George.",
+      "source": "to be verified"
+    },
+    {
+      "id": "george-weasley--charlie-weasley",
+      "source_id": "george-weasley",
+      "target_id": "charlie-weasley",
+      "type": "family",
+      "strength": 1,
+      "note": "George plays in the Gryffindor team that cannot win the Cup once Charlie has left.",
+      "source": "to be verified"
+    },
+    {
+      "id": "molly-weasley--percy-weasley",
+      "source_id": "molly-weasley",
+      "target_id": "percy-weasley",
+      "type": "family_conflict",
+      "strength": 2,
+      "note": "Percy sends back the Christmas jumper Molly made him, and she cries over it.",
+      "source": "to be verified"
+    },
+    {
+      "id": "percy-weasley--charlie-weasley",
+      "source_id": "percy-weasley",
+      "target_id": "charlie-weasley",
+      "type": "family",
+      "strength": 1,
+      "note": "Percy chose a desk at the Ministry, and Charlie chose dragons in Romania.",
+      "source": "to be verified"
+    },
+    {
+      "id": "arthur-weasley--charlie-weasley",
+      "source_id": "arthur-weasley",
+      "target_id": "charlie-weasley",
+      "type": "family",
+      "strength": 2,
+      "note": "At the World Cup Charlie runs out with Arthur to help stop the masked attackers.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--harry-potter",
+      "source_id": "fang",
+      "target_id": "harry-potter",
+      "type": "friend",
+      "strength": 2,
+      "note": "After Aragog's funeral Fang lays his head in Harry's lap and dribbles all over his robes.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--hermione-granger",
+      "source_id": "fang",
+      "target_id": "hermione-granger",
+      "type": "friend",
+      "strength": 1,
+      "note": "Hermione often visits Hagrid's hut, where Fang gives her and her friends a wild welcome.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--draco-malfoy",
+      "source_id": "fang",
+      "target_id": "draco-malfoy",
+      "type": "friend",
+      "strength": 1,
+      "note": "In the Forbidden Forest Fang and Draco run from the hooded figure together.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--buckbeak",
+      "source_id": "fang",
+      "target_id": "buckbeak",
+      "type": "friend",
+      "strength": 1,
+      "note": "Fang shares Hagrid's hut with Buckbeak while the Hippogriff waits for his trial.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--dolores-umbridge",
+      "source_id": "fang",
+      "target_id": "dolores-umbridge",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Fang tries to lick Umbridge's face, and she drives him off with her handbag.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--aragog",
+      "source_id": "fang",
+      "target_id": "aragog",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Aragog's children very nearly eat Fang together with Harry and Ron.",
+      "source": "to be verified"
+    },
+    {
+      "id": "fang--thorfinn-rowle",
+      "source_id": "fang",
+      "target_id": "thorfinn-rowle",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Rowle sets the hut on fire with Fang inside, and Hagrid carries him out.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gilderoy-lockhart--hermione-granger",
+      "source_id": "gilderoy-lockhart",
+      "target_id": "hermione-granger",
+      "type": "teacher",
+      "strength": 1,
+      "note": "Hermione is charmed by Lockhart and even sends him a Valentine card.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gilderoy-lockhart--ron-weasley",
+      "source_id": "gilderoy-lockhart",
+      "target_id": "ron-weasley",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Lockhart tries to wipe Ron's memory with Ron's own broken wand, and the spell hits him instead.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gilderoy-lockhart--severus-snape",
+      "source_id": "gilderoy-lockhart",
+      "target_id": "severus-snape",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Snape knocks Lockhart off his feet with a single spell at the Duelling Club.",
+      "source": "to be verified"
+    },
+    {
+      "id": "gilderoy-lockhart--albus-dumbledore",
+      "source_id": "gilderoy-lockhart",
+      "target_id": "albus-dumbledore",
+      "type": "conflict",
+      "strength": 1,
+      "note": "Albus Dumbledore sees through Lockhart and gives him a post so that he will expose himself.",
+      "source": "to be verified"
+    },
+    {
+      "id": "marge-dursley--dudley-dursley",
+      "source_id": "marge-dursley",
+      "target_id": "dudley-dursley",
+      "type": "family",
+      "strength": 2,
+      "note": "Marge spoils her nephew Dudley and slips him a banknote for every hug.",
+      "source": "to be verified"
+    },
+    {
+      "id": "marge-dursley--petunia-dursley",
+      "source_id": "marge-dursley",
+      "target_id": "petunia-dursley",
+      "type": "family",
+      "strength": 1,
+      "note": "Petunia smiles politely while Marge's dog dribbles all over her spotless floor.",
       "source": "to be verified"
     }
   ]

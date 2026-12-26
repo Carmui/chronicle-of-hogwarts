@@ -20,7 +20,7 @@ def init_state() -> None:
         requested = st.query_params.get("house")
         state["house"] = requested if requested in HOUSES else DEFAULT_HOUSE
     state.setdefault("volume", None)
-    state.setdefault("character_id", "hermione-granger")
+    state.setdefault("character_id", "harry-potter")
     state.setdefault("character_house_filter", None)
     state.setdefault("spell_id", "expecto-patronum")
     state.setdefault("place_id", None)

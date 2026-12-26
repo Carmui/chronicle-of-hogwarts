@@ -43,7 +43,7 @@ Na start: ravenclaw 431, gryffindor 412, slytherin 388, hufflepuff 365. Wszystki
 |---|---|---|
 | `id` | slug | np. `hermione-granger` |
 | `name` | str | pełne imię i nazwisko |
-| `short_name` | str | etykieta w sieci relacji, np. „Hermiona” |
+| `short_name` | str | etykieta w sieci relacji, np. „Hermione”. Musi być jednoznaczna: przy wspólnym nazwisku albo imieniu „Albus”, „Crouch Sr”, „Frank B.”, a w `note` pełne „Albus Dumbledore” |
 | `initials` | str | 1–3 wielkie litery |
 | `house` | klucz domu lub `null` | `null` = spoza czterech domów |
 | `affiliation` | str lub `null` | np. „Durmstrang”, gdy `house` to `null` |

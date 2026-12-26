@@ -57,7 +57,7 @@ Zachowanie:
 
 ## Zachowanie strony
 
-- Domyślnie wybrana jest `hermione-granger`.
+- Domyślnie wybrany jest `harry-potter`.
 - Filtr domu (`character_house_filter`), wyszukiwarka i `volume` (postać musi mieć ten tom w `volumes`) zawężają listę.
 - Jeśli wybrana osoba wypadnie z listy, karta i sieć zostają bez zmian.
 - Aktywny filtr tomu jest widoczny jako mała otwarta książka (204×84 px) obok tytułu strony: „Tom” i numer, `short_title`, krzyżyk na rogu. Cała książka jest przyciskiem „Zamknij tom <short_title>”, który zdejmuje filtr. Opis pod H1 zmienia się wtedy na „Postacie z wybranego tomu”. Układ się nie przesuwa.
@@ -75,8 +75,8 @@ Opisy relacji (`note`) piszesz własnymi słowami, bez cytatów.
 ## Kryteria odbioru
 
 - [ ] Lista, sieć i karta zawsze pokazują tę samą osobę.
-- [ ] Da się przejść Hermiona → Harry → Draco samym klikaniem w sieć.
-- [ ] Osoba z 1 relacją i osoba z 12 relacjami wyglądają poprawnie (zrzuty).
+- [ ] Da się przejść Harry → Hermiona → Draco samym klikaniem w sieć.
+- [ ] Osoba z najmniejszą liczbą relacji i osoba z 12 relacjami wyglądają poprawnie (zrzuty).
 - [ ] Osoba z ponad 12 relacjami pokazuje 12 i napis o ukrytych.
 - [ ] Dwukrotne narysowanie tej samej osoby daje identyczne współrzędne (test na funkcji rozkładu).
 - [ ] Typ relacji jest czytelny na zrzucie w odcieniach szarości.

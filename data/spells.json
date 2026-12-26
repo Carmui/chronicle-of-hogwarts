@@ -26,7 +26,9 @@
         "hermione-granger",
         "molly-weasley",
         "fred-weasley",
-        "george-weasley"
+        "george-weasley",
+        "bartemius-crouch-jr",
+        "bellatrix-lestrange"
       ],
       "source": "to be verified"
     },
@@ -93,7 +95,10 @@
         "lord-voldemort",
         "bellatrix-lestrange",
         "peter-pettigrew",
-        "severus-snape"
+        "severus-snape",
+        "bartemius-crouch-jr",
+        "thorfinn-rowle",
+        "vincent-crabbe"
       ],
       "source": "to be verified"
     },
@@ -139,7 +144,12 @@
         "lord-voldemort",
         "bellatrix-lestrange",
         "draco-malfoy",
-        "harry-potter"
+        "harry-potter",
+        "bartemius-crouch-jr",
+        "amycus-carrow",
+        "rodolphus-lestrange",
+        "rabastan-lestrange",
+        "vincent-crabbe"
       ],
       "source": "to be verified"
     },
@@ -186,7 +196,15 @@
         "ron-weasley",
         "luna-lovegood",
         "remus-lupin",
-        "severus-snape"
+        "severus-snape",
+        "albus-dumbledore",
+        "minerva-mcgonagall",
+        "kingsley-shacklebolt",
+        "cho-chang",
+        "ernie-macmillan",
+        "seamus-finnigan",
+        "dolores-umbridge",
+        "aberforth-dumbledore"
       ],
       "source": "to be verified"
     },
@@ -212,7 +230,9 @@
         "draco-malfoy",
         "remus-lupin",
         "hermione-granger",
-        "ron-weasley"
+        "ron-weasley",
+        "sirius-black",
+        "neville-longbottom"
       ],
       "source": "to be verified"
     },
@@ -302,7 +322,10 @@
         "lord-voldemort",
         "harry-potter",
         "draco-malfoy",
-        "lucius-malfoy"
+        "lucius-malfoy",
+        "bartemius-crouch-jr",
+        "bartemius-crouch-sr",
+        "corban-yaxley"
       ],
       "source": "to be verified"
     },
@@ -346,7 +369,8 @@
       ],
       "cast_by": [
         "harry-potter",
-        "hermione-granger"
+        "hermione-granger",
+        "severus-snape"
       ],
       "source": "to be verified"
     },
@@ -369,7 +393,8 @@
       "cast_by": [
         "gilderoy-lockhart",
         "hermione-granger",
-        "kingsley-shacklebolt"
+        "kingsley-shacklebolt",
+        "bartemius-crouch-sr"
       ],
       "source": "to be verified"
     },
@@ -413,7 +438,8 @@
       "cast_by": [
         "hermione-granger",
         "harry-potter",
-        "draco-malfoy"
+        "draco-malfoy",
+        "parvati-patil"
       ],
       "source": "to be verified"
     },
@@ -551,7 +577,9 @@
         "harry-potter",
         "hermione-granger",
         "ron-weasley",
-        "neville-longbottom"
+        "neville-longbottom",
+        "amos-diggory",
+        "luna-lovegood"
       ],
       "source": "to be verified"
     },

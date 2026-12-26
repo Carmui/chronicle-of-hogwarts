@@ -56,7 +56,7 @@ def test_default_state():
     at = _app().run()
     state = at.session_state
     assert state["house"] == "gryffindor"
-    assert state["character_id"] == "hermione-granger"
+    assert state["character_id"] == "harry-potter"
     assert state["spell_id"] == "expecto-patronum"
     assert state["quiz"] == {"answers": {}, "step": 0, "done": False}
     for key in ("volume", "character_house_filter", "place_id"):

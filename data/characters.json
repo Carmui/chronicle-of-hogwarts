@@ -34,7 +34,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2ADeputy_Head_of_the_Department_of_Magical_Law_Enforcement_%2ASenior_Minister_%2AMinister_for_Magic_(as_of_2019)"
+      "source": "https://harrypotter.fandom.com/wiki/Hermione_Granger"
     },
     {
       "id": "harry-potter",
@@ -65,7 +65,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2ASeeker_%2ATriwizard_Champion_%2ACaptain_%2AMaster_of_Death"
+      "source": "https://harrypotter.fandom.com/wiki/Harry_Potter"
     },
     {
       "id": "ron-weasley",
@@ -96,7 +96,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AKeeper"
+      "source": "https://harrypotter.fandom.com/wiki/Ronald_Weasley"
     },
     {
       "id": "ginny-weasley",
@@ -127,7 +127,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AChaser_%2ASeeker"
+      "source": "https://harrypotter.fandom.com/wiki/Ginevra_Weasley"
     },
     {
       "id": "luna-lovegood",
@@ -154,7 +154,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Professor"
+      "source": "https://harrypotter.fandom.com/wiki/Luna_Lovegood"
     },
     {
       "id": "neville-longbottom",
@@ -185,7 +185,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AOfficer_(Formerly)_%2AProfessor_%2AHead_of_Gryffindor_House"
+      "source": "https://harrypotter.fandom.com/wiki/Neville_Longbottom"
     },
     {
       "id": "rubeus-hagrid",
@@ -216,7 +216,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2AKeeper_of_the_Keys_and_Grounds_of_Hogwarts"
+      "source": "https://harrypotter.fandom.com/wiki/Rubeus_Hagrid"
     },
     {
       "id": "viktor-krum",
@@ -242,7 +242,7 @@
         4,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AWorld_Class_Seeker_%2ATriwizard_Champion"
+      "source": "https://harrypotter.fandom.com/wiki/Viktor_Krum"
     },
     {
       "id": "draco-malfoy",
@@ -273,7 +273,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2ASeeker_%2APrefect"
+      "source": "https://harrypotter.fandom.com/wiki/Draco_Malfoy"
     },
     {
       "id": "severus-snape",
@@ -304,7 +304,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2AHead_of_Slytherin_House_(formerly)_%2AHead_of_Hogwarts_School_of_Witchcraft_and_Wizardry_(formerly)"
+      "source": "https://harrypotter.fandom.com/wiki/Severus_Snape"
     },
     {
       "id": "minerva-mcgonagall",
@@ -335,12 +335,12 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AHead_Girl_%2AMadam_%2AProfessor_%2AHead_of_Transfiguration_%7B%7Bc%7Cformerly%7D%7D_%2AHead_of_Gryffindor_%7B%7Bc%7Cformerly%7D%7D_%2ADeputy_Headmistress_%7B%7Bc%7Cformerly%7D%7D_%2AHeadmistress"
+      "source": "https://harrypotter.fandom.com/wiki/Minerva_McGonagall"
     },
     {
       "id": "albus-dumbledore",
       "name": "Albus Dumbledore",
-      "short_name": "Dumbledore",
+      "short_name": "Albus",
       "initials": "AD",
       "house": "gryffindor",
       "affiliation": null,
@@ -366,7 +366,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AHead_Boy_%2AProfessor_%2AHead_of_Transfiguration_%7B%7Bc%7Cformerly%7D%7D_%2AHead_of_Hogwarts_School_of_Witchcraft_and_Wizardry_%2AGrand_Sorcerer_%2ASupreme_Mugwump_%7B%7Bc%7Cformerly%7D%7D_%2AChief_Warlock"
+      "source": "https://harrypotter.fandom.com/wiki/Albus_Dumbledore"
     },
     {
       "id": "sirius-black",
@@ -392,9 +392,10 @@
         3,
         4,
         5,
+        6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Sirius_Black"
     },
     {
       "id": "remus-lupin",
@@ -418,11 +419,12 @@
       "wand_core": "unicorn hair",
       "volumes": [
         3,
+        4,
         5,
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AProfessor"
+      "source": "https://harrypotter.fandom.com/wiki/Remus_Lupin"
     },
     {
       "id": "nymphadora-tonks",
@@ -449,7 +451,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Student_guide"
+      "source": "https://harrypotter.fandom.com/wiki/Nymphadora_Tonks"
     },
     {
       "id": "cedric-diggory",
@@ -475,7 +477,7 @@
         3,
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AQuidditch_Captain_%2ASeeker_%2APrefect_%2ATriwizard_Champion"
+      "source": "https://harrypotter.fandom.com/wiki/Cedric_Diggory"
     },
     {
       "id": "cho-chang",
@@ -504,7 +506,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Seeker"
+      "source": "https://harrypotter.fandom.com/wiki/Cho_Chang"
     },
     {
       "id": "fred-weasley",
@@ -535,7 +537,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Beater"
+      "source": "https://harrypotter.fandom.com/wiki/Fred_Weasley"
     },
     {
       "id": "george-weasley",
@@ -566,7 +568,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Beater"
+      "source": "https://harrypotter.fandom.com/wiki/George_Weasley"
     },
     {
       "id": "percy-weasley",
@@ -597,7 +599,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AHead_Boy"
+      "source": "https://harrypotter.fandom.com/wiki/Percy_Weasley"
     },
     {
       "id": "molly-weasley",
@@ -628,7 +630,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Molly_Weasley"
     },
     {
       "id": "arthur-weasley",
@@ -658,7 +660,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Arthur_Weasley"
     },
     {
       "id": "lord-voldemort",
@@ -683,12 +685,13 @@
       "volumes": [
         1,
         2,
+        3,
         4,
         5,
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AHead_Boy_%2AHeir_of_Slytherin_%2ADark_Lord_%2AMaster"
+      "source": "https://harrypotter.fandom.com/wiki/Tom_Riddle"
     },
     {
       "id": "bellatrix-lestrange",
@@ -716,7 +719,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Madam"
+      "source": "https://harrypotter.fandom.com/wiki/Bellatrix_Lestrange"
     },
     {
       "id": "lucius-malfoy",
@@ -744,7 +747,7 @@
         5,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AHogwarts_Governor_(formerly)"
+      "source": "https://harrypotter.fandom.com/wiki/Lucius_Malfoy"
     },
     {
       "id": "dolores-umbridge",
@@ -771,7 +774,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AMadam_%2ASenior_Undersecretary_%7B%7BC%7Cformerly%7D%7D_%2AClub_president_(formerly)_%2AProfessor_(formerly)_%2AHigh_Inquisitor_(briefly)_%2AHeadmistress_(briefly)"
+      "source": "https://harrypotter.fandom.com/wiki/Dolores_Umbridge"
     },
     {
       "id": "peter-pettigrew",
@@ -802,7 +805,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Peter_Pettigrew"
     },
     {
       "id": "horace-slughorn",
@@ -828,7 +831,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2APotions_Master_%2AHead_of_Slytherin_%2AHead_of_the_Slug_Club"
+      "source": "https://harrypotter.fandom.com/wiki/Horace_Slughorn"
     },
     {
       "id": "gilderoy-lockhart",
@@ -854,7 +857,7 @@
         2,
         5
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2ASeeker_%2AProfessor_%2AClub_president"
+      "source": "https://harrypotter.fandom.com/wiki/Gilderoy_Lockhart"
     },
     {
       "id": "sybill-trelawney",
@@ -883,7 +886,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Professor"
+      "source": "https://harrypotter.fandom.com/wiki/Sybill_Trelawney"
     },
     {
       "id": "filius-flitwick",
@@ -914,7 +917,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2ADoctor_(possibly)_%2ACharms_Master_%2AHead_of_Ravenclaw_House_%2ADuelling_Champion_%7B%7BC%7Cformerly%7D%7D"
+      "source": "https://harrypotter.fandom.com/wiki/Filius_Flitwick"
     },
     {
       "id": "pomona-sprout",
@@ -944,7 +947,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2AHead_of_Hufflepuff_House_%2AHead_of_Herbology_%2AMadam"
+      "source": "https://harrypotter.fandom.com/wiki/Pomona_Sprout"
     },
     {
       "id": "fleur-delacour",
@@ -968,10 +971,11 @@
       "wand_core": "Veela hair",
       "volumes": [
         4,
+        5,
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2ATriwizard_Champion_%2ASeeker"
+      "source": "https://harrypotter.fandom.com/wiki/Fleur_Delacour"
     },
     {
       "id": "dobby",
@@ -995,12 +999,13 @@
       "wand_core": null,
       "volumes": [
         2,
+        3,
         4,
         5,
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Dobby"
     },
     {
       "id": "alastor-moody",
@@ -1028,7 +1033,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Alastor_Moody"
     },
     {
       "id": "vernon-dursley",
@@ -1059,7 +1064,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Vernon_Dursley"
     },
     {
       "id": "petunia-dursley",
@@ -1090,7 +1095,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Petunia_Dursley"
     },
     {
       "id": "dudley-dursley",
@@ -1121,7 +1126,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Dudley_Dursley"
     },
     {
       "id": "marge-dursley",
@@ -1146,7 +1151,7 @@
       "volumes": [
         3
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Marjorie_Dursley"
     },
     {
       "id": "cornelius-fudge",
@@ -1175,7 +1180,7 @@
         5,
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AMinister_for_Magic_(1990%E2%80%931996)_%2AStylish_Wizard_of_the_Year_(1995)_%2AChair_of_the_Wizengamot_(1995)"
+      "source": "https://harrypotter.fandom.com/wiki/Cornelius_Fudge"
     },
     {
       "id": "kreacher",
@@ -1202,7 +1207,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Kreacher"
     },
     {
       "id": "bill-weasley",
@@ -1230,7 +1235,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2AHead_Boy"
+      "source": "https://harrypotter.fandom.com/wiki/William_Weasley"
     },
     {
       "id": "charlie-weasley",
@@ -1256,12 +1261,12 @@
         4,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2APrefect_%2ASeeker_%2AQuidditch_Captain"
+      "source": "https://harrypotter.fandom.com/wiki/Charles_Weasley"
     },
     {
       "id": "bartemius-crouch-sr",
       "name": "Bartemius Crouch Senior",
-      "short_name": "Crouch",
+      "short_name": "Crouch Sr",
       "initials": "BC",
       "house": null,
       "affiliation": "Ministry of Magic",
@@ -1281,7 +1286,7 @@
       "volumes": [
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Bartemius_Crouch_Senior"
     },
     {
       "id": "argus-filch",
@@ -1312,7 +1317,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Caretaker"
+      "source": "https://harrypotter.fandom.com/wiki/Argus_Filch"
     },
     {
       "id": "ludo-bagman",
@@ -1337,7 +1342,7 @@
       "volumes": [
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Beater"
+      "source": "https://harrypotter.fandom.com/wiki/Ludovic_Bagman"
     },
     {
       "id": "gregory-goyle",
@@ -1368,7 +1373,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Beater"
+      "source": "https://harrypotter.fandom.com/wiki/Gregory_Goyle"
     },
     {
       "id": "vincent-crabbe",
@@ -1399,7 +1404,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Beater"
+      "source": "https://harrypotter.fandom.com/wiki/Vincent_Crabbe"
     },
     {
       "id": "dean-thomas",
@@ -1430,7 +1435,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Chaser"
+      "source": "https://harrypotter.fandom.com/wiki/Dean_Thomas"
     },
     {
       "id": "oliver-wood",
@@ -1459,7 +1464,7 @@
         4,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AKeeper_%2ACaptain_%2AReserve_Keeper"
+      "source": "https://harrypotter.fandom.com/wiki/Oliver_Wood"
     },
     {
       "id": "hedwig",
@@ -1490,7 +1495,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Hedwig"
     },
     {
       "id": "james-potter",
@@ -1518,7 +1523,7 @@
         5,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AChaser_%2AHead_Boy"
+      "source": "https://harrypotter.fandom.com/wiki/James_Potter_(I)"
     },
     {
       "id": "lily-potter",
@@ -1546,7 +1551,7 @@
         5,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Head_Girl"
+      "source": "https://harrypotter.fandom.com/wiki/Lily_Potter_(I)"
     },
     {
       "id": "rita-skeeter",
@@ -1573,7 +1578,7 @@
         5,
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Rita_Skeeter"
     },
     {
       "id": "seamus-finnigan",
@@ -1604,7 +1609,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Quidditch_commentator"
+      "source": "https://harrypotter.fandom.com/wiki/Seamus_Finnigan"
     },
     {
       "id": "igor-karkaroff",
@@ -1629,7 +1634,7 @@
       "volumes": [
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2AHeadmaster"
+      "source": "https://harrypotter.fandom.com/wiki/Igor_Karkaroff"
     },
     {
       "id": "peeves",
@@ -1660,7 +1665,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Peeves"
     },
     {
       "id": "winky",
@@ -1685,7 +1690,7 @@
       "volumes": [
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Free_elf"
+      "source": "https://harrypotter.fandom.com/wiki/Winky"
     },
     {
       "id": "crookshanks",
@@ -1714,7 +1719,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Crookshanks"
     },
     {
       "id": "poppy-pomfrey",
@@ -1745,7 +1750,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Madam"
+      "source": "https://harrypotter.fandom.com/wiki/Poppy_Pomfrey"
     },
     {
       "id": "rufus-scrimgeour",
@@ -1771,7 +1776,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Officer_(Formerly)_Minister"
+      "source": "https://harrypotter.fandom.com/wiki/Rufus_Scrimgeour"
     },
     {
       "id": "mundungus-fletcher",
@@ -1798,7 +1803,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Mundungus_Fletcher"
     },
     {
       "id": "lavender-brown",
@@ -1829,7 +1834,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Lavender_Brown"
     },
     {
       "id": "griphook",
@@ -1855,7 +1860,7 @@
         1,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Griphook"
     },
     {
       "id": "buckbeak",
@@ -1884,7 +1889,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Buckbeak"
     },
     {
       "id": "angelina-johnson",
@@ -1912,9 +1917,10 @@
         3,
         4,
         5,
+        6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AChaser_%2AQuidditch_Captain"
+      "source": "https://harrypotter.fandom.com/wiki/Angelina_Johnson"
     },
     {
       "id": "parvati-patil",
@@ -1945,7 +1951,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Parvati_Patil"
     },
     {
       "id": "xenophilius-lovegood",
@@ -1970,7 +1976,7 @@
       "volumes": [
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Xenophilius_Lovegood"
     },
     {
       "id": "nearly-headless-nick",
@@ -2001,7 +2007,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Sir"
+      "source": "https://harrypotter.fandom.com/wiki/Nicholas_de_Mimsy-Porpington"
     },
     {
       "id": "quirinus-quirrell",
@@ -2026,7 +2032,7 @@
       "volumes": [
         1
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Professor"
+      "source": "https://harrypotter.fandom.com/wiki/Quirinus_Quirrell"
     },
     {
       "id": "moaning-myrtle",
@@ -2053,7 +2059,7 @@
         4,
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Myrtle_Warren"
     },
     {
       "id": "garrick-ollivander",
@@ -2080,7 +2086,7 @@
         4,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Garrick_Ollivander"
     },
     {
       "id": "katie-bell",
@@ -2111,7 +2117,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Chaser"
+      "source": "https://harrypotter.fandom.com/wiki/Katie_Bell"
     },
     {
       "id": "olympe-maxime",
@@ -2135,9 +2141,10 @@
       "wand_core": null,
       "volumes": [
         4,
+        5,
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AHeadmistress_%2AMadame"
+      "source": "https://harrypotter.fandom.com/wiki/Olympe_Maxime"
     },
     {
       "id": "lee-jordan",
@@ -2165,9 +2172,10 @@
         3,
         4,
         5,
+        6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Quidditch_commentator"
+      "source": "https://harrypotter.fandom.com/wiki/Lee_Jordan"
     },
     {
       "id": "kingsley-shacklebolt",
@@ -2194,7 +2202,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Officer_(Formerly)_Minister"
+      "source": "https://harrypotter.fandom.com/wiki/Kingsley_Shacklebolt"
     },
     {
       "id": "fang",
@@ -2225,7 +2233,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Fang"
     },
     {
       "id": "fenrir-greyback",
@@ -2251,7 +2259,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Fenrir_Greyback"
     },
     {
       "id": "ernie-macmillan",
@@ -2275,12 +2283,13 @@
       "wand_core": null,
       "volumes": [
         2,
+        3,
         4,
         5,
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Prefect"
+      "source": "https://harrypotter.fandom.com/wiki/Ernest_Macmillan"
     },
     {
       "id": "phineas-nigellus-black",
@@ -2307,7 +2316,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2AHead_of_Hogwarts_School_of_Witchcraft_and_Wizardry"
+      "source": "https://harrypotter.fandom.com/wiki/Phineas_Nigellus_Black"
     },
     {
       "id": "narcissa-malfoy",
@@ -2331,10 +2340,11 @@
       "wand_core": null,
       "volumes": [
         4,
+        5,
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Narcissa_Malfoy"
     },
     {
       "id": "stan-shunpike",
@@ -2360,9 +2370,10 @@
         3,
         4,
         5,
+        6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Stanley_Shunpike"
     },
     {
       "id": "aberforth-dumbledore",
@@ -2389,7 +2400,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Aberforth_Dumbledore"
     },
     {
       "id": "bathilda-bagshot",
@@ -2414,7 +2425,7 @@
       "volumes": [
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/%2AProfessor_%2AMadam"
+      "source": "https://harrypotter.fandom.com/wiki/Bathilda_Bagshot"
     },
     {
       "id": "colin-creevey",
@@ -2444,7 +2455,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Colin_Creevey"
     },
     {
       "id": "amos-diggory",
@@ -2469,7 +2480,7 @@
       "volumes": [
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Amos_Diggory"
     },
     {
       "id": "firenze",
@@ -2497,7 +2508,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Professor"
+      "source": "https://harrypotter.fandom.com/wiki/Firenze"
     },
     {
       "id": "grawp",
@@ -2524,7 +2535,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Grawp"
     },
     {
       "id": "gellert-grindelwald",
@@ -2549,7 +2560,7 @@
       "volumes": [
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Supreme_Mugwump_%7B%7BC%7Cbriefly%2C_election_voided%7D%7D"
+      "source": "https://harrypotter.fandom.com/wiki/Gellert_Grindelwald"
     },
     {
       "id": "cormac-mclaggen",
@@ -2574,7 +2585,7 @@
       "volumes": [
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Keeper"
+      "source": "https://harrypotter.fandom.com/wiki/Cormac_McLaggen"
     },
     {
       "id": "fat-lady",
@@ -2605,7 +2616,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Fat_Lady"
     },
     {
       "id": "salazar-slytherin",
@@ -2630,7 +2641,7 @@
       "volumes": [
         2
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Professor"
+      "source": "https://harrypotter.fandom.com/wiki/Salazar_Slytherin"
     },
     {
       "id": "godric-gryffindor",
@@ -2655,7 +2666,7 @@
       "volumes": [
         2
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Professor"
+      "source": "https://harrypotter.fandom.com/wiki/Godric_Gryffindor"
     },
     {
       "id": "marvolo-gaunt",
@@ -2680,7 +2691,7 @@
       "volumes": [
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Marvolo_Gaunt"
     },
     {
       "id": "morfin-gaunt",
@@ -2705,32 +2716,7 @@
       "volumes": [
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
-    },
-    {
-      "id": "bob-ogden",
-      "name": "Bob Ogden",
-      "short_name": "Ogden",
-      "initials": "BO",
-      "house": null,
-      "affiliation": "Ministry of Magic",
-      "alias": null,
-      "born": null,
-      "died": null,
-      "ancestry": null,
-      "occupation": "Head of the Magical Law Enforcement Squad",
-      "quidditch": null,
-      "groups": null,
-      "patronus": null,
-      "animagus": null,
-      "boggart": null,
-      "looks": null,
-      "wand": null,
-      "wand_core": null,
-      "volumes": [
-        6
-      ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Morfin_Gaunt"
     },
     {
       "id": "pansy-parkinson",
@@ -2760,7 +2746,7 @@
         6,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/Prefect"
+      "source": "https://harrypotter.fandom.com/wiki/Pansy_Parkinson"
     },
     {
       "id": "fawkes",
@@ -2773,7 +2759,7 @@
       "born": null,
       "died": "reborn from the ashes",
       "ancestry": null,
-      "occupation": "Dumbledore's companion",
+      "occupation": "Albus Dumbledore's companion",
       "quidditch": null,
       "groups": null,
       "patronus": null,
@@ -2788,12 +2774,12 @@
         5,
         6
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Fawkes"
     },
     {
       "id": "frank-bryce",
       "name": "Frank Bryce",
-      "short_name": "Frank",
+      "short_name": "Frank B.",
       "initials": "FB",
       "house": null,
       "affiliation": "Muggle",
@@ -2813,7 +2799,7 @@
       "volumes": [
         4
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Frank_Bryce"
     },
     {
       "id": "elphias-doge",
@@ -2839,7 +2825,1949 @@
         5,
         7
       ],
-      "source": "https://harrypotter.fandom.com/wiki/"
+      "source": "https://harrypotter.fandom.com/wiki/Elphias_Doge"
+    },
+    {
+      "id": "alicia-spinnet",
+      "name": "Alicia Spinnet",
+      "short_name": "Alicia",
+      "initials": "AS",
+      "house": "gryffindor",
+      "affiliation": null,
+      "alias": null,
+      "born": "1977/1978",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": "Gryffindor Chaser",
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Alicia_Spinnet"
+    },
+    {
+      "id": "dennis-creevey",
+      "name": "Dennis Creevey",
+      "short_name": "Dennis",
+      "initials": "DC",
+      "house": "gryffindor",
+      "affiliation": null,
+      "alias": null,
+      "born": "1982/1983",
+      "died": null,
+      "ancestry": "Muggle-born",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "mousy brown hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Dennis_Creevey"
+    },
+    {
+      "id": "romilda-vane",
+      "name": "Romilda Vane",
+      "short_name": "Romilda",
+      "initials": "RV",
+      "house": "gryffindor",
+      "affiliation": null,
+      "alias": null,
+      "born": "1981/1982",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "long black hair, dark eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Romilda_Vane"
+    },
+    {
+      "id": "padma-patil",
+      "name": "Padma Patil",
+      "short_name": "Padma",
+      "initials": "PP",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": null,
+      "occupation": "Ravenclaw prefect",
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "dark hair and eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Padma_Patil"
+    },
+    {
+      "id": "hannah-abbott",
+      "name": "Hannah Abbott",
+      "short_name": "Hannah",
+      "initials": "HA",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": null,
+      "occupation": "Hufflepuff prefect, later landlady of the Leaky Cauldron",
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "blonde hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Hannah_Abbott"
+    },
+    {
+      "id": "susan-bones",
+      "name": "Susan Bones",
+      "short_name": "Susan",
+      "initials": "SB",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": "half-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Susan_Bones"
+    },
+    {
+      "id": "justin-finch-fletchley",
+      "name": "Justin Finch-Fletchley",
+      "short_name": "Justin",
+      "initials": "JF",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": "Muggle-born",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Justin_Finch-Fletchley"
+    },
+    {
+      "id": "terry-boot",
+      "name": "Terry Boot",
+      "short_name": "Terry",
+      "initials": "TB",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "brown hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Terry_Boot"
+    },
+    {
+      "id": "michael-corner",
+      "name": "Michael Corner",
+      "short_name": "Michael",
+      "initials": "MC",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": "half-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "dark hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Michael_Corner"
+    },
+    {
+      "id": "anthony-goldstein",
+      "name": "Anthony Goldstein",
+      "short_name": "Anthony",
+      "initials": "AG",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": "half-blood",
+      "occupation": "Ravenclaw prefect",
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Anthony_Goldstein"
+    },
+    {
+      "id": "marietta-edgecombe",
+      "name": "Marietta Edgecombe",
+      "short_name": "Marietta",
+      "initials": "ME",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": "1978/1979",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Dumbledore's Army",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "reddish-blonde hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Marietta_Edgecombe"
+    },
+    {
+      "id": "roger-davies",
+      "name": "Roger Davies",
+      "short_name": "Roger",
+      "initials": "RD",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": "1977/1978",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": "Ravenclaw Chaser and captain",
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Roger_Davies"
+    },
+    {
+      "id": "penelope-clearwater",
+      "name": "Penelope Clearwater",
+      "short_name": "Penelope",
+      "initials": "PC",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": "Penny",
+      "born": "1975/1976",
+      "died": null,
+      "ancestry": null,
+      "occupation": "Ravenclaw prefect",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        3
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Penelope_Clearwater"
+    },
+    {
+      "id": "blaise-zabini",
+      "name": "Blaise Zabini",
+      "short_name": "Blaise",
+      "initials": "BZ",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": "Slytherin Chaser",
+      "groups": "Slug Club",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Blaise_Zabini"
+    },
+    {
+      "id": "theodore-nott",
+      "name": "Theodore Nott",
+      "short_name": "Theodore",
+      "initials": "TN",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Theodore_Nott"
+    },
+    {
+      "id": "millicent-bulstrode",
+      "name": "Millicent Bulstrode",
+      "short_name": "Millicent",
+      "initials": "MB",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": "half-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Inquisitorial Squad",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        5
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Millicent_Bulstrode"
+    },
+    {
+      "id": "marcus-flint",
+      "name": "Marcus Flint",
+      "short_name": "Flint",
+      "initials": "MF",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": "1975/1976",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": "Slytherin Chaser and captain",
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        3
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Marcus_Flint"
+    },
+    {
+      "id": "demelza-robins",
+      "name": "Demelza Robins",
+      "short_name": "Demelza",
+      "initials": "DR",
+      "house": "gryffindor",
+      "affiliation": null,
+      "alias": null,
+      "born": "1979/1980",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": "Gryffindor Chaser",
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Demelza_Robins"
+    },
+    {
+      "id": "bartemius-crouch-jr",
+      "name": "Bartemius Crouch Junior",
+      "short_name": "Crouch Jr",
+      "initials": "BC",
+      "house": null,
+      "affiliation": "Death Eaters",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "taught at Hogwarts disguised as Moody",
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "straw-blond hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Bartemius_Crouch_Junior"
+    },
+    {
+      "id": "andromeda-tonks",
+      "name": "Andromeda Tonks",
+      "short_name": "Andromeda",
+      "initials": "AT",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "light brown hair, dark brown eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Andromeda_Tonks"
+    },
+    {
+      "id": "ted-tonks",
+      "name": "Ted Tonks",
+      "short_name": "Ted",
+      "initials": "TT",
+      "house": null,
+      "affiliation": "Tonks family",
+      "alias": null,
+      "born": null,
+      "died": "March 1998",
+      "ancestry": "Muggle-born",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "fair hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Edward_Tonks"
+    },
+    {
+      "id": "teddy-lupin",
+      "name": "Teddy Lupin",
+      "short_name": "Teddy",
+      "initials": "TL",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": null,
+      "born": "April 1998",
+      "died": null,
+      "ancestry": "half-blood",
+      "occupation": "Head Boy",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "changes at will",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Edward_Lupin"
+    },
+    {
+      "id": "regulus-black",
+      "name": "Regulus Black",
+      "short_name": "Regulus",
+      "initials": "RB",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": "R.A.B.",
+      "born": "1961",
+      "died": "1979",
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": "Slytherin Seeker",
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Regulus_Black"
+    },
+    {
+      "id": "walburga-black",
+      "name": "Walburga Black",
+      "short_name": "Walburga",
+      "initials": "WB",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": "1925",
+      "died": "1985",
+      "ancestry": "pure-blood",
+      "occupation": "screams at guests from her portrait",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Walburga_Black"
+    },
+    {
+      "id": "augusta-longbottom",
+      "name": "Augusta Longbottom",
+      "short_name": "Augusta",
+      "initials": "AL",
+      "house": null,
+      "affiliation": "Longbottom family",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Augusta_Longbottom"
+    },
+    {
+      "id": "frank-longbottom",
+      "name": "Frank Longbottom",
+      "short_name": "Frank L.",
+      "initials": "FL",
+      "house": null,
+      "affiliation": "Auror",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": "Auror until 1981",
+      "quidditch": null,
+      "groups": "Order of the Phoenix",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Frank_Longbottom"
+    },
+    {
+      "id": "alice-longbottom",
+      "name": "Alice Longbottom",
+      "short_name": "Alice",
+      "initials": "AL",
+      "house": null,
+      "affiliation": "Auror",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": "Auror until 1981",
+      "quidditch": null,
+      "groups": "Order of the Phoenix",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "white hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Alice_Longbottom"
+    },
+    {
+      "id": "ariana-dumbledore",
+      "name": "Ariana Dumbledore",
+      "short_name": "Ariana",
+      "initials": "AD",
+      "house": null,
+      "affiliation": "Dumbledore family",
+      "alias": null,
+      "born": "1884/1885",
+      "died": "1899",
+      "ancestry": "half-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "blonde hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Ariana_Dumbledore"
+    },
+    {
+      "id": "kendra-dumbledore",
+      "name": "Kendra Dumbledore",
+      "short_name": "Kendra",
+      "initials": "KD",
+      "house": null,
+      "affiliation": "Dumbledore family",
+      "alias": null,
+      "born": "1850/1851",
+      "died": "1899",
+      "ancestry": "Muggle-born",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "jet-black hair, dark eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Kendra_Dumbledore"
+    },
+    {
+      "id": "merope-gaunt",
+      "name": "Merope Gaunt",
+      "short_name": "Merope",
+      "initials": "MG",
+      "house": null,
+      "affiliation": "House of Gaunt",
+      "alias": null,
+      "born": "1907",
+      "died": "31 December 1926",
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "lank, dull hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Merope_Riddle"
+    },
+    {
+      "id": "tom-riddle-sr",
+      "name": "Tom Riddle Senior",
+      "short_name": "Riddle Sr",
+      "initials": "TR",
+      "house": null,
+      "affiliation": "Muggle",
+      "alias": null,
+      "born": "1905",
+      "died": "August 1943",
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "dark hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Tom_Riddle_Senior"
+    },
+    {
+      "id": "muriel",
+      "name": "Muriel",
+      "short_name": "Muriel",
+      "initials": "M",
+      "house": null,
+      "affiliation": "Prewett family",
+      "alias": null,
+      "born": "1889/1890",
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Muriel"
+    },
+    {
+      "id": "gabrielle-delacour",
+      "name": "Gabrielle Delacour",
+      "short_name": "Gabrielle",
+      "initials": "GD",
+      "house": null,
+      "affiliation": "Beauxbatons",
+      "alias": null,
+      "born": "1985/1986",
+      "died": null,
+      "ancestry": "Veela grandmother",
+      "occupation": null,
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "silvery-blonde hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Gabrielle_Delacour"
+    },
+    {
+      "id": "arabella-figg",
+      "name": "Arabella Figg",
+      "short_name": "Mrs Figg",
+      "initials": "AF",
+      "house": null,
+      "affiliation": "Order of the Phoenix",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "Squib",
+      "occupation": "breeds cats crossed with Kneazles",
+      "quidditch": null,
+      "groups": "Order of the Phoenix",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "grey hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Arabella_Figg"
+    },
+    {
+      "id": "antonin-dolohov",
+      "name": "Antonin Dolohov",
+      "short_name": "Dolohov",
+      "initials": "AD",
+      "house": null,
+      "affiliation": "Death Eaters",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "dark hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Antonin_Dolohov"
+    },
+    {
+      "id": "walden-macnair",
+      "name": "Walden Macnair",
+      "short_name": "Macnair",
+      "initials": "WM",
+      "house": null,
+      "affiliation": "Death Eaters",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "executioner of dangerous creatures",
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Walden_Macnair"
+    },
+    {
+      "id": "corban-yaxley",
+      "name": "Corban Yaxley",
+      "short_name": "Yaxley",
+      "initials": "CY",
+      "house": null,
+      "affiliation": "Death Eaters",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Head of the Department of Magical Law Enforcement",
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "blond hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Corban_Yaxley"
+    },
+    {
+      "id": "alecto-carrow",
+      "name": "Alecto Carrow",
+      "short_name": "Alecto",
+      "initials": "AC",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Muggle Studies teacher, Deputy Headmistress",
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Alecto_Carrow"
+    },
+    {
+      "id": "amycus-carrow",
+      "name": "Amycus Carrow",
+      "short_name": "Amycus",
+      "initials": "AC",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Dark Arts teacher, Deputy Headmaster",
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Amycus_Carrow"
+    },
+    {
+      "id": "rodolphus-lestrange",
+      "name": "Rodolphus Lestrange",
+      "short_name": "Rodolphus",
+      "initials": "RL",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "dark hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4,
+        5
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Rodolphus_Lestrange_(II)"
+    },
+    {
+      "id": "rabastan-lestrange",
+      "name": "Rabastan Lestrange",
+      "short_name": "Rabastan",
+      "initials": "RL",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": "pure-blood",
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4,
+        5
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Rabastan_Lestrange"
+    },
+    {
+      "id": "thorfinn-rowle",
+      "name": "Thorfinn Rowle",
+      "short_name": "Rowle",
+      "initials": "TR",
+      "house": null,
+      "affiliation": "Death Eaters",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Death Eaters",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "blond hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Thorfinn_Rowle"
+    },
+    {
+      "id": "scabior",
+      "name": "Scabior",
+      "short_name": "Scabior",
+      "initials": "S",
+      "house": null,
+      "affiliation": "Snatchers",
+      "alias": null,
+      "born": null,
+      "died": "2 May 1998",
+      "ancestry": null,
+      "occupation": "hunts Muggle-borns for gold",
+      "quidditch": null,
+      "groups": "Snatchers",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Scabior"
+    },
+    {
+      "id": "pius-thicknesse",
+      "name": "Pius Thicknesse",
+      "short_name": "Thicknesse",
+      "initials": "PT",
+      "house": null,
+      "affiliation": "Ministry of Magic",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Minister for Magic under the Imperius Curse",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair streaked with silver",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Pius_Thicknesse"
+    },
+    {
+      "id": "amelia-bones",
+      "name": "Amelia Bones",
+      "short_name": "Amelia",
+      "initials": "AB",
+      "house": null,
+      "affiliation": "Ministry of Magic",
+      "alias": null,
+      "born": null,
+      "died": "1996",
+      "ancestry": null,
+      "occupation": "Head of the Department of Magical Law Enforcement",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "grey hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Amelia_Bones"
+    },
+    {
+      "id": "bertha-jorkins",
+      "name": "Bertha Jorkins",
+      "short_name": "Bertha",
+      "initials": "BJ",
+      "house": null,
+      "affiliation": "Ministry of Magic",
+      "alias": null,
+      "born": null,
+      "died": "1994",
+      "ancestry": null,
+      "occupation": "works in the Department of Magical Games and Sports",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Bertha_Jorkins"
+    },
+    {
+      "id": "john-dawlish",
+      "name": "John Dawlish",
+      "short_name": "Dawlish",
+      "initials": "JD",
+      "house": null,
+      "affiliation": "Auror",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Auror",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "grey hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/John_Dawlish"
+    },
+    {
+      "id": "newt-scamander",
+      "name": "Newt Scamander",
+      "short_name": "Newt",
+      "initials": "NS",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": "Newton",
+      "born": "24 February 1897",
+      "died": null,
+      "ancestry": null,
+      "occupation": "Magizoologist, author of a book on fantastic beasts",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "brown hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Newton_Scamander"
+    },
+    {
+      "id": "hestia-jones",
+      "name": "Hestia Jones",
+      "short_name": "Hestia",
+      "initials": "HJ",
+      "house": null,
+      "affiliation": "Order of the Phoenix",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Order of the Phoenix",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Hestia_Jones"
+    },
+    {
+      "id": "dedalus-diggle",
+      "name": "Dedalus Diggle",
+      "short_name": "Dedalus",
+      "initials": "DD",
+      "house": null,
+      "affiliation": "Order of the Phoenix",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": null,
+      "quidditch": null,
+      "groups": "Order of the Phoenix",
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Dedalus_Diggle"
+    },
+    {
+      "id": "rolanda-hooch",
+      "name": "Rolanda Hooch",
+      "short_name": "Hooch",
+      "initials": "RH",
+      "house": null,
+      "affiliation": "Hogwarts teacher",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "flying teacher and Quidditch referee",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "grey hair, yellow eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Rolanda_Hooch"
+    },
+    {
+      "id": "irma-pince",
+      "name": "Irma Pince",
+      "short_name": "Pince",
+      "initials": "IP",
+      "house": null,
+      "affiliation": "Hogwarts librarian",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "guards the books of the Hogwarts library",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Irma_Pince"
+    },
+    {
+      "id": "charity-burbage",
+      "name": "Charity Burbage",
+      "short_name": "Burbage",
+      "initials": "CB",
+      "house": null,
+      "affiliation": "Hogwarts teacher",
+      "alias": null,
+      "born": null,
+      "died": "July 1997",
+      "ancestry": null,
+      "occupation": "Muggle Studies teacher",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Charity_Burbage"
+    },
+    {
+      "id": "armando-dippet",
+      "name": "Armando Dippet",
+      "short_name": "Dippet",
+      "initials": "AD",
+      "house": null,
+      "affiliation": "Hogwarts Headmaster",
+      "alias": null,
+      "born": "October 1637",
+      "died": "1992",
+      "ancestry": null,
+      "occupation": "Headmaster of Hogwarts, now a portrait",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "white hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Armando_Dippet"
+    },
+    {
+      "id": "rowena-ravenclaw",
+      "name": "Rowena Ravenclaw",
+      "short_name": "Rowena",
+      "initials": "RR",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": "11th century",
+      "ancestry": null,
+      "occupation": "co-founder of Hogwarts",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "black hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Rowena_Ravenclaw"
+    },
+    {
+      "id": "helga-hufflepuff",
+      "name": "Helga Hufflepuff",
+      "short_name": "Helga",
+      "initials": "HH",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "co-founder of Hogwarts",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Helga_Hufflepuff"
+    },
+    {
+      "id": "helena-ravenclaw",
+      "name": "Helena Ravenclaw",
+      "short_name": "Helena",
+      "initials": "HR",
+      "house": "ravenclaw",
+      "affiliation": null,
+      "alias": "the Grey Lady",
+      "born": null,
+      "died": "11th century",
+      "ancestry": null,
+      "occupation": "ghost of Ravenclaw",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Helena_Ravenclaw"
+    },
+    {
+      "id": "bloody-baron",
+      "name": "The Bloody Baron",
+      "short_name": "Baron",
+      "initials": "BB",
+      "house": "slytherin",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": "11th century",
+      "ancestry": null,
+      "occupation": "ghost of Slytherin",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        4
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Bloody_Baron"
+    },
+    {
+      "id": "fat-friar",
+      "name": "The Fat Friar",
+      "short_name": "Fat Friar",
+      "initials": "FF",
+      "house": "hufflepuff",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "ghost of Hufflepuff, a monk in life",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Fat_Friar"
+    },
+    {
+      "id": "sir-cadogan",
+      "name": "Sir Cadogan",
+      "short_name": "Cadogan",
+      "initials": "SC",
+      "house": "gryffindor",
+      "affiliation": null,
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "knight in a portrait, for a time guards Gryffindor Tower",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        3,
+        5,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Cadogan"
+    },
+    {
+      "id": "rosmerta",
+      "name": "Madam Rosmerta",
+      "short_name": "Rosmerta",
+      "initials": "MR",
+      "house": null,
+      "affiliation": "Three Broomsticks",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "landlady of the Three Broomsticks",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "blonde hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        3,
+        4,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Rosmerta"
+    },
+    {
+      "id": "borgin",
+      "name": "Borgin",
+      "short_name": "Borgin",
+      "initials": "B",
+      "house": null,
+      "affiliation": "Borgin and Burkes",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "trades in Dark objects in Knockturn Alley",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Borgin"
+    },
+    {
+      "id": "gregorovitch",
+      "name": "Mykew Gregorovitch",
+      "short_name": "Gregorovitch",
+      "initials": "MG",
+      "house": null,
+      "affiliation": "Wandmaker",
+      "alias": null,
+      "born": null,
+      "died": "2 September 1997",
+      "ancestry": null,
+      "occupation": "retired wandmaker",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "white hair",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Mykew_Gregorovitch"
+    },
+    {
+      "id": "nicolas-flamel",
+      "name": "Nicolas Flamel",
+      "short_name": "Flamel",
+      "initials": "NF",
+      "house": null,
+      "affiliation": "Alchemist",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "alchemist, maker of the Philosopher's Stone",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Nicolas_Flamel"
+    },
+    {
+      "id": "aragog",
+      "name": "Aragog",
+      "short_name": "Aragog",
+      "initials": "A",
+      "house": null,
+      "affiliation": "Acromantula",
+      "alias": null,
+      "born": null,
+      "died": "20 April 1997",
+      "ancestry": null,
+      "occupation": "head of the spider colony in the Forbidden Forest",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "milky white eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        3,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Aragog"
+    },
+    {
+      "id": "nagini",
+      "name": "Nagini",
+      "short_name": "Nagini",
+      "initials": "N",
+      "house": null,
+      "affiliation": "Snake",
+      "alias": null,
+      "born": null,
+      "died": "2 May 1998",
+      "ancestry": null,
+      "occupation": "Voldemort's snake and a Horcrux",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Nagini"
+    },
+    {
+      "id": "mrs-norris",
+      "name": "Mrs Norris",
+      "short_name": "Mrs Norris",
+      "initials": "MN",
+      "house": null,
+      "affiliation": "Cat",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Filch's cat",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "dust-coloured fur, yellow eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Mrs_Norris"
+    },
+    {
+      "id": "trevor",
+      "name": "Trevor",
+      "short_name": "Trevor",
+      "initials": "T",
+      "house": null,
+      "affiliation": "Toad",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Neville's toad",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Trevor"
+    },
+    {
+      "id": "fluffy",
+      "name": "Fluffy",
+      "short_name": "Fluffy",
+      "initials": "F",
+      "house": null,
+      "affiliation": "Three-headed dog",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "guards the trapdoor on the third floor",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Fluffy"
+    },
+    {
+      "id": "norberta",
+      "name": "Norberta",
+      "short_name": "Norberta",
+      "initials": "N",
+      "house": null,
+      "affiliation": "Dragon",
+      "alias": "Norbert",
+      "born": "April 1992",
+      "died": null,
+      "ancestry": null,
+      "occupation": "Norwegian Ridgeback raised by Hagrid",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "orange eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        1,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Norberta"
+    },
+    {
+      "id": "basilisk",
+      "name": "The Basilisk",
+      "short_name": "Basilisk",
+      "initials": "B",
+      "house": null,
+      "affiliation": "Giant snake",
+      "alias": null,
+      "born": null,
+      "died": "29 May 1993",
+      "ancestry": null,
+      "occupation": "monster in the Chamber of Secrets",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": "yellow eyes",
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Serpent_of_Slytherin"
+    },
+    {
+      "id": "pigwidgeon",
+      "name": "Pigwidgeon",
+      "short_name": "Pigwidgeon",
+      "initials": "P",
+      "house": null,
+      "affiliation": "Scops owl",
+      "alias": "Pig",
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "Ron's owl",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Pigwidgeon"
+    },
+    {
+      "id": "errol",
+      "name": "Errol",
+      "short_name": "Errol",
+      "initials": "E",
+      "house": null,
+      "affiliation": "Great grey owl",
+      "alias": null,
+      "born": null,
+      "died": null,
+      "ancestry": null,
+      "occupation": "the Weasleys' owl",
+      "quidditch": null,
+      "groups": null,
+      "patronus": null,
+      "animagus": null,
+      "boggart": null,
+      "looks": null,
+      "wand": null,
+      "wand_core": null,
+      "volumes": [
+        2,
+        3,
+        4
+      ],
+      "source": "https://harrypotter.fandom.com/wiki/Errol"
     }
   ]
 }

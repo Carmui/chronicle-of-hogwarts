@@ -109,7 +109,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 |---|---|---|---|---|
 | `house` | `str` | `"gryffindor"` | aktywny motyw | nagłówek, wynik quizu |
 | `volume` | `int` 1–7 lub `None` | `None` | filtr tomu w całej aplikacji | półka, plakietka „Filtr” |
-| `character_id` | `str` | `"hermione-granger"` | wybrana postać | Postacie, wyszukiwarka, Zaklęcia, Tiara |
+| `character_id` | `str` | `"harry-potter"` | wybrana postać | Postacie, wyszukiwarka, Zaklęcia, Tiara |
 | `character_house_filter` | `str` lub `None` | `None` | filtr domu na liście postaci | Postacie, wynik quizu |
 | `spell_id` | `str` | `"expecto-patronum"` | wybrane zaklęcie | Zaklęcia, wyszukiwarka |
 | `place_id` | `str` lub `None` | `None` | wybrane miejsce na mapie | Mapa, mini mapa |
