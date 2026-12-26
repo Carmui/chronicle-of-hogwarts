@@ -1,6 +1,6 @@
 """Elementy wspólne stron oraz pomocnicze funkcje tekstu.
 
-Kontrolki (`filter_pills`, `active_filter`, `empty_state`) nie trzymają własnego
+Kontrolki (`filter_pills`, `volume_book`, `empty_state`) nie trzymają własnego
 stanu. Dostają bieżącą wartość, a zmianę oddają w callbacku, w którym strona
 zapisuje ją do `st.session_state`. Parametr `key` zaczynaj prefiksem strony,
 np. `ch_house`.
@@ -14,10 +14,12 @@ from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass
 from html import escape
 from typing import Any, Literal
+from urllib.parse import quote
 
 import streamlit as st
 
 from km import theme
+from km.data import load_volumes
 
 # --- Funkcje tekstu, bez Streamlita -----------------------------------------
 
@@ -50,16 +52,16 @@ def normalize(text: str) -> str:
     return " ".join(_strip_marks(text).casefold().split())
 
 
-def plural_pl(n: int, one: str, few: str, many: str) -> str:
-    """Sama forma rzeczownika, bez liczby.
+def plural(n: int, one: str, many: str) -> str:
+    """Sama forma rzeczownika, bez liczby: `f"{n} {plural(n, 'place', 'places')}"`."""
+    return one if n == 1 else many
 
-    `f"{n} {plural_pl(n, 'przystanek', 'przystanki', 'przystanków')}"`
-    """
-    if n == 1:
-        return one
-    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
-        return few
-    return many
+
+def title_lines(title: str) -> list[str]:
+    """Tytuł tomu w dwóch możliwie równych wierszach, np. „Order of” i „the Phoenix”."""
+    words = title.split()
+    splits = [[" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))]
+    return min(splits, key=lambda lines: max(map(len, lines)), default=[title])
 
 
 # --- HTML do st.html i do komponentów v2 ------------------------------------
@@ -81,14 +83,14 @@ def icon(name: str, size: int = 24, color: str = "currentColor") -> str:
 
 
 def volume_squares(volumes: Collection[int]) -> str:
-    """HTML siedmiu kwadratów „Występuje w tomach” do `st.html` albo do komponentu v2.
+    """HTML siedmiu kwadratów „Appears in books” do `st.html` albo do komponentu v2.
 
     Nagłówek nad kwadratami dodaje strona.
     """
     squares = []
     for number in range(1, 8):
         present = number in volumes
-        label = f"Tom {number}: {'występuje' if present else 'nie występuje'}"
+        label = f"Book {number}: {'appears' if present else 'does not appear'}"
         squares.append(
             f'<span role="img" aria-label="{label}" style="display:inline-flex;align-items:center;'
             "justify-content:center;box-sizing:border-box;width:36px;height:36px;border-radius:8px;"
@@ -111,12 +113,12 @@ def page_header(title: str, subtitle: str = "") -> None:
 def sample_text(meta: dict, detail: str = "") -> str:
     """Tekst podpisu pod wykresem, pusty, gdy nie ma czego podpisać.
 
-    „Dane przykładowe” pojawia się tylko przy `is_sample: true`, a `detail` zawsze:
-    `sample_text(meta, "pełna fiolka to 500 punktów")`. W komponencie v2 przekaż ten
+    „Sample data” pojawia się tylko przy `is_sample: true`, a `detail` zawsze:
+    `sample_text(meta, "a full vial is 500 points")`. W komponencie v2 przekaż ten
     tekst w `data` i wstaw do elementu z klasą `km-sample` z `COMPONENT_CSS`.
     """
     if meta.get("is_sample"):
-        return f"Dane przykładowe, {detail}" if detail else "Dane przykładowe"
+        return f"Sample data, {detail}" if detail else "Sample data"
     return detail[:1].upper() + detail[1:]
 
 
@@ -166,22 +168,74 @@ def filter_pills(
             )
 
 
-def active_filter(key: str, label: str, value: str, on_clear: Callable[[], None], button: str = "Wyczyść") -> None:
-    """Plakietka aktywnego filtra, np. „Filtr: Czara Ognia”, z przyciskiem zdjęcia.
-
-    Wołaj tylko wtedy, gdy filtr jest ustawiony. Klucz przycisku: `km_clear_<key>`.
-    """
-    with st.container(key=f"km_active_{key}", horizontal=True, vertical_alignment="center"):
-        st.html(f"<span>{escape(label)}: <strong>{escape(value)}</strong></span>", width="content")
-        st.button(button, key=f"km_clear_{key}", type="tertiary", on_click=on_clear)
-
-
 def empty_state(key: str, text: str, button: str | None = None, on_click: Callable[[], None] | None = None) -> None:
     """Pusty stan: jedno zdanie i opcjonalny przycisk o kluczu `km_reset_<key>`."""
     with st.container(key=f"km_empty_{key}"):
         st.html(f'<p class="km-empty">{escape(text)}</p>')
         if button:
             st.button(button, key=f"km_reset_{key}", on_click=on_click)
+
+
+# --- Filtr tomu -------------------------------------------------------------
+
+# Oprawa, blok kartek, dwie strony i cień w zgięciu. `st.html` usuwa znaczniki SVG, więc rysunek jest tłem.
+_BOOK_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 210" preserveAspectRatio="none">
+<defs><linearGradient id="f"><stop offset="0" stop-color="#2B2622" stop-opacity="0"/>
+<stop offset=".5" stop-color="#2B2622" stop-opacity=".26"/><stop offset="1" stop-color="#2B2622" stop-opacity="0"/></linearGradient></defs>
+<path d="M4 12H312Q316 12 316 18V204Q316 210 312 210H4Q0 210 0 204V18Q0 12 4 12Z" fill="{cover}"/>
+<path d="M6 8Q95 -3 158 15Q221 -3 310 8V202Q221 191 158 206Q95 191 6 202Z" fill="#E6DAC0"/>
+<path d="M9 5Q95 -5 158 12Q221 -5 307 5V197Q221 186 158 201Q95 186 9 197Z" fill="{card}"/>
+<path d="M138 7Q148 9 158 12Q168 9 178 7V195Q168 197 158 201Q148 197 138 195Z" fill="url(#f)"/></svg>"""
+
+# `KEY` to prefiks strony. Miejsce książki ustawia strona selektorem `.st-key-<prefiks>_top .st-key-<prefiks>_volume`.
+_VOLUME_CSS = """
+.st-key-KEY_volume { width: 204px; height: 84px; gap: 0; position: relative; }
+.st-key-KEY_volume .book { position: relative; width: 100%; height: 84px; color: var(--km-ink2); white-space: nowrap;
+  background: center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgb(43 38 34 / .3));
+}
+.st-key-KEY_volume .page {
+  position: absolute; top: 8px; bottom: 10px; width: 46%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; font: 500 12.5px/1.1 Inter, sans-serif;
+}
+.st-key-KEY_volume .page:first-of-type { left: 3%; }
+.st-key-KEY_volume .page:last-of-type { right: 3%; }
+.st-key-KEY_volume .number { font: 700 34px/1 Gelasio, serif; font-variant-numeric: lining-nums; color: var(--km-t); }
+.st-key-KEY_volume .name { font: 700 12.5px/1.2 Gelasio, serif; color: var(--km-t); }
+.st-key-KEY_volume .close {
+  position: absolute; top: -7px; right: -9px; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: var(--km-on-dark);
+  background: var(--km-t); border: 2px solid var(--km-card); box-shadow: 0 2px 4px rgb(43 38 34 / .35);
+}
+.st-key-KEY_volume:hover .close { background: var(--km-d); }
+/* Przezroczysty przycisk zajmuje całą książkę razem z wystającym krzyżykiem. */
+.st-key-KEY_close_volume, .st-key-KEY_close_volume * { position: absolute; inset: 0; width: 100% !important; height: 100%; }
+.st-key-KEY_volume .st-key-KEY_close_volume { inset: -7px -9px 0 0; width: auto !important; max-width: none; height: auto; }
+/* Także pod kursorem i po kliknięciu, bo tło przycisku zakryłoby książkę. */
+.st-key-KEY_close_volume button:is(*, :hover, :focus, :active) {
+  min-height: 0; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important;
+}
+.st-key-KEY_close_volume button * { color: transparent !important; overflow: hidden; }
+"""
+
+
+def volume_book(key: str, volume: int, on_close: Callable[[], None]) -> None:
+    """Filtr tomu jako mała otwarta książka. Kliknięcie ją zamyka, czyli woła `on_close()`.
+
+    Wołaj tylko przy wybranym tomie. `key` to prefiks strony: kontener ma klucz
+    `<key>_volume`, a przycisk `<key>_close_volume`.
+    """
+    title = next(v["short_title"] for v in load_volumes()[0] if v["id"] == volume)
+    image = quote(_BOOK_SVG.format(cover=theme.get_house().dd, card=theme.COMMON["card"]))
+    name = "<br>".join(escape(line) for line in title_lines(title))
+    st.html(f"<style>{_VOLUME_CSS.replace('KEY', key)}</style>")
+    with st.container(key=f"{key}_volume"):
+        st.html(
+            f"""<div class="book" aria-hidden="true" style="background-image: url('data:image/svg+xml,{image}')">
+            <div class="page"><span>Book</span><span class="number">{volume}</span></div>
+            <div class="page"><span class="name">{name}</span></div>
+            <span class="close">{icon("close", 14)}</span></div>"""
+        )
+        st.button(f"Close {title}", key=f"{key}_close_volume", on_click=on_close)
 
 
 # --- Komponenty v2 ----------------------------------------------------------
@@ -220,7 +274,7 @@ Klasy: `km-button` (z `primary`), `km-row` (wybrany wiersz ma `aria-current="tru
 """
 
 # Skrypt nagłówka i pigułek. Uzupełnia to, czego nie dają st.button i st.page_link:
-# atrybuty ARIA, fokus po zmianie wyboru, odnośnik do treści i `?dom=` po „Wstecz”.
+# atrybuty ARIA, fokus po zmianie wyboru, odnośnik do treści i `?house=` po „Wstecz”.
 _ARIA_JS = """
 // Ostatnio używany link menu, przycisk domu albo pigułka: { element, find }.
 let focused = null;
@@ -247,7 +301,7 @@ export default function ({ data }) {
   // Aktywny przycisk ma typ „primary”.
   const syncAria = () => {
     document.querySelectorAll(`${data.house} button`).forEach((button) => {
-      set(button, 'aria-label', `Motyw: ${button.textContent.trim()}`);
+      set(button, 'aria-label', `Theme: ${button.textContent.trim()}`);
       set(button, 'aria-pressed', String(button.matches(data.primary)));
     });
     document.querySelectorAll(`${data.pill} button`).forEach((button) => {
@@ -309,8 +363,8 @@ export default function ({ data }) {
   // adres bez nowego wpisu w historii, więc odświeżenie nie zmienia motywu.
   const syncAddress = () => {
     const url = new URL(location.href);
-    if (url.searchParams.get('dom') === data.current) return;
-    url.searchParams.set('dom', data.current);
+    if (url.searchParams.get('house') === data.current) return;
+    url.searchParams.set('house', data.current);
     history.replaceState(history.state, '', url);
   };
 
@@ -341,7 +395,7 @@ _aria = st.components.v2.component("km_aria", js=_ARIA_JS)
 
 
 def sync_aria(page: str = "") -> None:
-    """Dostępność nagłówka i pigułek oraz zgodność `?dom=` z motywem. Woła ją raz `app.py`.
+    """Dostępność nagłówka i pigułek oraz zgodność `?house=` z motywem. Woła ją raz `app.py`.
 
     `page` to `url_path` bieżącej strony. Jego zmiana uruchamia skrypt od nowa, więc
     adres jest sprawdzany także po przejściu na inną stronę.

@@ -2,57 +2,57 @@
   "meta": {
     "dataset": "volumes",
     "is_sample": false,
-    "updated": "2026-12-23"
+    "updated": "2026-12-26"
   },
   "items": [
     {
       "id": 1,
-      "title": "Harry Potter i Kamień Filozoficzny",
-      "short_title": "Kamień Filozoficzny",
+      "title": "Harry Potter and the Philosopher's Stone",
+      "short_title": "Philosopher's Stone",
       "chapters": 17,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": 2,
-      "title": "Harry Potter i Komnata Tajemnic",
-      "short_title": "Komnata Tajemnic",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "short_title": "Chamber of Secrets",
       "chapters": 18,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": 3,
-      "title": "Harry Potter i Więzień Azkabanu",
-      "short_title": "Więzień Azkabanu",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "short_title": "Prisoner of Azkaban",
       "chapters": 22,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": 4,
-      "title": "Harry Potter i Czara Ognia",
-      "short_title": "Czara Ognia",
+      "title": "Harry Potter and the Goblet of Fire",
+      "short_title": "Goblet of Fire",
       "chapters": 37,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": 5,
-      "title": "Harry Potter i Zakon Feniksa",
-      "short_title": "Zakon Feniksa",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "short_title": "Order of the Phoenix",
       "chapters": 38,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": 6,
-      "title": "Harry Potter i Książę Półkrwi",
-      "short_title": "Książę Półkrwi",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "short_title": "Half-Blood Prince",
       "chapters": 30,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": 7,
-      "title": "Harry Potter i Insygnia Śmierci",
-      "short_title": "Insygnia Śmierci",
+      "title": "Harry Potter and the Deathly Hallows",
+      "short_title": "Deathly Hallows",
       "chapters": 36,
-      "source": "do weryfikacji"
+      "source": "to be verified"
     }
   ]
 }

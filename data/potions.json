@@ -6,18 +6,18 @@
   },
   "items": [
     {
-      "id": "eliksir-wielosokowy",
-      "name": "Eliksir Wielosokowy",
-      "effect": "Na około godzinę zmienia wypijającego w inną osobę. Potrzebna jest cząstka tej osoby, na przykład włos.",
-      "appearance": "Gęsty i ciemny jak błoto. Po dodaniu cząstki osoby zmienia kolor, u każdego na inny.",
+      "id": "polyjuice-potion",
+      "name": "Polyjuice Potion",
+      "effect": "Turns the drinker into another person for about an hour. It needs a bit of that person, such as a hair.",
+      "appearance": "Thick and dark like mud. When the bit of the person goes in, it changes colour, different for everyone.",
       "ingredients": [
-        "muchy siatkoskrzydłe",
-        "pijawki",
-        "ślaz",
-        "rdest ptasi",
-        "sproszkowany róg dwurożca",
-        "skórka boomslanga",
-        "cząstka osoby"
+        "lacewing flies",
+        "leeches",
+        "fluxweed",
+        "knotgrass",
+        "powdered horn of Bicorn",
+        "Boomslang skin",
+        "a bit of the person"
       ],
       "volumes": [
         2,
@@ -27,39 +27,39 @@
       ],
       "bottle": "cone",
       "color": "#7F7B37",
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": "felix-felicis",
       "name": "Felix Felicis",
-      "effect": "Przez kilka godzin wszystko się udaje. W nadmiarze odbiera rozsądek, a na zawodach i egzaminach jest zakazany.",
-      "appearance": "Barwy płynnego złota. Krople wyskakują nad powierzchnię, ale nigdy się nie rozlewają.",
+      "effect": "For a few hours everything goes right. Too much of it makes you reckless, and it is banned in competitions and exams.",
+      "appearance": "The colour of molten gold. Drops leap above the surface, but never spill.",
       "ingredients": [],
       "volumes": [
         6
       ],
       "bottle": "round",
       "color": "#DBA520",
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
-      "id": "amortencja",
-      "name": "Amortencja",
-      "effect": "Wywołuje silne zauroczenie, które nie jest prawdziwą miłością. Każdy czuje w niej zapach tego, co lubi najbardziej.",
-      "appearance": "Ma perłowy połysk, a para unosi się nad nią spiralami.",
+      "id": "amortentia",
+      "name": "Amortentia",
+      "effect": "Causes a powerful infatuation that is not real love. To each person it smells of what they like best.",
+      "appearance": "It has a mother-of-pearl sheen, and its steam rises in spirals.",
       "ingredients": [],
       "volumes": [
         6
       ],
       "bottle": "square",
       "color": "#DB8AA8",
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
       "id": "veritaserum",
       "name": "Veritaserum",
-      "effect": "Zmusza do mówienia prawdy. Wystarczą trzy krople, a ich użycie kontroluje Ministerstwo Magii.",
-      "appearance": "Przejrzyste i bez zapachu, łatwo je pomylić z wodą.",
+      "effect": "Forces the drinker to tell the truth. Three drops are enough, and the Ministry of Magic controls their use.",
+      "appearance": "Clear and odourless, easy to mistake for water.",
       "ingredients": [],
       "volumes": [
         4,
@@ -68,32 +68,32 @@
       ],
       "bottle": "round",
       "color": "#BDD4DD",
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
-      "id": "wywar-tojadowy",
-      "name": "Wywar Tojadowy",
-      "effect": "Nie leczy wilkołaka, ale pozwala mu zachować ludzki umysł po przemianie. Trzeba go pić w tygodniu przed pełnią.",
-      "appearance": "Lekko dymi w kielichu. Smakuje okropnie, a cukier odbiera mu działanie.",
+      "id": "wolfsbane-potion",
+      "name": "Wolfsbane Potion",
+      "effect": "It does not cure a werewolf, but lets them keep a human mind after transforming. It must be drunk in the week before the full moon.",
+      "appearance": "Smokes faintly in the goblet. It tastes awful, and sugar makes it useless.",
       "ingredients": [
-        "tojad"
+        "wolfsbane"
       ],
       "volumes": [
         3
       ],
       "bottle": "cone",
       "color": "#5D80AD",
-      "source": "do weryfikacji"
+      "source": "to be verified"
     },
     {
-      "id": "wywar-zywej-smierci",
-      "name": "Wywar Żywej Śmierci",
-      "effect": "Usypia tak głęboko, że śpiący wygląda na zmarłego.",
-      "appearance": "W trakcie warzenia ciemny jak sok z czarnej porzeczki, potem liliowy, a na końcu przejrzysty jak woda.",
+      "id": "draught-of-living-death",
+      "name": "Draught of Living Death",
+      "effect": "Brings a sleep so deep that the sleeper seems dead.",
+      "appearance": "Dark as blackcurrant juice while brewing, then lilac, and in the end clear as water.",
       "ingredients": [
-        "sproszkowany korzeń asfodelusa",
-        "piołun",
-        "korzeń waleriany"
+        "powdered root of asphodel",
+        "wormwood",
+        "valerian root"
       ],
       "volumes": [
         1,
@@ -101,7 +101,7 @@
       ],
       "bottle": "square",
       "color": "#6D5587",
-      "source": "do weryfikacji"
+      "source": "to be verified"
     }
   ]
 }

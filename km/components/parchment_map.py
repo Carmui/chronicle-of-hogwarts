@@ -24,7 +24,7 @@ Box = tuple[float, float, float, float]
 
 def label_width(text: str) -> float:
     """Szerokość etykiety 16 px z zapasem. Test porównuje ją z przeglądarką."""
-    return sum(15 if char in "MWmw" else 9.8 for char in text)
+    return sum(15 if char in "MWmw" else 10 for char in text)
 
 
 def label_box(place: Mapping, scale: float, selected: bool = False) -> Box:
@@ -44,7 +44,7 @@ def point_box(place: Mapping, scale: float) -> Box:
 # --- Komponent ----------------------------------------------------------------
 
 _HTML = """
-<div class="map" role="group" aria-label="Mapa planów filmowych">
+<div class="map" role="group" aria-label="Map of film locations">
   <p class="km-sr"></p>
   <div class="land-box">
     <svg class="land" aria-hidden="true"></svg>
@@ -217,10 +217,10 @@ def map_data(land: Sequence[str], places: Sequence[Mapping], selected: str | Non
     """Współrzędne, numery przystanków (kolejność `route_order`) i teksty dla komponentu."""
     route = route_places(places)
     stops = {place["id"]: number for number, place in enumerate(route, start=1)}
-    summary = f"Trasa zwiedzania: {', '.join(place['name'] for place in route)}."
+    summary = f"Sightseeing route: {', '.join(place['name'] for place in route)}."
     if film is not None:
         matching = [place["name"] for place in places if film in place["films"]]
-        summary += f" Miejsca z części {film}: {', '.join(matching)}."
+        summary += f" Places from film {film}: {', '.join(matching)}."
     points = []
     for place in places:
         x, y = project(place["lat"], place["lon"])

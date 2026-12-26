@@ -31,7 +31,7 @@ def route_places(places: Sequence[Mapping]) -> list[Mapping]:
 
 def label_width(text: str) -> float:
     """Szerokość etykiety 12,5 px z zapasem. Test porównuje ją z przeglądarką."""
-    return sum(12 if char in "MWmw" else 7.8 for char in text)
+    return sum(12 if char in "MWmw" else 8 for char in text)
 
 
 def label_box(place: Mapping, side: str, dy: int, width: float) -> Box:
@@ -99,8 +99,8 @@ def place_labels(places: Sequence[Mapping]) -> dict[str, tuple[str, int]]:
 _HTML = """
 <div class="wrap">
   <div class="layout">
-    <div class="map" role="group" aria-label="Mapa planów filmowych"><svg aria-hidden="true"></svg></div>
-    <div class="list" role="group" aria-label="Lista planów filmowych"></div>
+    <div class="map" role="group" aria-label="Map of film locations"><svg aria-hidden="true"></svg></div>
+    <div class="list" role="group" aria-label="List of film locations"></div>
   </div>
 </div>
 """

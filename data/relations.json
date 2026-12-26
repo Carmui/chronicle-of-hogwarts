@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "relations",
     "is_sample": false,
-    "updated": "2026-12-24"
+    "updated": "2026-12-26"
   },
   "items": [
     {
@@ -11,8 +11,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 3,
-      "note": "Od nocy z trollem w łazience trzymają się razem, także podczas poszukiwania horkruksów.",
-      "source": "do weryfikacji"
+      "note": "Since the night of the troll in the bathroom they have stuck together, even through the hunt for Horcruxes.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--ron-weasley",
@@ -20,8 +20,8 @@
       "target_id": "ron-weasley",
       "type": "friend",
       "strength": 3,
-      "note": "Kłócą się o wszystko od pierwszego roku, a po latach zostają małżeństwem.",
-      "source": "do weryfikacji"
+      "note": "They bicker about everything from first year onwards, and years later they marry.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--ginny-weasley",
@@ -29,8 +29,8 @@
       "target_id": "ginny-weasley",
       "type": "friend",
       "strength": 2,
-      "note": "W Norze dzielą pokój, a o sprawach sercowych rozmawiają częściej niż z chłopakami.",
-      "source": "do weryfikacji"
+      "note": "They share a room at the Burrow and talk about matters of the heart more than either does with the boys.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--luna-lovegood",
@@ -38,8 +38,8 @@
       "target_id": "luna-lovegood",
       "type": "friend",
       "strength": 2,
-      "note": "Jedna ufa książkom, druga chrapakom krętorogim, a mimo to razem walczą w Ministerstwie Magii.",
-      "source": "do weryfikacji"
+      "note": "Hermione trusts books and Luna trusts Crumple-Horned Snorkacks, yet they fight side by side at the Ministry.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--neville-longbottom",
@@ -47,8 +47,8 @@
       "target_id": "neville-longbottom",
       "type": "friend",
       "strength": 2,
-      "note": "Poznali się w pociągu, gdy pomagała mu szukać zaginionej ropuchy.",
-      "source": "do weryfikacji"
+      "note": "They met on the train, when Hermione helped Neville look for his missing toad.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--rubeus-hagrid",
@@ -56,8 +56,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 2,
-      "note": "Szuka w bibliotece argumentów, które mają uratować jego hipogryfa.",
-      "source": "do weryfikacji"
+      "note": "Hermione searches the library for arguments that might save Hagrid's Hippogriff.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--viktor-krum",
@@ -65,8 +65,8 @@
       "target_id": "viktor-krum",
       "type": "friend",
       "strength": 2,
-      "note": "Zaprosił ją na Bal Bożonarodzeniowy, a potem długo do siebie pisali.",
-      "source": "do weryfikacji"
+      "note": "Viktor took Hermione to the Yule Ball, and they kept writing to each other long afterwards.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--draco-malfoy",
@@ -74,8 +74,8 @@
       "target_id": "draco-malfoy",
       "type": "conflict",
       "strength": 3,
-      "note": "Obraża ją za mugolskich rodziców, a na trzecim roku dostaje za swoje w twarz.",
-      "source": "do weryfikacji"
+      "note": "Draco insults Hermione for her Muggle parents, and in third year she slaps him for it.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--hermione-granger",
@@ -83,8 +83,8 @@
       "target_id": "hermione-granger",
       "type": "teacher",
       "strength": 2,
-      "note": "Na eliksirach ignoruje jej podniesioną rękę i wytyka jej przemądrzałość.",
-      "source": "do weryfikacji"
+      "note": "In Potions, Snape ignores Hermione's raised hand and calls her a know-it-all.",
+      "source": "to be verified"
     },
     {
       "id": "minerva-mcgonagall--hermione-granger",
@@ -92,8 +92,8 @@
       "target_id": "hermione-granger",
       "type": "teacher",
       "strength": 3,
-      "note": "Załatwiła jej zmieniacz czasu, żeby zdążyła na wszystkie przedmioty.",
-      "source": "do weryfikacji"
+      "note": "McGonagall got Hermione a Time-Turner so she could attend all her classes.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--ron-weasley",
@@ -101,8 +101,8 @@
       "target_id": "ron-weasley",
       "type": "friend",
       "strength": 3,
-      "note": "Usiedli w jednym przedziale w drodze do szkoły i od tego dnia są najlepszymi przyjaciółmi.",
-      "source": "do weryfikacji"
+      "note": "They shared a compartment on the way to school and have been best friends ever since.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--ginny-weasley",
@@ -110,8 +110,8 @@
       "target_id": "ginny-weasley",
       "type": "friend",
       "strength": 3,
-      "note": "Najpierw młodsza siostra Rona, potem dziewczyna Harry'ego, a po wojnie jego żona.",
-      "source": "do weryfikacji"
+      "note": "First she is Ron's little sister, then Harry's girlfriend and, after the war, his wife.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--luna-lovegood",
@@ -119,8 +119,8 @@
       "target_id": "luna-lovegood",
       "type": "friend",
       "strength": 2,
-      "note": "Ona też widzi testrale, więc wie, co znaczy patrzeć na czyjąś śmierć.",
-      "source": "do weryfikacji"
+      "note": "Luna can see Thestrals too, so she knows what it means to watch someone die.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--neville-longbottom",
@@ -128,8 +128,8 @@
       "target_id": "neville-longbottom",
       "type": "friend",
       "strength": 2,
-      "note": "Ta sama przepowiednia mogła dotyczyć każdego z nich.",
-      "source": "do weryfikacji"
+      "note": "The same prophecy could have been about either of them.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--rubeus-hagrid",
@@ -137,8 +137,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 3,
-      "note": "To on przyniósł mu list ze szkoły i tort na jedenaste urodziny.",
-      "source": "do weryfikacji"
+      "note": "Hagrid brought Harry his school letter and a cake for his eleventh birthday.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--draco-malfoy",
@@ -146,8 +146,8 @@
       "target_id": "draco-malfoy",
       "type": "conflict",
       "strength": 3,
-      "note": "Odrzucona na początku pierwszego roku dłoń zaczęła rywalizację na całą szkołę.",
-      "source": "do weryfikacji"
+      "note": "A handshake Harry refused at the start of first year began a rivalry the whole school knew about.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--harry-potter",
@@ -155,8 +155,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 3,
-      "note": "Upokarza go na lekcjach, a zarazem po cichu chroni ze względu na jego matkę.",
-      "source": "do weryfikacji"
+      "note": "Snape humiliates Harry in class while quietly protecting him for his mother's sake.",
+      "source": "to be verified"
     },
     {
       "id": "minerva-mcgonagall--harry-potter",
@@ -164,8 +164,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 2,
-      "note": "Zobaczyła go na miotle i zamiast kary dała mu miejsce w drużynie quidditcha.",
-      "source": "do weryfikacji"
+      "note": "McGonagall saw Harry on a broom and gave him a place on the Quidditch team instead of a punishment.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--harry-potter",
@@ -173,8 +173,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 3,
-      "note": "Na szóstym roku pokazuje mu wspomnienia, z których składa się historia wroga.",
-      "source": "do weryfikacji"
+      "note": "In sixth year Dumbledore shows Harry the memories that make up his enemy's story.",
+      "source": "to be verified"
     },
     {
       "id": "sirius-black--harry-potter",
@@ -182,8 +182,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 3,
-      "note": "Ojciec chrzestny, którego Harry najpierw uważał za zdrajcę rodziców.",
-      "source": "do weryfikacji"
+      "note": "Harry's godfather, whom he first believed to be the man who betrayed his parents.",
+      "source": "to be verified"
     },
     {
       "id": "remus-lupin--harry-potter",
@@ -191,8 +191,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 3,
-      "note": "Dał mu dodatkowe lekcje, na których Harry nauczył się przywoływać patronusa.",
-      "source": "do weryfikacji"
+      "note": "Lupin gave Harry extra lessons, and that is where he learned to conjure a Patronus.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--lord-voldemort",
@@ -200,8 +200,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Łączy ich blizna, przepowiednia i bliźniacze rdzenie różdżek.",
-      "source": "do weryfikacji"
+      "note": "They are bound by a scar, a prophecy and wands with twin cores.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--cedric-diggory",
@@ -209,8 +209,8 @@
       "target_id": "cedric-diggory",
       "type": "friend",
       "strength": 1,
-      "note": "Rywale w Turnieju Trójmagicznym, którzy postanowili dotknąć pucharu równocześnie.",
-      "source": "do weryfikacji"
+      "note": "Triwizard rivals who decided to touch the Cup at the same moment.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--cho-chang",
@@ -218,8 +218,8 @@
       "target_id": "cho-chang",
       "type": "friend",
       "strength": 1,
-      "note": "Pierwsze zauroczenie Harry'ego i jego pierwszy pocałunek.",
-      "source": "do weryfikacji"
+      "note": "Cho is Harry's first crush and his first kiss.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--dolores-umbridge",
@@ -227,8 +227,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Na szlabanach każe mu pisać piórem, które rani dłoń.",
-      "source": "do weryfikacji"
+      "note": "In detention Umbridge makes Harry write with a quill that cuts into his hand.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--bellatrix-lestrange",
@@ -236,8 +236,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "conflict",
       "strength": 2,
-      "note": "Zabiła jego ojca chrzestnego w Departamencie Tajemnic.",
-      "source": "do weryfikacji"
+      "note": "Bellatrix killed Harry's godfather in the Department of Mysteries.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--viktor-krum",
@@ -245,8 +245,8 @@
       "target_id": "viktor-krum",
       "type": "friend",
       "strength": 1,
-      "note": "Podczas turnieju pyta Harry'ego wprost, co łączy go z Hermioną.",
-      "source": "do weryfikacji"
+      "note": "During the Tournament Viktor asks Harry outright what there is between him and Hermione.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--fleur-delacour",
@@ -254,8 +254,8 @@
       "target_id": "fleur-delacour",
       "type": "friend",
       "strength": 1,
-      "note": "Nabrała do niego sympatii, gdy wyciągnął z jeziora jej młodszą siostrę.",
-      "source": "do weryfikacji"
+      "note": "Fleur warmed to Harry after he pulled her little sister out of the lake.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--dobby",
@@ -263,8 +263,8 @@
       "target_id": "dobby",
       "type": "friend",
       "strength": 2,
-      "note": "Podstępem ze skarpetką Harry wyrwał go ze służby u Malfoyów.",
-      "source": "do weryfikacji"
+      "note": "Harry used a trick with a sock to free Dobby from the Malfoys.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--fred-weasley",
@@ -272,8 +272,8 @@
       "target_id": "fred-weasley",
       "type": "friend",
       "strength": 2,
-      "note": "Razem z bratem oddał mu Mapę Huncwotów, a Harry sfinansował ich sklep.",
-      "source": "do weryfikacji"
+      "note": "Fred and his twin gave Harry the Marauder's Map, and Harry paid for their shop.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--george-weasley",
@@ -281,8 +281,8 @@
       "target_id": "george-weasley",
       "type": "friend",
       "strength": 2,
-      "note": "Grają w jednej drużynie, a na piątym roku razem dostają zakaz gry.",
-      "source": "do weryfikacji"
+      "note": "They play on the same team, and in fifth year they are banned from it together.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--molly-weasley",
@@ -290,8 +290,8 @@
       "target_id": "molly-weasley",
       "type": "friend",
       "strength": 2,
-      "note": "Co roku robi mu na święta sweter, jak własnym dzieciom.",
-      "source": "do weryfikacji"
+      "note": "Every Christmas Molly knits Harry a jumper, just as she does for her own children.",
+      "source": "to be verified"
     },
     {
       "id": "horace-slughorn--harry-potter",
@@ -299,8 +299,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 1,
-      "note": "Chwali go za świetne eliksiry, nie wiedząc o notatkach w starym podręczniku.",
-      "source": "do weryfikacji"
+      "note": "Slughorn praises Harry's brilliant potions, unaware of the notes in his old textbook.",
+      "source": "to be verified"
     },
     {
       "id": "gilderoy-lockhart--harry-potter",
@@ -308,8 +308,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 1,
-      "note": "Widzi w nim głównie okazję, żeby samemu trafić na pierwszą stronę gazety.",
-      "source": "do weryfikacji"
+      "note": "Lockhart mostly sees Harry as a chance to get himself on the front page.",
+      "source": "to be verified"
     },
     {
       "id": "sybill-trelawney--harry-potter",
@@ -317,8 +317,8 @@
       "target_id": "harry-potter",
       "type": "teacher",
       "strength": 1,
-      "note": "Niemal na każdej lekcji wróży mu rychłą śmierć.",
-      "source": "do weryfikacji"
+      "note": "In almost every lesson Trelawney predicts Harry's early death.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--peter-pettigrew",
@@ -326,8 +326,8 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 2,
-      "note": "Wydał jego rodziców, a mimo to Harry nie pozwolił go zabić.",
-      "source": "do weryfikacji"
+      "note": "Pettigrew betrayed Harry's parents, and still Harry would not let him be killed.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--lucius-malfoy",
@@ -335,8 +335,8 @@
       "target_id": "lucius-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "W Ministerstwie Magii żąda od Harry'ego oddania szklanej kuli z przepowiednią.",
-      "source": "do weryfikacji"
+      "note": "At the Ministry Lucius demands that Harry hand over the glass ball with the prophecy.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--ginny-weasley",
@@ -344,8 +344,8 @@
       "target_id": "ginny-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Brat i siostra; on pilnuje jej chłopaków, ona wyśmiewa jego miny.",
-      "source": "do weryfikacji"
+      "note": "Brother and sister: Ron keeps an eye on her boyfriends, Ginny makes fun of the faces he pulls.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--fred-weasley",
@@ -353,8 +353,8 @@
       "target_id": "fred-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Starszy brat, który w dzieciństwie zamienił mu misia w pająka.",
-      "source": "do weryfikacji"
+      "note": "The older brother who once turned little Ron's teddy bear into a spider.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--george-weasley",
@@ -362,8 +362,8 @@
       "target_id": "george-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Dokucza mu na równi z bliźniakiem, a po wojnie pracują razem w sklepie z dowcipami.",
-      "source": "do weryfikacji"
+      "note": "George teases Ron as much as his twin does, but after the war they run the joke shop together.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--molly-weasley",
@@ -371,8 +371,8 @@
       "target_id": "molly-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Syn i matka; po ucieczce latającym samochodem dostał od niej wyjca przy całej szkole.",
-      "source": "do weryfikacji"
+      "note": "Mother and son: after the flying car, Molly sent Ron a Howler in front of the whole school.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--arthur-weasley",
@@ -380,8 +380,8 @@
       "target_id": "arthur-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Rozbił ojcu zaczarowanego forda, a ten miał przez to dochodzenie w pracy.",
-      "source": "do weryfikacji"
+      "note": "Ron wrecked his father's enchanted Ford, and Arthur faced an inquiry at work because of it.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--rubeus-hagrid",
@@ -389,8 +389,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 2,
-      "note": "Pogryziony przez jego smoka, trafił do skrzydła szpitalnego.",
-      "source": "do weryfikacji"
+      "note": "Hagrid's dragon bit Ron, who ended up in the hospital wing.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--neville-longbottom",
@@ -398,8 +398,8 @@
       "target_id": "neville-longbottom",
       "type": "friend",
       "strength": 2,
-      "note": "Przez sześć lat mieszkają w jednym dormitorium.",
-      "source": "do weryfikacji"
+      "note": "They share a dormitory for six years.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--percy-weasley",
@@ -407,8 +407,8 @@
       "target_id": "percy-weasley",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Starszy brat radzi mu w liście zerwać z Harrym, a Ron drze ten list na strzępy.",
-      "source": "do weryfikacji"
+      "note": "Percy writes to tell Ron to drop Harry, and Ron tears the letter to shreds.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--draco-malfoy",
@@ -416,8 +416,8 @@
       "target_id": "draco-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "Drwiny z biedy Weasleyów działają na Rona za każdym razem.",
-      "source": "do weryfikacji"
+      "note": "Draco's jibes about the Weasleys' lack of money get to Ron every single time.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--ron-weasley",
@@ -425,8 +425,8 @@
       "target_id": "ron-weasley",
       "type": "teacher",
       "strength": 1,
-      "note": "Chętnie odbiera mu punkty, zwłaszcza gdy siedzi obok Harry'ego.",
-      "source": "do weryfikacji"
+      "note": "Snape is glad to take points from Ron, especially when he sits next to Harry.",
+      "source": "to be verified"
     },
     {
       "id": "ginny-weasley--luna-lovegood",
@@ -434,8 +434,8 @@
       "target_id": "luna-lovegood",
       "type": "friend",
       "strength": 2,
-      "note": "Są na tym samym roku i Ginny ucisza tych, którzy przezywają Lunę.",
-      "source": "do weryfikacji"
+      "note": "They are in the same year, and Ginny silences anyone who calls Luna names.",
+      "source": "to be verified"
     },
     {
       "id": "ginny-weasley--neville-longbottom",
@@ -443,8 +443,8 @@
       "target_id": "neville-longbottom",
       "type": "friend",
       "strength": 1,
-      "note": "Poszli razem na Bal Bożonarodzeniowy, a w ostatnim roku kierowali szkolnym oporem.",
-      "source": "do weryfikacji"
+      "note": "They went to the Yule Ball together, and in their last year at school they led the resistance.",
+      "source": "to be verified"
     },
     {
       "id": "ginny-weasley--lord-voldemort",
@@ -452,8 +452,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Jako jedenastolatka pisała w dzienniku, przez który przejął nad nią kontrolę.",
-      "source": "do weryfikacji"
+      "note": "At eleven, Ginny wrote in a diary through which Voldemort took control of her.",
+      "source": "to be verified"
     },
     {
       "id": "ginny-weasley--molly-weasley",
@@ -461,8 +461,8 @@
       "target_id": "molly-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Najmłodsza z rodzeństwa i jedyna córka w domu pełnym synów.",
-      "source": "do weryfikacji"
+      "note": "Ginny is the youngest child and the only daughter in a house full of sons.",
+      "source": "to be verified"
     },
     {
       "id": "ginny-weasley--fleur-delacour",
@@ -470,8 +470,8 @@
       "target_id": "fleur-delacour",
       "type": "family_conflict",
       "strength": 1,
-      "note": "Za plecami przyszłej bratowej przedrzeźnia jej maniery.",
-      "source": "do weryfikacji"
+      "note": "Ginny mimics her future sister-in-law's manners behind her back.",
+      "source": "to be verified"
     },
     {
       "id": "luna-lovegood--neville-longbottom",
@@ -479,8 +479,8 @@
       "target_id": "neville-longbottom",
       "type": "friend",
       "strength": 2,
-      "note": "Ze szkolnych odludków stali się filarami Gwardii Dumbledore'a.",
-      "source": "do weryfikacji"
+      "note": "Two school misfits who became pillars of Dumbledore's Army.",
+      "source": "to be verified"
     },
     {
       "id": "filius-flitwick--luna-lovegood",
@@ -488,8 +488,8 @@
       "target_id": "luna-lovegood",
       "type": "teacher",
       "strength": 1,
-      "note": "Uczy ją zaklęć i opiekuje się jej domem.",
-      "source": "do weryfikacji"
+      "note": "Flitwick teaches Luna Charms and is the Head of her house.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--neville-longbottom",
@@ -497,8 +497,8 @@
       "target_id": "neville-longbottom",
       "type": "teacher",
       "strength": 3,
-      "note": "Tak go przerażał, że to jego postać przybrał bogin Neville'a.",
-      "source": "do weryfikacji"
+      "note": "Snape frightened Neville so much that his Boggart took the professor's shape.",
+      "source": "to be verified"
     },
     {
       "id": "pomona-sprout--neville-longbottom",
@@ -506,8 +506,8 @@
       "target_id": "neville-longbottom",
       "type": "teacher",
       "strength": 2,
-      "note": "Na jej zielarstwie nieśmiały uczeń okazuje się jednym z najlepszych.",
-      "source": "do weryfikacji"
+      "note": "In Sprout's Herbology lessons, shy Neville turns out to be one of the best.",
+      "source": "to be verified"
     },
     {
       "id": "neville-longbottom--bellatrix-lestrange",
@@ -515,8 +515,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "conflict",
       "strength": 3,
-      "note": "Torturami odebrała zmysły jego rodzicom.",
-      "source": "do weryfikacji"
+      "note": "Bellatrix tortured Neville's parents until they lost their minds.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--rubeus-hagrid",
@@ -524,8 +524,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 3,
-      "note": "Wyprosił dla niego posadę w szkole, gdy inni uwierzyli w jego winę.",
-      "source": "do weryfikacji"
+      "note": "Dumbledore won Hagrid a post at the school when others believed he was guilty.",
+      "source": "to be verified"
     },
     {
       "id": "rubeus-hagrid--dolores-umbridge",
@@ -533,8 +533,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Wizytuje jego lekcje z gotowym wyrokiem i w końcu wyrzuca go z pracy.",
-      "source": "do weryfikacji"
+      "note": "Umbridge inspects Hagrid's lessons with her mind already made up, and finally sacks him.",
+      "source": "to be verified"
     },
     {
       "id": "rubeus-hagrid--draco-malfoy",
@@ -542,8 +542,8 @@
       "target_id": "draco-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "Skarga Draco na hipogryfa ściągnęła na Hagrida proces.",
-      "source": "do weryfikacji"
+      "note": "Draco's complaint about the Hippogriff put Hagrid's animal on trial.",
+      "source": "to be verified"
     },
     {
       "id": "rubeus-hagrid--lord-voldemort",
@@ -551,8 +551,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Jako uczeń zrzucił na niego winę za otwarcie Komnaty Tajemnic.",
-      "source": "do weryfikacji"
+      "note": "While still a student, Voldemort blamed Hagrid for opening the Chamber of Secrets.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--draco-malfoy",
@@ -560,8 +560,8 @@
       "target_id": "draco-malfoy",
       "type": "teacher",
       "strength": 2,
-      "note": "Faworyzuje go na lekcjach, a potem przysięga jego matce, że będzie go chronił.",
-      "source": "do weryfikacji"
+      "note": "Snape favours Draco in class, and later swears to his mother that he will protect him.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--lucius-malfoy",
@@ -569,8 +569,8 @@
       "target_id": "lucius-malfoy",
       "type": "family",
       "strength": 2,
-      "note": "Syn powtarza poglądy ojca i straszy nim każdego, kto mu podpadnie.",
-      "source": "do weryfikacji"
+      "note": "Draco repeats his father's opinions and threatens everyone who crosses him with Lucius.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--draco-malfoy",
@@ -578,8 +578,8 @@
       "target_id": "draco-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "Draco ma go zabić, ale na wieży opuszcza różdżkę.",
-      "source": "do weryfikacji"
+      "note": "Draco has been ordered to kill Dumbledore, but on the tower he lowers his wand.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--lord-voldemort",
@@ -587,8 +587,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Dostał od niego zadanie, które miało skończyć się porażką i karą dla rodziny.",
-      "source": "do weryfikacji"
+      "note": "Voldemort gave Draco a task meant to end in failure and punish his family.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--severus-snape",
@@ -596,8 +596,8 @@
       "target_id": "severus-snape",
       "type": "friend",
       "strength": 3,
-      "note": "Ufa mu wbrew wszystkim i nikomu nie zdradza powodu.",
-      "source": "do weryfikacji"
+      "note": "Dumbledore trusts Snape against everyone's advice and tells no one why.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--minerva-mcgonagall",
@@ -605,8 +605,8 @@
       "target_id": "minerva-mcgonagall",
       "type": "friend",
       "strength": 3,
-      "note": "Jego zastępczyni, która po jego śmierci tymczasowo przejmuje szkołę.",
-      "source": "do weryfikacji"
+      "note": "McGonagall is Dumbledore's deputy, and after his death she takes charge of the school for a time.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--lord-voldemort",
@@ -614,8 +614,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Kiedyś przyniósł mu do sierocińca wiadomość o szkole, później był jedynym, którego tamten się bał.",
-      "source": "do weryfikacji"
+      "note": "Dumbledore once brought him news of Hogwarts at the orphanage; later he was the only one Voldemort feared.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--horace-slughorn",
@@ -623,8 +623,8 @@
       "target_id": "horace-slughorn",
       "type": "friend",
       "strength": 2,
-      "note": "Dawny kolega z pracy, którego namówił do powrotu z emerytury.",
-      "source": "do weryfikacji"
+      "note": "Slughorn is an old colleague whom Dumbledore talked into coming out of retirement.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--dolores-umbridge",
@@ -632,8 +632,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Zajęła jego gabinet dyrektora, ale drzwi się przed nią nie otworzyły.",
-      "source": "do weryfikacji"
+      "note": "Umbridge took over as Head, but the door to Dumbledore's office would not open for her.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--sirius-black",
@@ -641,8 +641,8 @@
       "target_id": "sirius-black",
       "type": "conflict",
       "strength": 3,
-      "note": "Nienawiść ze szkolnych lat przetrwała nawet wspólną służbę w Zakonie.",
-      "source": "do weryfikacji"
+      "note": "A hatred from their schooldays that survived even serving in the Order together.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--remus-lupin",
@@ -650,8 +650,8 @@
       "target_id": "remus-lupin",
       "type": "conflict",
       "strength": 2,
-      "note": "Na koniec roku zdradza uczniom, że Lupin jest wilkołakiem.",
-      "source": "do weryfikacji"
+      "note": "At the end of the year Snape lets the students know that Lupin is a werewolf.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--lord-voldemort",
@@ -659,8 +659,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Udaje jego wiernego sługę, a naprawdę szpieguje dla drugiej strony.",
-      "source": "do weryfikacji"
+      "note": "Snape plays the loyal servant while spying on Voldemort for the other side.",
+      "source": "to be verified"
     },
     {
       "id": "severus-snape--bellatrix-lestrange",
@@ -668,8 +668,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "conflict",
       "strength": 1,
-      "note": "Podejrzewa go o podwójną grę i wypytuje o każdą dawną decyzję.",
-      "source": "do weryfikacji"
+      "note": "Bellatrix suspects Snape of playing a double game and questions every decision he has made.",
+      "source": "to be verified"
     },
     {
       "id": "minerva-mcgonagall--dolores-umbridge",
@@ -677,8 +677,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 3,
-      "note": "Na wizytacji swojej lekcji odpowiada jej tak uprzejmie, że aż lodowato.",
-      "source": "do weryfikacji"
+      "note": "When Umbridge inspects her lesson, McGonagall answers so politely that the room turns icy.",
+      "source": "to be verified"
     },
     {
       "id": "sybill-trelawney--dolores-umbridge",
@@ -686,8 +686,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Zwolniona przez nią na oczach szkoły, zostaje w zamku tylko dzięki dyrektorowi.",
-      "source": "do weryfikacji"
+      "note": "Umbridge sacks Trelawney in front of the school; only the Headmaster keeps her in the castle.",
+      "source": "to be verified"
     },
     {
       "id": "sirius-black--remus-lupin",
@@ -695,8 +695,8 @@
       "target_id": "remus-lupin",
       "type": "friend",
       "strength": 3,
-      "note": "Jeden z tych, którzy zostali animagami, żeby nie był sam podczas pełni.",
-      "source": "do weryfikacji"
+      "note": "Sirius became an Animagus with their friends so that Lupin would not be alone at full moon.",
+      "source": "to be verified"
     },
     {
       "id": "sirius-black--peter-pettigrew",
@@ -704,8 +704,8 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 3,
-      "note": "Dwanaście lat siedział w Azkabanie za jego zbrodnię.",
-      "source": "do weryfikacji"
+      "note": "Sirius spent twelve years in Azkaban for Pettigrew's crime.",
+      "source": "to be verified"
     },
     {
       "id": "sirius-black--bellatrix-lestrange",
@@ -713,8 +713,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "family_conflict",
       "strength": 3,
-      "note": "Kuzynka, z którą pojedynek kończy się dla niego śmiercią.",
-      "source": "do weryfikacji"
+      "note": "Cousins whose last duel ends in Sirius's death.",
+      "source": "to be verified"
     },
     {
       "id": "sirius-black--molly-weasley",
@@ -722,8 +722,8 @@
       "target_id": "molly-weasley",
       "type": "conflict",
       "strength": 1,
-      "note": "Spierają się o to, ile wolno powiedzieć piętnastoletniemu Harry'emu.",
-      "source": "do weryfikacji"
+      "note": "They argue about how much fifteen-year-old Harry should be told.",
+      "source": "to be verified"
     },
     {
       "id": "remus-lupin--nymphadora-tonks",
@@ -731,8 +731,8 @@
       "target_id": "nymphadora-tonks",
       "type": "family",
       "strength": 3,
-      "note": "Długo ją odpychał, bo bał się swojej choroby, w końcu wzięli ślub.",
-      "source": "do weryfikacji"
+      "note": "Lupin long pushed Tonks away, afraid of his condition, but in the end they married.",
+      "source": "to be verified"
     },
     {
       "id": "remus-lupin--peter-pettigrew",
@@ -740,8 +740,8 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 2,
-      "note": "Dawny przyjaciel, którego przez lata miał za zmarłego bohatera.",
-      "source": "do weryfikacji"
+      "note": "An old friend whom Lupin for years believed to be a dead hero.",
+      "source": "to be verified"
     },
     {
       "id": "nymphadora-tonks--bellatrix-lestrange",
@@ -749,8 +749,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Ciotka uważa jej istnienie za plamę na rodzinie.",
-      "source": "do weryfikacji"
+      "note": "Bellatrix considers her niece Tonks a stain on the family.",
+      "source": "to be verified"
     },
     {
       "id": "cedric-diggory--cho-chang",
@@ -758,8 +758,8 @@
       "target_id": "cho-chang",
       "type": "friend",
       "strength": 3,
-      "note": "Byli parą na Balu Bożonarodzeniowym; po jego śmierci długo go opłakuje.",
-      "source": "do weryfikacji"
+      "note": "They went to the Yule Ball as a couple; after Cedric's death Cho mourned him for a long time.",
+      "source": "to be verified"
     },
     {
       "id": "pomona-sprout--cedric-diggory",
@@ -767,8 +767,8 @@
       "target_id": "cedric-diggory",
       "type": "teacher",
       "strength": 1,
-      "note": "Opiekunka domu, który wreszcie doczekał się swojego reprezentanta w turnieju.",
-      "source": "do weryfikacji"
+      "note": "Sprout is Head of the house that finally had a champion of its own in Cedric.",
+      "source": "to be verified"
     },
     {
       "id": "fred-weasley--george-weasley",
@@ -776,8 +776,8 @@
       "target_id": "george-weasley",
       "type": "family",
       "strength": 3,
-      "note": "Bliźniacy, wspólnicy i współautorzy niemal każdego żartu w szkole.",
-      "source": "do weryfikacji"
+      "note": "Twins, business partners and co-authors of nearly every prank in the school.",
+      "source": "to be verified"
     },
     {
       "id": "fred-weasley--percy-weasley",
@@ -785,8 +785,8 @@
       "target_id": "percy-weasley",
       "type": "family_conflict",
       "strength": 1,
-      "note": "Kpi z odznaki prefekta starszego brata, ale przed samą bitwą pierwszy podaje mu rękę.",
-      "source": "do weryfikacji"
+      "note": "Fred mocks his older brother's prefect badge, yet is the first to shake his hand before the battle.",
+      "source": "to be verified"
     },
     {
       "id": "george-weasley--percy-weasley",
@@ -794,8 +794,8 @@
       "target_id": "percy-weasley",
       "type": "family_conflict",
       "strength": 1,
-      "note": "Nadętego brata i jego raporty o kociołkach traktuje jako stałe źródło żartów.",
-      "source": "do weryfikacji"
+      "note": "For George, pompous Percy and his cauldron reports are a constant source of jokes.",
+      "source": "to be verified"
     },
     {
       "id": "fred-weasley--dolores-umbridge",
@@ -803,8 +803,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Jego pożegnaniem ze szkołą są fajerwerki i ucieczka na miotle sprzed jej nosa.",
-      "source": "do weryfikacji"
+      "note": "Fred says goodbye to school with fireworks and a broomstick escape from under Umbridge's nose.",
+      "source": "to be verified"
     },
     {
       "id": "george-weasley--dolores-umbridge",
@@ -812,8 +812,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Zostawia jej na korytarzu bagno, z którym długo nie może sobie poradzić.",
-      "source": "do weryfikacji"
+      "note": "George leaves Umbridge a swamp in a corridor that she cannot get rid of for weeks.",
+      "source": "to be verified"
     },
     {
       "id": "molly-weasley--arthur-weasley",
@@ -821,8 +821,8 @@
       "target_id": "arthur-weasley",
       "type": "family",
       "strength": 3,
-      "note": "Małżeństwo z siódemką dzieci i domem, który trzyma się dzięki magii.",
-      "source": "do weryfikacji"
+      "note": "A married couple with seven children and a house held up by magic.",
+      "source": "to be verified"
     },
     {
       "id": "molly-weasley--bellatrix-lestrange",
@@ -830,8 +830,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "conflict",
       "strength": 3,
-      "note": "W bitwie o Hogwart staje między nią a swoją córką i wygrywa pojedynek.",
-      "source": "do weryfikacji"
+      "note": "In the Battle of Hogwarts Molly steps between Bellatrix and her daughter, and wins the duel.",
+      "source": "to be verified"
     },
     {
       "id": "molly-weasley--fleur-delacour",
@@ -839,8 +839,8 @@
       "target_id": "fleur-delacour",
       "type": "family_conflict",
       "strength": 1,
-      "note": "Narzeczoną najstarszego syna polubiła dopiero przy jego szpitalnym łóżku.",
-      "source": "do weryfikacji"
+      "note": "Molly only warmed to her eldest son's fiancée at his hospital bedside.",
+      "source": "to be verified"
     },
     {
       "id": "arthur-weasley--lucius-malfoy",
@@ -848,8 +848,8 @@
       "target_id": "lucius-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "Pobili się w księgarni na oczach własnych dzieci.",
-      "source": "do weryfikacji"
+      "note": "They came to blows in a bookshop in front of their own children.",
+      "source": "to be verified"
     },
     {
       "id": "arthur-weasley--percy-weasley",
@@ -857,8 +857,8 @@
       "target_id": "percy-weasley",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Syn wybrał karierę w Ministerstwie i na długo zerwał z rodziną.",
-      "source": "do weryfikacji"
+      "note": "Percy chose a career at the Ministry and broke with his father and family for a long time.",
+      "source": "to be verified"
     },
     {
       "id": "lord-voldemort--bellatrix-lestrange",
@@ -866,8 +866,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "teacher",
       "strength": 3,
-      "note": "Uczył ją czarnej magii, a ona jest mu oddana aż do obsesji.",
-      "source": "do weryfikacji"
+      "note": "Voldemort taught Bellatrix the Dark Arts, and she is devoted to him to the point of obsession.",
+      "source": "to be verified"
     },
     {
       "id": "lord-voldemort--lucius-malfoy",
@@ -875,8 +875,8 @@
       "target_id": "lucius-malfoy",
       "type": "conflict",
       "strength": 2,
-      "note": "Po nieudanej misji zabiera mu różdżkę i zajmuje jego dom.",
-      "source": "do weryfikacji"
+      "note": "After the failed mission Voldemort takes Lucius's wand and moves into his house.",
+      "source": "to be verified"
     },
     {
       "id": "horace-slughorn--lord-voldemort",
@@ -884,8 +884,8 @@
       "target_id": "lord-voldemort",
       "type": "teacher",
       "strength": 2,
-      "note": "Odpowiedział zdolnemu uczniowi na pytanie o horkruksy i wstydził się tego przez lata.",
-      "source": "do weryfikacji"
+      "note": "Slughorn answered a gifted student's question about Horcruxes and was ashamed of it for years.",
+      "source": "to be verified"
     },
     {
       "id": "dobby--lucius-malfoy",
@@ -893,8 +893,8 @@
       "target_id": "lucius-malfoy",
       "type": "conflict",
       "strength": 3,
-      "note": "Dawny pan traktował go tak źle, że wolność przyjął jak największy skarb.",
-      "source": "do weryfikacji"
+      "note": "Lucius treated Dobby so badly that the elf welcomed freedom as the greatest treasure.",
+      "source": "to be verified"
     },
     {
       "id": "dobby--bellatrix-lestrange",
@@ -902,8 +902,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "conflict",
       "strength": 2,
-      "note": "Rzucony przez nią nóż trafia go w chwili, gdy ratuje więźniów.",
-      "source": "do weryfikacji"
+      "note": "The knife Bellatrix throws hits Dobby just as he is rescuing the prisoners.",
+      "source": "to be verified"
     },
     {
       "id": "viktor-krum--fleur-delacour",
@@ -911,8 +911,8 @@
       "target_id": "fleur-delacour",
       "type": "conflict",
       "strength": 1,
-      "note": "Reprezentują dwie rywalizujące szkoły w tym samym turnieju.",
-      "source": "do weryfikacji"
+      "note": "They represent two rival schools in the same tournament.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--james-potter",
@@ -920,8 +920,8 @@
       "target_id": "james-potter",
       "type": "family",
       "strength": 3,
-      "note": "Po ojcu ma rozczochrane włosy, pelerynę niewidkę i patronusa w kształcie jelenia.",
-      "source": "do weryfikacji"
+      "note": "From James, Harry has his untidy hair, an Invisibility Cloak and a stag-shaped Patronus.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--lily-potter",
@@ -929,8 +929,8 @@
       "target_id": "lily-potter",
       "type": "family",
       "strength": 3,
-      "note": "Jej ofiara ochroniła go w kołysce i od tego zaczyna się cała historia.",
-      "source": "do weryfikacji"
+      "note": "Lily's sacrifice saved Harry in his cot, and that is where the whole story begins.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--vernon-dursley",
@@ -938,8 +938,8 @@
       "target_id": "vernon-dursley",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Zabija gwoździami skrzynkę na listy, byle siostrzeniec żony nie dowiedział się o Hogwarcie.",
-      "source": "do weryfikacji"
+      "note": "Vernon nails up the letter box so that Harry will not find out about Hogwarts.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--petunia-dursley",
@@ -947,8 +947,8 @@
       "target_id": "petunia-dursley",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Siostra jego matki, która przez dziesięć lat trzyma go w komórce pod schodami.",
-      "source": "do weryfikacji"
+      "note": "Petunia is Harry's aunt, who keeps him in the cupboard under the stairs for ten years.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--dudley-dursley",
@@ -956,8 +956,8 @@
       "target_id": "dudley-dursley",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Z bicia kuzyna zrobił sobie sport, ale przy pożegnaniu niezdarnie podaje mu rękę.",
-      "source": "do weryfikacji"
+      "note": "Dudley made a sport of hitting Harry, but when they part he awkwardly offers his hand.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--marge-dursley",
@@ -965,8 +965,8 @@
       "target_id": "marge-dursley",
       "type": "family_conflict",
       "strength": 1,
-      "note": "Obraża jego rodziców przy kolacji i kończy pod sufitem, nadmuchana jak balon.",
-      "source": "do weryfikacji"
+      "note": "Marge insults Harry's parents over dinner and ends up on the ceiling, blown up like a balloon.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--alastor-moody",
@@ -974,8 +974,8 @@
       "target_id": "alastor-moody",
       "type": "friend",
       "strength": 2,
-      "note": "Przyjeżdża po niego na Privet Drive z całą eskortą i poucza, gdzie nie nosić różdżki.",
-      "source": "do weryfikacji"
+      "note": "Moody comes to Privet Drive for Harry with a full escort and tells him where not to keep a wand.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--cornelius-fudge",
@@ -983,8 +983,8 @@
       "target_id": "cornelius-fudge",
       "type": "conflict",
       "strength": 2,
-      "note": "Najpierw mu pobłaża, a potem robi z niego w gazetach kłamcę.",
-      "source": "do weryfikacji"
+      "note": "At first Fudge indulges Harry, then he has the papers paint him as a liar.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--kreacher",
@@ -992,8 +992,8 @@
       "target_id": "kreacher",
       "type": "friend",
       "strength": 1,
-      "note": "Zaczyna się od pogardy, a zmienia wszystko podarowany medalion.",
-      "source": "do weryfikacji"
+      "note": "It starts with contempt, and everything changes when Harry gives Kreacher a locket.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--hedwig",
@@ -1001,8 +1001,8 @@
       "target_id": "hedwig",
       "type": "friend",
       "strength": 2,
-      "note": "Prezent na jedenaste urodziny i jedyne towarzystwo podczas wakacji u Dursleyów.",
-      "source": "do weryfikacji"
+      "note": "An eleventh-birthday present and Harry's only company during summers with the Dursleys.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--rita-skeeter",
@@ -1010,8 +1010,8 @@
       "target_id": "rita-skeeter",
       "type": "conflict",
       "strength": 2,
-      "note": "Z kilku jego zdań potrafi zrobić łzawy artykuł na pierwszą stronę.",
-      "source": "do weryfikacji"
+      "note": "Skeeter can turn a few of Harry's sentences into a tearful front-page story.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--oliver-wood",
@@ -1019,8 +1019,8 @@
       "target_id": "oliver-wood",
       "type": "friend",
       "strength": 1,
-      "note": "Kapitan, który budzi go o świcie, żeby omówić taktykę na tablicy.",
-      "source": "do weryfikacji"
+      "note": "The captain who wakes Harry at dawn to go over tactics on a board.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--rufus-scrimgeour",
@@ -1028,8 +1028,8 @@
       "target_id": "rufus-scrimgeour",
       "type": "conflict",
       "strength": 1,
-      "note": "Chce, żeby chłopak pokazywał się w Ministerstwie dla podniesienia nastrojów.",
-      "source": "do weryfikacji"
+      "note": "Scrimgeour wants Harry to be seen at the Ministry to lift people's spirits.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--griphook",
@@ -1037,8 +1037,8 @@
       "target_id": "griphook",
       "type": "conflict",
       "strength": 1,
-      "note": "Pomaga włamać się do banku, po czym ucieka z mieczem.",
-      "source": "do weryfikacji"
+      "note": "Griphook helps Harry break into the bank, then runs off with the sword.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--buckbeak",
@@ -1046,8 +1046,8 @@
       "target_id": "buckbeak",
       "type": "friend",
       "strength": 1,
-      "note": "Wystarczy ukłon i już lecą nad jeziorem.",
-      "source": "do weryfikacji"
+      "note": "One bow from Harry is enough, and soon they are flying over the lake.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--quirinus-quirrell",
@@ -1055,8 +1055,8 @@
       "target_id": "quirinus-quirrell",
       "type": "conflict",
       "strength": 2,
-      "note": "Jąkający się nauczyciel, który pod turbanem ukrywa jego największego wroga.",
-      "source": "do weryfikacji"
+      "note": "A stammering teacher who hides Harry's greatest enemy under his turban.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--garrick-ollivander",
@@ -1064,8 +1064,8 @@
       "target_id": "garrick-ollivander",
       "type": "friend",
       "strength": 1,
-      "note": "Pamięta każdą sprzedaną różdżkę, a tę wręcza mu z wyraźnym niepokojem.",
-      "source": "do weryfikacji"
+      "note": "Ollivander remembers every wand he has sold, and he hands Harry this one with clear unease.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--moaning-myrtle",
@@ -1073,8 +1073,8 @@
       "target_id": "moaning-myrtle",
       "type": "friend",
       "strength": 1,
-      "note": "Podpowiada mu w łazience prefektów, co zrobić ze złotym jajem.",
-      "source": "do weryfikacji"
+      "note": "In the prefects' bathroom Myrtle tells Harry what to do with the golden egg.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--dean-thomas",
@@ -1082,8 +1082,8 @@
       "target_id": "dean-thomas",
       "type": "friend",
       "strength": 1,
-      "note": "Współlokator, z którym przez pewien czas łączy go niezręczny temat Ginny.",
-      "source": "do weryfikacji"
+      "note": "Dormitory mates with one awkward subject between them for a while: Ginny.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--seamus-finnigan",
@@ -1091,8 +1091,8 @@
       "target_id": "seamus-finnigan",
       "type": "friend",
       "strength": 1,
-      "note": "Uwierzył gazetom i pokłócił się z nim, ale potem uczciwie przeprosił.",
-      "source": "do weryfikacji"
+      "note": "Seamus believed the papers and fell out with Harry, but later gave him an honest apology.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--colin-creevey",
@@ -1100,8 +1100,8 @@
       "target_id": "colin-creevey",
       "type": "friend",
       "strength": 1,
-      "note": "Biega za nim z aparatem i prosi o autograf na każdym zdjęciu.",
-      "source": "do weryfikacji"
+      "note": "Colin runs after Harry with a camera and wants an autograph on every photo.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--fawkes",
@@ -1109,8 +1109,8 @@
       "target_id": "fawkes",
       "type": "friend",
       "strength": 2,
-      "note": "Jego łzy leczą ranę po kle bazyliszka.",
-      "source": "do weryfikacji"
+      "note": "Fawkes's tears heal the wound that the Basilisk's fang left in Harry's arm.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--bathilda-bagshot",
@@ -1118,8 +1118,8 @@
       "target_id": "bathilda-bagshot",
       "type": "conflict",
       "strength": 1,
-      "note": "W Dolinie Godryka czeka na niego ktoś, kto tylko wygląda jak ona.",
-      "source": "do weryfikacji"
+      "note": "In Godric's Hollow someone is waiting for Harry who only looks like Bathilda.",
+      "source": "to be verified"
     },
     {
       "id": "harry-potter--stan-shunpike",
@@ -1127,8 +1127,8 @@
       "target_id": "stan-shunpike",
       "type": "friend",
       "strength": 1,
-      "note": "Zabiera go z ulicy w środku nocy, a Harry przedstawia mu się jako Neville.",
-      "source": "do weryfikacji"
+      "note": "Stan picks Harry up off the street at night, and Harry says his name is Neville.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--crookshanks",
@@ -1136,8 +1136,8 @@
       "target_id": "crookshanks",
       "type": "friend",
       "strength": 3,
-      "note": "Kupiła go, bo nikt inny nie chciał rudego kota ze spłaszczonym pyskiem.",
-      "source": "do weryfikacji"
+      "note": "Hermione bought him because no one else wanted a ginger cat with a squashed face.",
+      "source": "to be verified"
     },
     {
       "id": "hermione-granger--rita-skeeter",
@@ -1145,8 +1145,8 @@
       "target_id": "rita-skeeter",
       "type": "conflict",
       "strength": 2,
-      "note": "Zamyka ją w słoiku, gdy odkrywa, że dziennikarka zmienia się w żuka.",
-      "source": "do weryfikacji"
+      "note": "Hermione shuts Skeeter in a jar after finding out that she can turn into a beetle.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--crookshanks",
@@ -1154,8 +1154,8 @@
       "target_id": "crookshanks",
       "type": "conflict",
       "strength": 1,
-      "note": "Przez cały trzeci rok oskarża kota o pożarcie szczura.",
-      "source": "do weryfikacji"
+      "note": "Ron spends all of third year accusing the cat of eating his rat.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--bill-weasley",
@@ -1163,8 +1163,8 @@
       "target_id": "bill-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Najstarszy brat, który daje mu schronienie, gdy Ron zostawia przyjaciół w lesie.",
-      "source": "do weryfikacji"
+      "note": "The eldest brother, who takes Ron in when he leaves his friends in the forest.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--charlie-weasley",
@@ -1172,8 +1172,8 @@
       "target_id": "charlie-weasley",
       "type": "family",
       "strength": 1,
-      "note": "Drugi w kolejności brat, po którym Ron odziedziczył pierwszą różdżkę.",
-      "source": "do weryfikacji"
+      "note": "The second eldest brother, whose old wand was Ron's first.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--lavender-brown",
@@ -1181,8 +1181,8 @@
       "target_id": "lavender-brown",
       "type": "friend",
       "strength": 2,
-      "note": "Przez kilka miesięcy nie sposób ich rozdzielić, a później nie sposób z nią zerwać.",
-      "source": "do weryfikacji"
+      "note": "For a few months they are inseparable, and then Ron cannot find a way to break up with her.",
+      "source": "to be verified"
     },
     {
       "id": "ron-weasley--cormac-mclaggen",
@@ -1190,8 +1190,8 @@
       "target_id": "cormac-mclaggen",
       "type": "conflict",
       "strength": 1,
-      "note": "Rywal do pozycji obrońcy, któremu na eliminacjach dziwnie zadrżała miotła.",
-      "source": "do weryfikacji"
+      "note": "They compete for the position of Keeper, until Cormac's broom gives an odd swerve at the trials.",
+      "source": "to be verified"
     },
     {
       "id": "alastor-moody--nymphadora-tonks",
@@ -1199,8 +1199,8 @@
       "target_id": "nymphadora-tonks",
       "type": "teacher",
       "strength": 2,
-      "note": "Pod jego okiem uczyła się na aurorkę i to ona najbardziej opłakuje jego śmierć.",
-      "source": "do weryfikacji"
+      "note": "Tonks trained as an Auror under Moody, and she takes his death especially hard.",
+      "source": "to be verified"
     },
     {
       "id": "alastor-moody--igor-karkaroff",
@@ -1208,8 +1208,8 @@
       "target_id": "igor-karkaroff",
       "type": "conflict",
       "strength": 2,
-      "note": "Pół roku tropił go po ucieczce i dobrze pamięta, komu założył kajdany.",
-      "source": "do weryfikacji"
+      "note": "Moody spent six months hunting Karkaroff down, and he remembers whom he put in chains.",
+      "source": "to be verified"
     },
     {
       "id": "alastor-moody--mundungus-fletcher",
@@ -1217,8 +1217,8 @@
       "target_id": "mundungus-fletcher",
       "type": "conflict",
       "strength": 2,
-      "note": "Pilnuje go podczas przeprowadzki Harry'ego, a ten znika w najgorszej chwili.",
-      "source": "do weryfikacji"
+      "note": "Moody keeps an eye on Mundungus while Harry is moved, but he vanishes at the worst moment.",
+      "source": "to be verified"
     },
     {
       "id": "alastor-moody--kingsley-shacklebolt",
@@ -1226,8 +1226,8 @@
       "target_id": "kingsley-shacklebolt",
       "type": "friend",
       "strength": 2,
-      "note": "Dwaj aurorzy, którym dawna praca przydaje się w Zakonie Feniksa.",
-      "source": "do weryfikacji"
+      "note": "Two Aurors whose old job comes in useful in the Order of the Phoenix.",
+      "source": "to be verified"
     },
     {
       "id": "vernon-dursley--petunia-dursley",
@@ -1235,8 +1235,8 @@
       "target_id": "petunia-dursley",
       "type": "family",
       "strength": 3,
-      "note": "Małżeństwo, dla którego największą tragedią byłyby plotki sąsiadów.",
-      "source": "do weryfikacji"
+      "note": "A couple for whom gossip among the neighbours would be the greatest tragedy.",
+      "source": "to be verified"
     },
     {
       "id": "vernon-dursley--dudley-dursley",
@@ -1244,8 +1244,8 @@
       "target_id": "dudley-dursley",
       "type": "family",
       "strength": 3,
-      "note": "Dumny ojciec, który w każdym wybryku syna widzi charakter.",
-      "source": "do weryfikacji"
+      "note": "Vernon is a proud father who sees strength of character in everything Dudley breaks.",
+      "source": "to be verified"
     },
     {
       "id": "vernon-dursley--marge-dursley",
@@ -1253,8 +1253,8 @@
       "target_id": "marge-dursley",
       "type": "family",
       "strength": 2,
-      "note": "Siostra przywozi mu w odwiedziny buldoga i zdanie na każdy temat.",
-      "source": "do weryfikacji"
+      "note": "Marge visits her brother with a bulldog and an opinion on everything.",
+      "source": "to be verified"
     },
     {
       "id": "vernon-dursley--rubeus-hagrid",
@@ -1262,8 +1262,8 @@
       "target_id": "rubeus-hagrid",
       "type": "conflict",
       "strength": 1,
-      "note": "Strzelba, którą próbował go odstraszyć, skończyła zawiązana w supeł.",
-      "source": "do weryfikacji"
+      "note": "Vernon tried to scare Hagrid off with a rifle, which ended up tied in a knot.",
+      "source": "to be verified"
     },
     {
       "id": "petunia-dursley--dudley-dursley",
@@ -1271,8 +1271,8 @@
       "target_id": "dudley-dursley",
       "type": "family",
       "strength": 3,
-      "note": "Rozpieszcza go tak, że dieta syna staje się dietą całego domu.",
-      "source": "do weryfikacji"
+      "note": "Petunia spoils Dudley so much that his diet becomes the diet of the whole house.",
+      "source": "to be verified"
     },
     {
       "id": "petunia-dursley--lily-potter",
@@ -1280,8 +1280,8 @@
       "target_id": "lily-potter",
       "type": "family_conflict",
       "strength": 3,
-      "note": "Nazwała siostrę dziwadłem, choć sama prosiła w liście o miejsce w Hogwarcie.",
-      "source": "do weryfikacji"
+      "note": "Petunia called her sister a freak, though she had once written to ask for a place at Hogwarts too.",
+      "source": "to be verified"
     },
     {
       "id": "dudley-dursley--rubeus-hagrid",
@@ -1289,8 +1289,8 @@
       "target_id": "rubeus-hagrid",
       "type": "conflict",
       "strength": 1,
-      "note": "Zjadł cudzy tort i dorobił się świńskiego ogonka.",
-      "source": "do weryfikacji"
+      "note": "Dudley ate someone else's cake, and Hagrid gave him a pig's tail.",
+      "source": "to be verified"
     },
     {
       "id": "cornelius-fudge--albus-dumbledore",
@@ -1298,8 +1298,8 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 3,
-      "note": "Kiedyś codziennie prosił go o radę, potem uznał, że chce mu odebrać stanowisko.",
-      "source": "do weryfikacji"
+      "note": "Fudge once asked Dumbledore for advice every day, then decided he was after his job.",
+      "source": "to be verified"
     },
     {
       "id": "cornelius-fudge--dolores-umbridge",
@@ -1307,8 +1307,8 @@
       "target_id": "dolores-umbridge",
       "type": "friend",
       "strength": 2,
-      "note": "Wysyła swoją podsekretarz do Hogwartu, żeby miała oko na dyrektora.",
-      "source": "do weryfikacji"
+      "note": "Fudge sends his undersecretary to Hogwarts to keep an eye on the Headmaster.",
+      "source": "to be verified"
     },
     {
       "id": "cornelius-fudge--rufus-scrimgeour",
@@ -1316,8 +1316,8 @@
       "target_id": "rufus-scrimgeour",
       "type": "friend",
       "strength": 1,
-      "note": "Oddaje mu gabinet i zostaje przy nim jako doradca.",
-      "source": "do weryfikacji"
+      "note": "Fudge hands over his office to Scrimgeour and stays on as an adviser.",
+      "source": "to be verified"
     },
     {
       "id": "cornelius-fudge--lucius-malfoy",
@@ -1325,8 +1325,8 @@
       "target_id": "lucius-malfoy",
       "type": "friend",
       "strength": 2,
-      "note": "Hojne datki sprawiają, że minister chętnie słucha jego opinii.",
-      "source": "do weryfikacji"
+      "note": "Thanks to Lucius's generous donations, Fudge is happy to listen to his opinions.",
+      "source": "to be verified"
     },
     {
       "id": "kreacher--sirius-black",
@@ -1334,8 +1334,8 @@
       "target_id": "sirius-black",
       "type": "conflict",
       "strength": 3,
-      "note": "Pan, który nim gardzi, i sługa, który mamrocze o tym na głos.",
-      "source": "do weryfikacji"
+      "note": "Sirius despises Kreacher, and Kreacher mutters about Sirius out loud.",
+      "source": "to be verified"
     },
     {
       "id": "kreacher--bellatrix-lestrange",
@@ -1343,8 +1343,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "friend",
       "strength": 2,
-      "note": "W jej rękach wciąż widzi godną panią z rodu Blacków.",
-      "source": "do weryfikacji"
+      "note": "Kreacher still sees Bellatrix as a worthy lady of the House of Black.",
+      "source": "to be verified"
     },
     {
       "id": "kreacher--dobby",
@@ -1352,8 +1352,8 @@
       "target_id": "dobby",
       "type": "conflict",
       "strength": 1,
-      "note": "Obaj śledzą Draco, a przy okazji okładają się pięściami.",
-      "source": "do weryfikacji"
+      "note": "They tail Draco together and trade punches along the way.",
+      "source": "to be verified"
     },
     {
       "id": "kreacher--mundungus-fletcher",
@@ -1361,8 +1361,8 @@
       "target_id": "mundungus-fletcher",
       "type": "conflict",
       "strength": 2,
-      "note": "Dopada go i sprowadza za kradzież rodowych pamiątek, uzbrojony w rondel.",
-      "source": "do weryfikacji"
+      "note": "Kreacher hunts Mundungus down for stealing family heirlooms, armed with a saucepan.",
+      "source": "to be verified"
     },
     {
       "id": "bill-weasley--fleur-delacour",
@@ -1370,8 +1370,8 @@
       "target_id": "fleur-delacour",
       "type": "family",
       "strength": 3,
-      "note": "Poznali się przez turniej i bank, a ślub biorą w ogrodzie Nory.",
-      "source": "do weryfikacji"
+      "note": "They met through the Tournament and the bank, and marry in the garden of the Burrow.",
+      "source": "to be verified"
     },
     {
       "id": "bill-weasley--molly-weasley",
@@ -1379,8 +1379,8 @@
       "target_id": "molly-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Matka od lat próbuje obciąć mu włosy przed każdą uroczystością.",
-      "source": "do weryfikacji"
+      "note": "Molly has been trying for years to cut Bill's hair before every family occasion.",
+      "source": "to be verified"
     },
     {
       "id": "bill-weasley--arthur-weasley",
@@ -1388,8 +1388,8 @@
       "target_id": "arthur-weasley",
       "type": "family",
       "strength": 1,
-      "note": "Najstarszy syn, który wybrał grobowce i skarbce zamiast biurka w Ministerstwie.",
-      "source": "do weryfikacji"
+      "note": "The eldest son, who chose tombs and vaults over a desk at the Ministry like his father's.",
+      "source": "to be verified"
     },
     {
       "id": "bill-weasley--charlie-weasley",
@@ -1397,8 +1397,8 @@
       "target_id": "charlie-weasley",
       "type": "family",
       "strength": 2,
-      "note": "Przed finałem mistrzostw urządzają w ogrodzie pojedynek na latające stoły.",
-      "source": "do weryfikacji"
+      "note": "Before the World Cup final they hold a duel with flying tables in the garden.",
+      "source": "to be verified"
     },
     {
       "id": "bill-weasley--fenrir-greyback",
@@ -1406,8 +1406,8 @@
       "target_id": "fenrir-greyback",
       "type": "conflict",
       "strength": 3,
-      "note": "Po jego ataku zostają mu blizny i upodobanie do krwistych steków.",
-      "source": "do weryfikacji"
+      "note": "Greyback's attack leaves Bill with scars and a taste for rare steaks.",
+      "source": "to be verified"
     },
     {
       "id": "charlie-weasley--molly-weasley",
@@ -1415,8 +1415,8 @@
       "target_id": "molly-weasley",
       "type": "family",
       "strength": 1,
-      "note": "Mieszka w Rumunii ze smokami, więc matka martwi się o niego na odległość.",
-      "source": "do weryfikacji"
+      "note": "Charlie lives in Romania with dragons, so his mother worries about him from afar.",
+      "source": "to be verified"
     },
     {
       "id": "charlie-weasley--rubeus-hagrid",
@@ -1424,8 +1424,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 2,
-      "note": "Zabiera od niego smoka, zanim ten spali chatę do reszty.",
-      "source": "do weryfikacji"
+      "note": "Charlie takes Hagrid's dragon away before it burns down what is left of the hut.",
+      "source": "to be verified"
     },
     {
       "id": "bartemius-crouch-sr--winky",
@@ -1433,8 +1433,8 @@
       "target_id": "winky",
       "type": "conflict",
       "strength": 3,
-      "note": "Zwalnia wierną skrzatkę, żeby ratować własne nazwisko.",
-      "source": "do weryfikacji"
+      "note": "Crouch dismisses his loyal elf to save his own name.",
+      "source": "to be verified"
     },
     {
       "id": "bartemius-crouch-sr--percy-weasley",
@@ -1442,8 +1442,8 @@
       "target_id": "percy-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Podwładny uwielbia go bez granic, a on nie potrafi zapamiętać jego nazwiska.",
-      "source": "do weryfikacji"
+      "note": "Percy adores his boss without limit, and Crouch cannot remember his surname.",
+      "source": "to be verified"
     },
     {
       "id": "bartemius-crouch-sr--ludo-bagman",
@@ -1451,8 +1451,8 @@
       "target_id": "ludo-bagman",
       "type": "conflict",
       "strength": 1,
-      "note": "Razem organizują turniej, choć jeden żyje regulaminem, a drugi zakładami.",
-      "source": "do weryfikacji"
+      "note": "They organise the Tournament together, though Crouch lives by the rules and Bagman by his bets.",
+      "source": "to be verified"
     },
     {
       "id": "bartemius-crouch-sr--sirius-black",
@@ -1460,8 +1460,8 @@
       "target_id": "sirius-black",
       "type": "conflict",
       "strength": 2,
-      "note": "Wysłał go do Azkabanu bez procesu.",
-      "source": "do weryfikacji"
+      "note": "Crouch sent Sirius to Azkaban without a trial.",
+      "source": "to be verified"
     },
     {
       "id": "argus-filch--peeves",
@@ -1469,8 +1469,8 @@
       "target_id": "peeves",
       "type": "conflict",
       "strength": 3,
-      "note": "Od lat zbiera na niego skargi, licząc, że ktoś go wreszcie wyrzuci.",
-      "source": "do weryfikacji"
+      "note": "Filch has been collecting complaints against Peeves for years, hoping someone will finally throw him out.",
+      "source": "to be verified"
     },
     {
       "id": "argus-filch--dolores-umbridge",
@@ -1478,8 +1478,8 @@
       "target_id": "dolores-umbridge",
       "type": "friend",
       "strength": 2,
-      "note": "Obiecała mu przywrócenie chłosty, więc nosi za nią papiery z zachwytem.",
-      "source": "do weryfikacji"
+      "note": "Umbridge promised to bring back whipping, so Filch happily carries her papers around.",
+      "source": "to be verified"
     },
     {
       "id": "argus-filch--fred-weasley",
@@ -1487,8 +1487,8 @@
       "target_id": "fred-weasley",
       "type": "conflict",
       "strength": 2,
-      "note": "Z szuflady w jego kancelarii zniknęła pewna mapa.",
-      "source": "do weryfikacji"
+      "note": "A certain map disappeared from a drawer in Filch's office, and Fred had a hand in it.",
+      "source": "to be verified"
     },
     {
       "id": "argus-filch--george-weasley",
@@ -1496,8 +1496,8 @@
       "target_id": "george-weasley",
       "type": "conflict",
       "strength": 2,
-      "note": "Odgrażał się łańcuchami, a dostał łajnobombę na korytarzu.",
-      "source": "do weryfikacji"
+      "note": "Filch threatened George with chains and got a Dungbomb in the corridor.",
+      "source": "to be verified"
     },
     {
       "id": "ludo-bagman--fred-weasley",
@@ -1505,8 +1505,8 @@
       "target_id": "fred-weasley",
       "type": "conflict",
       "strength": 2,
-      "note": "Wypłacił mu wygraną złotem leprokonusów, które znikło do rana.",
-      "source": "do weryfikacji"
+      "note": "Bagman paid Fred his winnings in leprechaun gold that had vanished by morning.",
+      "source": "to be verified"
     },
     {
       "id": "ludo-bagman--george-weasley",
@@ -1514,8 +1514,8 @@
       "target_id": "george-weasley",
       "type": "conflict",
       "strength": 2,
-      "note": "Od miesięcy odbiera listy z prośbą o zwrot pieniędzy i żadnego nie zauważa.",
-      "source": "do weryfikacji"
+      "note": "George writes letters for months asking for his money back, and Bagman ignores them all.",
+      "source": "to be verified"
     },
     {
       "id": "ludo-bagman--harry-potter",
@@ -1523,8 +1523,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Ciągle proponuje mu pomoc w turnieju, bo obstawił jego zwycięstwo.",
-      "source": "do weryfikacji"
+      "note": "Bagman keeps offering Harry help in the Tournament, because he has bet on him to win.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--gregory-goyle",
@@ -1532,8 +1532,8 @@
       "target_id": "gregory-goyle",
       "type": "friend",
       "strength": 2,
-      "note": "Potrzebuje kogoś dużego, kto stanie za jego plecami i nie zada pytań.",
-      "source": "do weryfikacji"
+      "note": "Draco needs someone big who will stand behind him and ask no questions.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--vincent-crabbe",
@@ -1541,8 +1541,8 @@
       "target_id": "vincent-crabbe",
       "type": "friend",
       "strength": 2,
-      "note": "Latami wykonuje polecenia, aż w Pokoju Życzeń przestaje słuchać.",
-      "source": "do weryfikacji"
+      "note": "Crabbe follows Draco's orders for years, until he stops listening in the Room of Requirement.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--narcissa-malfoy",
@@ -1550,8 +1550,8 @@
       "target_id": "narcissa-malfoy",
       "type": "family",
       "strength": 3,
-      "note": "Dla wiadomości, że syn żyje, matka okłamuje samego Czarnego Pana.",
-      "source": "do weryfikacji"
+      "note": "To learn that Draco is alive, Narcissa lies to the Dark Lord himself.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--pansy-parkinson",
@@ -1559,8 +1559,8 @@
       "target_id": "pansy-parkinson",
       "type": "friend",
       "strength": 2,
-      "note": "Śmieje się z każdego jego żartu i idzie z nim na bal.",
-      "source": "do weryfikacji"
+      "note": "Pansy laughs at every one of Draco's jokes and goes to the ball with him.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--buckbeak",
@@ -1568,8 +1568,8 @@
       "target_id": "buckbeak",
       "type": "conflict",
       "strength": 2,
-      "note": "Nazwał go paskudnym bydlęciem i natychmiast poczuł pazury.",
-      "source": "do weryfikacji"
+      "note": "Draco called Buckbeak a great ugly brute and felt his talons at once.",
+      "source": "to be verified"
     },
     {
       "id": "draco-malfoy--katie-bell",
@@ -1577,8 +1577,8 @@
       "target_id": "katie-bell",
       "type": "conflict",
       "strength": 2,
-      "note": "Przeklęty naszyjnik miał trafić do kogoś innego, ale to ona go dotknęła.",
-      "source": "do weryfikacji"
+      "note": "Draco's cursed necklace was meant for someone else, but Katie was the one who touched it.",
+      "source": "to be verified"
     },
     {
       "id": "gregory-goyle--vincent-crabbe",
@@ -1586,8 +1586,8 @@
       "target_id": "vincent-crabbe",
       "type": "friend",
       "strength": 3,
-      "note": "Nierozłączni, choć trudno przypomnieć sobie jakąkolwiek ich rozmowę.",
-      "source": "do weryfikacji"
+      "note": "They are inseparable, though it is hard to recall a single conversation between them.",
+      "source": "to be verified"
     },
     {
       "id": "narcissa-malfoy--lucius-malfoy",
@@ -1595,8 +1595,8 @@
       "target_id": "lucius-malfoy",
       "type": "family",
       "strength": 3,
-      "note": "Podczas bitwy żadne z nich nie walczy, bo oboje szukają syna.",
-      "source": "do weryfikacji"
+      "note": "Neither of them fights in the battle, because both are looking for their son.",
+      "source": "to be verified"
     },
     {
       "id": "narcissa-malfoy--bellatrix-lestrange",
@@ -1604,8 +1604,8 @@
       "target_id": "bellatrix-lestrange",
       "type": "family",
       "strength": 3,
-      "note": "Siostra odradza jej wizytę u Snape'a, ale idzie razem z nią.",
-      "source": "do weryfikacji"
+      "note": "Bellatrix advises her sister against visiting Snape, but goes along with her.",
+      "source": "to be verified"
     },
     {
       "id": "narcissa-malfoy--sirius-black",
@@ -1613,8 +1613,8 @@
       "target_id": "sirius-black",
       "type": "family_conflict",
       "strength": 1,
-      "note": "Kuzynka z tej części rodziny, z którą on dawno zerwał.",
-      "source": "do weryfikacji"
+      "note": "Cousins from two sides of a family that Sirius left long ago.",
+      "source": "to be verified"
     },
     {
       "id": "narcissa-malfoy--severus-snape",
@@ -1622,8 +1622,8 @@
       "target_id": "severus-snape",
       "type": "friend",
       "strength": 2,
-      "note": "Klęka przed nim i prosi o przysięgę, której nie da się złamać.",
-      "source": "do weryfikacji"
+      "note": "Narcissa begs Snape to make a vow that cannot be broken.",
+      "source": "to be verified"
     },
     {
       "id": "pansy-parkinson--hermione-granger",
@@ -1631,8 +1631,8 @@
       "target_id": "hermione-granger",
       "type": "conflict",
       "strength": 1,
-      "note": "Nabija się z jej wyglądu, dopóki nie zobaczy jej na schodach przed balem.",
-      "source": "do weryfikacji"
+      "note": "Pansy makes fun of Hermione's looks until she sees her on the stairs before the ball.",
+      "source": "to be verified"
     },
     {
       "id": "dean-thomas--seamus-finnigan",
@@ -1640,8 +1640,8 @@
       "target_id": "seamus-finnigan",
       "type": "friend",
       "strength": 3,
-      "note": "Jeden kibicuje piłce nożnej, drugi quidditchowi, i nigdy się w tej sprawie nie dogadają.",
-      "source": "do weryfikacji"
+      "note": "Dean supports a football team and Seamus a Quidditch team, and they will never agree on it.",
+      "source": "to be verified"
     },
     {
       "id": "dean-thomas--ginny-weasley",
@@ -1649,8 +1649,8 @@
       "target_id": "ginny-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Byli parą, dopóki nie zaczęło jej drażnić przepuszczanie w przejściu.",
-      "source": "do weryfikacji"
+      "note": "They were a couple until Ginny grew tired of being helped through every doorway.",
+      "source": "to be verified"
     },
     {
       "id": "dean-thomas--griphook",
@@ -1658,8 +1658,8 @@
       "target_id": "griphook",
       "type": "friend",
       "strength": 1,
-      "note": "Razem ukrywają się w lesie i razem trafiają do lochu Malfoyów.",
-      "source": "do weryfikacji"
+      "note": "They hide in the woods together and end up in the Malfoys' cellar together.",
+      "source": "to be verified"
     },
     {
       "id": "minerva-mcgonagall--oliver-wood",
@@ -1667,8 +1667,8 @@
       "target_id": "oliver-wood",
       "type": "teacher",
       "strength": 2,
-      "note": "Wyciąga go z lekcji, bo właśnie znalazła mu szukającego.",
-      "source": "do weryfikacji"
+      "note": "McGonagall takes Wood out of a lesson because she has just found him a Seeker.",
+      "source": "to be verified"
     },
     {
       "id": "oliver-wood--fred-weasley",
@@ -1676,8 +1676,8 @@
       "target_id": "fred-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Jego przemowy przed meczem bliźniak zna na pamięć i recytuje razem z nim.",
-      "source": "do weryfikacji"
+      "note": "Fred knows Wood's pre-match speeches by heart and recites them along with him.",
+      "source": "to be verified"
     },
     {
       "id": "hedwig--rubeus-hagrid",
@@ -1685,8 +1685,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 1,
-      "note": "To on wypatrzył ją na Pokątnej.",
-      "source": "do weryfikacji"
+      "note": "Hagrid was the one who picked her out in Diagon Alley.",
+      "source": "to be verified"
     },
     {
       "id": "james-potter--lily-potter",
@@ -1694,8 +1694,8 @@
       "target_id": "lily-potter",
       "type": "family",
       "strength": 3,
-      "note": "Na piątym roku nie chciała z nim rozmawiać, dwa lata później zostali parą.",
-      "source": "do weryfikacji"
+      "note": "In fifth year Lily did not want to speak to James; two years later they were a couple.",
+      "source": "to be verified"
     },
     {
       "id": "james-potter--sirius-black",
@@ -1703,8 +1703,8 @@
       "target_id": "sirius-black",
       "type": "friend",
       "strength": 3,
-      "note": "Uciekł z domu Blacków prosto do Potterów, a na ślubie był drużbą.",
-      "source": "do weryfikacji"
+      "note": "Sirius ran away from home straight to the Potters', and was best man at James's wedding.",
+      "source": "to be verified"
     },
     {
       "id": "james-potter--remus-lupin",
@@ -1712,8 +1712,8 @@
       "target_id": "remus-lupin",
       "type": "friend",
       "strength": 3,
-      "note": "Odkrył jego tajemnicę i zamiast się odsunąć, nauczył się zmieniać w jelenia.",
-      "source": "do weryfikacji"
+      "note": "James found out Lupin's secret and, instead of backing away, learned to turn into a stag.",
+      "source": "to be verified"
     },
     {
       "id": "james-potter--peter-pettigrew",
@@ -1721,8 +1721,8 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 3,
-      "note": "Powierzył mu adres kryjówki, co okazało się śmiertelną pomyłką.",
-      "source": "do weryfikacji"
+      "note": "James trusted Pettigrew with the secret of his hiding place, and it proved a fatal mistake.",
+      "source": "to be verified"
     },
     {
       "id": "james-potter--severus-snape",
@@ -1730,8 +1730,8 @@
       "target_id": "severus-snape",
       "type": "conflict",
       "strength": 3,
-      "note": "Zaczęło się w pociągu, a najgorsze wspomnienie pochodzi znad jeziora.",
-      "source": "do weryfikacji"
+      "note": "It began on the train, and Snape's worst memory of James comes from beside the lake.",
+      "source": "to be verified"
     },
     {
       "id": "james-potter--lord-voldemort",
@@ -1739,8 +1739,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Stanął mu na drodze bez różdżki, żeby żona zdążyła uciec z dzieckiem.",
-      "source": "do weryfikacji"
+      "note": "James stood in Voldemort's way without a wand so that his wife could escape with their child.",
+      "source": "to be verified"
     },
     {
       "id": "lily-potter--severus-snape",
@@ -1748,8 +1748,8 @@
       "target_id": "severus-snape",
       "type": "friend",
       "strength": 3,
-      "note": "Przyjaźń z dzieciństwa skończyło jedno słowo, którego nie dało się cofnąć.",
-      "source": "do weryfikacji"
+      "note": "A childhood friendship ended by one word that Snape could not take back.",
+      "source": "to be verified"
     },
     {
       "id": "lily-potter--lord-voldemort",
@@ -1757,8 +1757,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Dostała szansę, żeby się odsunąć, i nie skorzystała.",
-      "source": "do weryfikacji"
+      "note": "Voldemort gave Lily a chance to step aside, and she did not take it.",
+      "source": "to be verified"
     },
     {
       "id": "rita-skeeter--rubeus-hagrid",
@@ -1766,8 +1766,8 @@
       "target_id": "rubeus-hagrid",
       "type": "conflict",
       "strength": 2,
-      "note": "Opisuje jego pochodzenie tak, że przestaje wychodzić z chaty.",
-      "source": "do weryfikacji"
+      "note": "Skeeter writes about Hagrid's parentage in such a way that he stops leaving his hut.",
+      "source": "to be verified"
     },
     {
       "id": "rita-skeeter--albus-dumbledore",
@@ -1775,8 +1775,8 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 2,
-      "note": "Wydaje o nim biografię, zanim zdążą zwiędnąć kwiaty na grobie.",
-      "source": "do weryfikacji"
+      "note": "Skeeter publishes a biography of Dumbledore before the flowers on his grave have wilted.",
+      "source": "to be verified"
     },
     {
       "id": "rita-skeeter--bathilda-bagshot",
@@ -1784,8 +1784,8 @@
       "target_id": "bathilda-bagshot",
       "type": "conflict",
       "strength": 1,
-      "note": "Wyciąga od staruszki rodzinne sekrety, prawdopodobnie z pomocą eliksiru prawdy.",
-      "source": "do weryfikacji"
+      "note": "Skeeter draws family secrets out of old Bathilda, probably with the help of a truth potion.",
+      "source": "to be verified"
     },
     {
       "id": "rita-skeeter--elphias-doge",
@@ -1793,8 +1793,8 @@
       "target_id": "elphias-doge",
       "type": "conflict",
       "strength": 1,
-      "note": "W wywiadzie nazywa go starym durniem, a jego wspomnienie o zmarłym zbiorem bajek.",
-      "source": "do weryfikacji"
+      "note": "In an interview Skeeter calls Doge an old fool, and his tribute to Dumbledore a fairy tale.",
+      "source": "to be verified"
     },
     {
       "id": "igor-karkaroff--viktor-krum",
@@ -1802,8 +1802,8 @@
       "target_id": "viktor-krum",
       "type": "teacher",
       "strength": 2,
-      "note": "Nalewa ulubieńcowi grzanego wina, a reszta uczniów może tylko patrzeć.",
-      "source": "do weryfikacji"
+      "note": "Karkaroff pours mulled wine for his favourite student, while the others can only watch.",
+      "source": "to be verified"
     },
     {
       "id": "igor-karkaroff--severus-snape",
@@ -1811,8 +1811,8 @@
       "target_id": "severus-snape",
       "type": "conflict",
       "strength": 1,
-      "note": "Szuka u niego ratunku, gdy znak na ramieniu zaczyna ciemnieć.",
-      "source": "do weryfikacji"
+      "note": "Karkaroff turns to Snape for help when the mark on his arm starts to darken.",
+      "source": "to be verified"
     },
     {
       "id": "igor-karkaroff--albus-dumbledore",
@@ -1820,8 +1820,8 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 1,
-      "note": "Przyjeżdża z serdecznym uśmiechem, a wyjeżdża, krzycząc o spisku.",
-      "source": "do weryfikacji"
+      "note": "Karkaroff arrives at Dumbledore's school with a warm smile and leaves shouting about a plot.",
+      "source": "to be verified"
     },
     {
       "id": "peeves--dolores-umbridge",
@@ -1829,8 +1829,8 @@
       "target_id": "dolores-umbridge",
       "type": "conflict",
       "strength": 2,
-      "note": "Żegna ją laską i skarpetą wypełnioną kredą.",
-      "source": "do weryfikacji"
+      "note": "Peeves sees Umbridge off with a walking stick and a sock full of chalk.",
+      "source": "to be verified"
     },
     {
       "id": "peeves--nearly-headless-nick",
@@ -1838,8 +1838,8 @@
       "target_id": "nearly-headless-nick",
       "type": "friend",
       "strength": 1,
-      "note": "Za jego namową zrzuca szafę nad gabinetem woźnego.",
-      "source": "do weryfikacji"
+      "note": "Nick talks Peeves into dropping a cabinet above the caretaker's office.",
+      "source": "to be verified"
     },
     {
       "id": "winky--dobby",
@@ -1847,8 +1847,8 @@
       "target_id": "dobby",
       "type": "friend",
       "strength": 2,
-      "note": "Oboje pracują w szkolnej kuchni, ale tylko jedno z nich cieszy się z wolności.",
-      "source": "do weryfikacji"
+      "note": "They both work in the school kitchens, but only Dobby is happy to be free.",
+      "source": "to be verified"
     },
     {
       "id": "crookshanks--sirius-black",
@@ -1856,8 +1856,8 @@
       "target_id": "sirius-black",
       "type": "friend",
       "strength": 2,
-      "note": "Rozpoznał w czarnym psie człowieka i kradł dla niego hasła.",
-      "source": "do weryfikacji"
+      "note": "Crookshanks recognised a man in the black dog and stole the passwords for him.",
+      "source": "to be verified"
     },
     {
       "id": "crookshanks--peter-pettigrew",
@@ -1865,8 +1865,8 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 2,
-      "note": "Od pierwszego spotkania wie, że to nie jest zwykły szczur.",
-      "source": "do weryfikacji"
+      "note": "From their first meeting Crookshanks knows that this is no ordinary rat.",
+      "source": "to be verified"
     },
     {
       "id": "poppy-pomfrey--harry-potter",
@@ -1874,8 +1874,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 2,
-      "note": "Wyhodowała mu na nowo kości ręki i nie szczędziła przy tym komentarzy.",
-      "source": "do weryfikacji"
+      "note": "Pomfrey regrew the bones in Harry's arm and did not spare him her comments.",
+      "source": "to be verified"
     },
     {
       "id": "poppy-pomfrey--gilderoy-lockhart",
@@ -1883,8 +1883,8 @@
       "target_id": "gilderoy-lockhart",
       "type": "conflict",
       "strength": 1,
-      "note": "Sprząta po nim, gdy zamiast złamania usuwa pacjentowi kości.",
-      "source": "do weryfikacji"
+      "note": "Pomfrey cleans up after Lockhart, who removed a patient's bones instead of mending them.",
+      "source": "to be verified"
     },
     {
       "id": "poppy-pomfrey--remus-lupin",
@@ -1892,8 +1892,8 @@
       "target_id": "remus-lupin",
       "type": "friend",
       "strength": 1,
-      "note": "W szkolnych latach co miesiąc odprowadzała go pod Wierzbę Bijącą.",
-      "source": "do weryfikacji"
+      "note": "In Lupin's schooldays Pomfrey walked him to the Whomping Willow every month.",
+      "source": "to be verified"
     },
     {
       "id": "rufus-scrimgeour--lord-voldemort",
@@ -1901,8 +1901,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Ginie, nie zdradzając, gdzie ukrywa się Harry.",
-      "source": "do weryfikacji"
+      "note": "Scrimgeour dies without telling Voldemort where Harry is hiding.",
+      "source": "to be verified"
     },
     {
       "id": "rufus-scrimgeour--percy-weasley",
@@ -1910,8 +1910,8 @@
       "target_id": "percy-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Wykorzystuje go jako pretekst, żeby na święta wejść do Nory.",
-      "source": "do weryfikacji"
+      "note": "Scrimgeour uses Percy as an excuse to get into the Burrow at Christmas.",
+      "source": "to be verified"
     },
     {
       "id": "mundungus-fletcher--sirius-black",
@@ -1919,8 +1919,8 @@
       "target_id": "sirius-black",
       "type": "conflict",
       "strength": 1,
-      "note": "Wynosi z jego domu srebra, gdy właściciel nie może już zaprotestować.",
-      "source": "do weryfikacji"
+      "note": "Mundungus carries off the silver from Sirius's house when its owner can no longer object.",
+      "source": "to be verified"
     },
     {
       "id": "mundungus-fletcher--molly-weasley",
@@ -1928,8 +1928,8 @@
       "target_id": "molly-weasley",
       "type": "conflict",
       "strength": 1,
-      "note": "Znosi do kwatery kradzione kociołki, a ona wita go krzykiem.",
-      "source": "do weryfikacji"
+      "note": "Mundungus brings stolen cauldrons to headquarters, and Molly greets him by shouting.",
+      "source": "to be verified"
     },
     {
       "id": "mundungus-fletcher--aberforth-dumbledore",
@@ -1937,8 +1937,8 @@
       "target_id": "aberforth-dumbledore",
       "type": "conflict",
       "strength": 1,
-      "note": "Ma dożywotni zakaz wstępu do gospody, ale lusterko i tak mu sprzedał.",
-      "source": "do weryfikacji"
+      "note": "Mundungus is banned from Aberforth's pub for life, but still sold him a mirror.",
+      "source": "to be verified"
     },
     {
       "id": "lavender-brown--parvati-patil",
@@ -1946,8 +1946,8 @@
       "target_id": "parvati-patil",
       "type": "friend",
       "strength": 3,
-      "note": "Siedzą razem na wróżbiarstwie i wszystkie przepowiednie biorą na serio.",
-      "source": "do weryfikacji"
+      "note": "They sit together in Divination and take every prediction seriously.",
+      "source": "to be verified"
     },
     {
       "id": "sybill-trelawney--lavender-brown",
@@ -1955,8 +1955,8 @@
       "target_id": "lavender-brown",
       "type": "teacher",
       "strength": 2,
-      "note": "Przepowiedziała jej dzień, w którym zdechnie królik, i zyskała wierną uczennicę.",
-      "source": "do weryfikacji"
+      "note": "Trelawney foretold a day Lavender was dreading, and won a loyal student when her rabbit died.",
+      "source": "to be verified"
     },
     {
       "id": "sybill-trelawney--parvati-patil",
@@ -1964,8 +1964,8 @@
       "target_id": "parvati-patil",
       "type": "teacher",
       "strength": 2,
-      "note": "Na jej lekcjach dziewczyna ma ciszę, dym i pełne zrozumienie.",
-      "source": "do weryfikacji"
+      "note": "In Trelawney's lessons Parvati finds smoke, silence and complete understanding.",
+      "source": "to be verified"
     },
     {
       "id": "lavender-brown--hermione-granger",
@@ -1973,8 +1973,8 @@
       "target_id": "hermione-granger",
       "type": "conflict",
       "strength": 1,
-      "note": "Dzielą dormitorium i przez większość szóstego roku milczenie.",
-      "source": "do weryfikacji"
+      "note": "They share a dormitory and, for most of sixth year, a stony silence.",
+      "source": "to be verified"
     },
     {
       "id": "lavender-brown--fenrir-greyback",
@@ -1982,8 +1982,8 @@
       "target_id": "fenrir-greyback",
       "type": "conflict",
       "strength": 2,
-      "note": "Atakuje ją podczas bitwy, kiedy spada z balkonu.",
-      "source": "do weryfikacji"
+      "note": "Greyback attacks Lavender during the battle, after she falls from a balcony.",
+      "source": "to be verified"
     },
     {
       "id": "griphook--bill-weasley",
@@ -1991,8 +1991,8 @@
       "target_id": "bill-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Leczy się pod jego dachem i targuje o warunki współpracy.",
-      "source": "do weryfikacji"
+      "note": "Griphook recovers under Bill's roof and haggles over the terms of working together.",
+      "source": "to be verified"
     },
     {
       "id": "griphook--godric-gryffindor",
@@ -2000,8 +2000,8 @@
       "target_id": "godric-gryffindor",
       "type": "conflict",
       "strength": 1,
-      "note": "Uważa, że miecz jest własnością goblinów, a założyciel domu go sobie przywłaszczył.",
-      "source": "do weryfikacji"
+      "note": "Griphook believes that the sword belongs to the goblins and that Gryffindor took it for himself.",
+      "source": "to be verified"
     },
     {
       "id": "buckbeak--rubeus-hagrid",
@@ -2009,8 +2009,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 3,
-      "note": "Hoduje go z miłością, a przed egzekucją częstuje martwymi fretkami.",
-      "source": "do weryfikacji"
+      "note": "Hagrid raises Buckbeak with love, and before the execution feeds him dead ferrets.",
+      "source": "to be verified"
     },
     {
       "id": "buckbeak--sirius-black",
@@ -2018,8 +2018,8 @@
       "target_id": "sirius-black",
       "type": "friend",
       "strength": 3,
-      "note": "Dwaj zbiegowie, którzy uciekają razem i potem dzielą jeden dom.",
-      "source": "do weryfikacji"
+      "note": "Two fugitives who escape together and later share a house.",
+      "source": "to be verified"
     },
     {
       "id": "angelina-johnson--fred-weasley",
@@ -2027,8 +2027,8 @@
       "target_id": "fred-weasley",
       "type": "friend",
       "strength": 2,
-      "note": "Zaprosił ją na bal okrzykiem przez cały pokój wspólny.",
-      "source": "do weryfikacji"
+      "note": "Fred asked Angelina to the ball by shouting across the whole common room.",
+      "source": "to be verified"
     },
     {
       "id": "angelina-johnson--george-weasley",
@@ -2036,8 +2036,8 @@
       "target_id": "george-weasley",
       "type": "friend",
       "strength": 2,
-      "note": "Po latach zostają małżeństwem.",
-      "source": "do weryfikacji"
+      "note": "Years later, they marry.",
+      "source": "to be verified"
     },
     {
       "id": "angelina-johnson--harry-potter",
@@ -2045,8 +2045,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Jako kapitan wścieka się o szlabany, które zabierają jej szukającego.",
-      "source": "do weryfikacji"
+      "note": "As captain, Angelina is furious about the detentions that cost her Harry as Seeker.",
+      "source": "to be verified"
     },
     {
       "id": "angelina-johnson--katie-bell",
@@ -2054,8 +2054,8 @@
       "target_id": "katie-bell",
       "type": "friend",
       "strength": 2,
-      "note": "Obie grają na pozycji ścigającej i rozumieją się bez słów.",
-      "source": "do weryfikacji"
+      "note": "They both play Chaser and understand each other without a word.",
+      "source": "to be verified"
     },
     {
       "id": "angelina-johnson--oliver-wood",
@@ -2063,8 +2063,8 @@
       "target_id": "oliver-wood",
       "type": "friend",
       "strength": 1,
-      "note": "Przejmuje po nim drużynę i, ku zgrozie reszty, także styl treningów.",
-      "source": "do weryfikacji"
+      "note": "Angelina takes over the team from Wood and, to everyone's horror, his training style too.",
+      "source": "to be verified"
     },
     {
       "id": "angelina-johnson--lee-jordan",
@@ -2072,8 +2072,8 @@
       "target_id": "lee-jordan",
       "type": "friend",
       "strength": 1,
-      "note": "Komentuje jej grę tak, że profesor McGonagall sięga po mikrofon.",
-      "source": "do weryfikacji"
+      "note": "Lee's commentary on Angelina's play makes Professor McGonagall reach for the microphone.",
+      "source": "to be verified"
     },
     {
       "id": "parvati-patil--harry-potter",
@@ -2081,8 +2081,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Poszła z nim na bal i dość szybko znalazła lepsze towarzystwo.",
-      "source": "do weryfikacji"
+      "note": "Parvati went to the ball with Harry and soon found better company.",
+      "source": "to be verified"
     },
     {
       "id": "xenophilius-lovegood--luna-lovegood",
@@ -2090,8 +2090,8 @@
       "target_id": "luna-lovegood",
       "type": "family",
       "strength": 3,
-      "note": "Wychowuje ją sam, na wiarę w stworzenia, których nikt nie widział.",
-      "source": "do weryfikacji"
+      "note": "Xenophilius brings Luna up alone, to believe in creatures no one has ever seen.",
+      "source": "to be verified"
     },
     {
       "id": "xenophilius-lovegood--harry-potter",
@@ -2099,8 +2099,8 @@
       "target_id": "harry-potter",
       "type": "conflict",
       "strength": 2,
-      "note": "Drukuje jego historię, a potem próbuje go wydać, żeby odzyskać córkę.",
-      "source": "do weryfikacji"
+      "note": "Xenophilius prints Harry's story, then tries to hand him over to get his daughter back.",
+      "source": "to be verified"
     },
     {
       "id": "xenophilius-lovegood--viktor-krum",
@@ -2108,8 +2108,8 @@
       "target_id": "viktor-krum",
       "type": "conflict",
       "strength": 1,
-      "note": "Nosi na weselu znak, za który gość z Bułgarii gotów jest wyzwać go na pojedynek.",
-      "source": "do weryfikacji"
+      "note": "At the wedding Xenophilius wears a sign for which Viktor is ready to challenge him to a duel.",
+      "source": "to be verified"
     },
     {
       "id": "nearly-headless-nick--harry-potter",
@@ -2117,8 +2117,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Zaprasza go na pięćsetną rocznicę własnej śmierci.",
-      "source": "do weryfikacji"
+      "note": "Nick invites Harry to the five hundredth anniversary of his own death.",
+      "source": "to be verified"
     },
     {
       "id": "nearly-headless-nick--moaning-myrtle",
@@ -2126,8 +2126,8 @@
       "target_id": "moaning-myrtle",
       "type": "friend",
       "strength": 1,
-      "note": "Oboje snują się po zamku, ale tylko jedno z nich płacze w rurach.",
-      "source": "do weryfikacji"
+      "note": "They both drift around the castle, but only Myrtle cries in the pipes.",
+      "source": "to be verified"
     },
     {
       "id": "quirinus-quirrell--lord-voldemort",
@@ -2135,8 +2135,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Oddał mu własne ciało, a został porzucony, gdy przestał być potrzebny.",
-      "source": "do weryfikacji"
+      "note": "Quirrell gave Voldemort his own body and was abandoned when he was no longer needed.",
+      "source": "to be verified"
     },
     {
       "id": "quirinus-quirrell--severus-snape",
@@ -2144,8 +2144,8 @@
       "target_id": "severus-snape",
       "type": "conflict",
       "strength": 2,
-      "note": "Był przyciskany do muru w Zakazanym Lesie, bo tylko jeden kolega go przejrzał.",
-      "source": "do weryfikacji"
+      "note": "Snape corners Quirrell in the Forbidden Forest, being the only colleague to see through him.",
+      "source": "to be verified"
     },
     {
       "id": "moaning-myrtle--lord-voldemort",
@@ -2153,8 +2153,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Otworzył Komnatę Tajemnic, a ona akurat płakała w sąsiedniej kabinie.",
-      "source": "do weryfikacji"
+      "note": "Voldemort opened the Chamber of Secrets while Myrtle was crying in a cubicle nearby.",
+      "source": "to be verified"
     },
     {
       "id": "moaning-myrtle--draco-malfoy",
@@ -2162,8 +2162,8 @@
       "target_id": "draco-malfoy",
       "type": "friend",
       "strength": 2,
-      "note": "Pociesza go w łazience, gdy nie ma komu powiedzieć o strachu.",
-      "source": "do weryfikacji"
+      "note": "Myrtle comforts Draco in the bathroom when he has no one to tell how frightened he is.",
+      "source": "to be verified"
     },
     {
       "id": "garrick-ollivander--lord-voldemort",
@@ -2171,8 +2171,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Więzi go i wypytuje o najpotężniejszą różdżkę świata.",
-      "source": "do weryfikacji"
+      "note": "Voldemort holds Ollivander prisoner and questions him about the most powerful wand in the world.",
+      "source": "to be verified"
     },
     {
       "id": "garrick-ollivander--luna-lovegood",
@@ -2180,8 +2180,8 @@
       "target_id": "luna-lovegood",
       "type": "friend",
       "strength": 2,
-      "note": "W lochu Malfoyów była dla niego jedyną pociechą.",
-      "source": "do weryfikacji"
+      "note": "In the Malfoys' cellar Luna was Ollivander's only comfort.",
+      "source": "to be verified"
     },
     {
       "id": "olympe-maxime--rubeus-hagrid",
@@ -2189,8 +2189,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 3,
-      "note": "Pokłócili się o słowo „półolbrzym”, a potem razem ruszyli do olbrzymów.",
-      "source": "do weryfikacji"
+      "note": "They fell out over the word “half-giant”, then set off to find the giants together.",
+      "source": "to be verified"
     },
     {
       "id": "olympe-maxime--fleur-delacour",
@@ -2198,8 +2198,8 @@
       "target_id": "fleur-delacour",
       "type": "teacher",
       "strength": 2,
-      "note": "Przywozi ją na turniej w powozie wielkości domu.",
-      "source": "do weryfikacji"
+      "note": "Maxime brings Fleur to the Tournament in a carriage the size of a house.",
+      "source": "to be verified"
     },
     {
       "id": "lee-jordan--fred-weasley",
@@ -2207,8 +2207,8 @@
       "target_id": "fred-weasley",
       "type": "friend",
       "strength": 3,
-      "note": "Wspólnik od testowania słodyczy, po których leci krew z nosa.",
-      "source": "do weryfikacji"
+      "note": "Fred's partner in testing sweets that make your nose bleed.",
+      "source": "to be verified"
     },
     {
       "id": "lee-jordan--george-weasley",
@@ -2216,8 +2216,8 @@
       "target_id": "george-weasley",
       "type": "friend",
       "strength": 3,
-      "note": "Prowadzi podziemne radio, a on bywa w nim gościem pod pseudonimem.",
-      "source": "do weryfikacji"
+      "note": "Lee runs an underground radio show, and George is a guest under a code name.",
+      "source": "to be verified"
     },
     {
       "id": "minerva-mcgonagall--lee-jordan",
@@ -2225,8 +2225,8 @@
       "target_id": "lee-jordan",
       "type": "teacher",
       "strength": 1,
-      "note": "Siedzi obok niego na meczach i pilnuje, żeby komentarz był bezstronny.",
-      "source": "do weryfikacji"
+      "note": "McGonagall sits next to Lee at matches to make sure his commentary is fair.",
+      "source": "to be verified"
     },
     {
       "id": "kingsley-shacklebolt--arthur-weasley",
@@ -2234,8 +2234,8 @@
       "target_id": "arthur-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "W pracy udają, że się prawie nie znają.",
-      "source": "do weryfikacji"
+      "note": "At work they pretend that they hardly know each other.",
+      "source": "to be verified"
     },
     {
       "id": "kingsley-shacklebolt--sirius-black",
@@ -2243,8 +2243,8 @@
       "target_id": "sirius-black",
       "type": "friend",
       "strength": 1,
-      "note": "Kieruje pościgiem za nim i starannie szuka go w Tybecie.",
-      "source": "do weryfikacji"
+      "note": "Kingsley leads the hunt for Sirius and carefully looks for him in Tibet.",
+      "source": "to be verified"
     },
     {
       "id": "kingsley-shacklebolt--lord-voldemort",
@@ -2252,8 +2252,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Walczy z nim w Wielkiej Sali ramię w ramię z dwójką nauczycieli.",
-      "source": "do weryfikacji"
+      "note": "Kingsley fights Voldemort in the Great Hall alongside two teachers.",
+      "source": "to be verified"
     },
     {
       "id": "fang--rubeus-hagrid",
@@ -2261,8 +2261,8 @@
       "target_id": "rubeus-hagrid",
       "type": "friend",
       "strength": 3,
-      "note": "Wygląda groźnie, ale w lesie pierwszy szuka drogi ucieczki.",
-      "source": "do weryfikacji"
+      "note": "Fang looks fierce, but in the Forest with Hagrid he is the first to look for a way out.",
+      "source": "to be verified"
     },
     {
       "id": "fang--ron-weasley",
@@ -2270,8 +2270,8 @@
       "target_id": "ron-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Uciekają razem przed pająkami na tylnym siedzeniu forda.",
-      "source": "do weryfikacji"
+      "note": "They flee from the spiders together in the enchanted Ford.",
+      "source": "to be verified"
     },
     {
       "id": "fenrir-greyback--remus-lupin",
@@ -2279,8 +2279,8 @@
       "target_id": "remus-lupin",
       "type": "conflict",
       "strength": 3,
-      "note": "Ugryzł go w dzieciństwie, żeby zemścić się na jego ojcu.",
-      "source": "do weryfikacji"
+      "note": "Greyback bit Lupin as a child to take revenge on his father.",
+      "source": "to be verified"
     },
     {
       "id": "fenrir-greyback--lord-voldemort",
@@ -2288,8 +2288,8 @@
       "target_id": "lord-voldemort",
       "type": "friend",
       "strength": 2,
-      "note": "Służy mu za obietnicę ofiar, choć mrocznego znaku nigdy nie dostał.",
-      "source": "do weryfikacji"
+      "note": "Greyback serves Voldemort for the promise of victims, though he never received the Dark Mark.",
+      "source": "to be verified"
     },
     {
       "id": "ernie-macmillan--harry-potter",
@@ -2297,8 +2297,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Najpierw brał go za dziedzica Slytherina, potem przeprosił przy świadkach.",
-      "source": "do weryfikacji"
+      "note": "Ernie first took Harry for the Heir of Slytherin, then apologised in front of witnesses.",
+      "source": "to be verified"
     },
     {
       "id": "ernie-macmillan--hermione-granger",
@@ -2306,8 +2306,8 @@
       "target_id": "hermione-granger",
       "type": "friend",
       "strength": 1,
-      "note": "Dwoje prefektów, którzy przed egzaminami porównują liczbę godzin nauki.",
-      "source": "do weryfikacji"
+      "note": "Two prefects who compare their hours of revision before the exams.",
+      "source": "to be verified"
     },
     {
       "id": "pomona-sprout--ernie-macmillan",
@@ -2315,8 +2315,8 @@
       "target_id": "ernie-macmillan",
       "type": "teacher",
       "strength": 1,
-      "note": "Opiekunka jego domu może liczyć na wypracowanie dłuższe, niż prosiła.",
-      "source": "do weryfikacji"
+      "note": "As Head of his house, Sprout can count on Ernie's essays being longer than she asked for.",
+      "source": "to be verified"
     },
     {
       "id": "phineas-nigellus-black--sirius-black",
@@ -2324,8 +2324,8 @@
       "target_id": "sirius-black",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Prapradziadek z portretu, który wytyka mu wszystko, dopóki jest komu wytykać.",
-      "source": "do weryfikacji"
+      "note": "The great-great-grandfather in the portrait, who finds fault with Sirius for as long as he can.",
+      "source": "to be verified"
     },
     {
       "id": "phineas-nigellus-black--albus-dumbledore",
@@ -2333,8 +2333,8 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "Dawny dyrektor, który marudzi, ale nosi wiadomości między swoimi portretami.",
-      "source": "do weryfikacji"
+      "note": "A former Headmaster who grumbles, but carries Dumbledore's messages between his portraits.",
+      "source": "to be verified"
     },
     {
       "id": "phineas-nigellus-black--hermione-granger",
@@ -2342,8 +2342,8 @@
       "target_id": "hermione-granger",
       "type": "conflict",
       "strength": 1,
-      "note": "Schowała jego portret do torebki i zawiązała mu oczy.",
-      "source": "do weryfikacji"
+      "note": "Hermione put Phineas's portrait in her bag and blindfolded him.",
+      "source": "to be verified"
     },
     {
       "id": "phineas-nigellus-black--severus-snape",
@@ -2351,8 +2351,8 @@
       "target_id": "severus-snape",
       "type": "friend",
       "strength": 2,
-      "note": "Cieszy się, że w gabinecie dyrektora wreszcie siedzi ktoś ze Slytherinu.",
-      "source": "do weryfikacji"
+      "note": "Phineas is pleased that a Slytherin is in the Headmaster's office at last.",
+      "source": "to be verified"
     },
     {
       "id": "aberforth-dumbledore--albus-dumbledore",
@@ -2360,8 +2360,8 @@
       "target_id": "albus-dumbledore",
       "type": "family_conflict",
       "strength": 3,
-      "note": "Na pogrzebie siostry złamał bratu nos i nigdy do końca nie wybaczył.",
-      "source": "do weryfikacji"
+      "note": "At their sister's funeral Aberforth broke his brother's nose, and he never quite forgave him.",
+      "source": "to be verified"
     },
     {
       "id": "aberforth-dumbledore--gellert-grindelwald",
@@ -2369,8 +2369,8 @@
       "target_id": "gellert-grindelwald",
       "type": "conflict",
       "strength": 3,
-      "note": "Od ich kłótni zaczął się pojedynek, w którym zginęła Ariana.",
-      "source": "do weryfikacji"
+      "note": "Their quarrel led to the duel in which Ariana died.",
+      "source": "to be verified"
     },
     {
       "id": "aberforth-dumbledore--dobby",
@@ -2378,8 +2378,8 @@
       "target_id": "dobby",
       "type": "friend",
       "strength": 1,
-      "note": "Wysłał skrzata do piwnicy Malfoyów, gdy zobaczył wołanie o pomoc w lusterku.",
-      "source": "do weryfikacji"
+      "note": "Aberforth sent Dobby to the Malfoys' cellar when he saw a cry for help in the mirror.",
+      "source": "to be verified"
     },
     {
       "id": "bathilda-bagshot--gellert-grindelwald",
@@ -2387,8 +2387,8 @@
       "target_id": "gellert-grindelwald",
       "type": "family",
       "strength": 2,
-      "note": "Przygarnęła na lato wnuka swojego rodzeństwa, nie pytając, za co wyleciał ze szkoły.",
-      "source": "do weryfikacji"
+      "note": "Bathilda took her great-nephew in for the summer without asking why he had been expelled.",
+      "source": "to be verified"
     },
     {
       "id": "bathilda-bagshot--albus-dumbledore",
@@ -2396,8 +2396,8 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "Przedstawiła mu swojego krewnego, z czego wynikło więcej, niż chciała.",
-      "source": "do weryfikacji"
+      "note": "Bathilda introduced Dumbledore to a relative of hers, and more came of it than she intended.",
+      "source": "to be verified"
     },
     {
       "id": "albus-dumbledore--gellert-grindelwald",
@@ -2405,8 +2405,8 @@
       "target_id": "gellert-grindelwald",
       "type": "conflict",
       "strength": 3,
-      "note": "Dwa miesiące wielkich planów, a po latach słynny pojedynek.",
-      "source": "do weryfikacji"
+      "note": "Two months of grand plans and, years later, a famous duel.",
+      "source": "to be verified"
     },
     {
       "id": "gellert-grindelwald--lord-voldemort",
@@ -2414,8 +2414,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 2,
-      "note": "Śmieje mu się w twarz w celi, zamiast powiedzieć, gdzie jest różdżka.",
-      "source": "do weryfikacji"
+      "note": "Grindelwald laughs in Voldemort's face in his cell instead of telling him where the wand is.",
+      "source": "to be verified"
     },
     {
       "id": "colin-creevey--ginny-weasley",
@@ -2423,8 +2423,8 @@
       "target_id": "ginny-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Są na tym samym roku i oboje mają słabość do tego samego bohatera.",
-      "source": "do weryfikacji"
+      "note": "They are in the same year, and both have a soft spot for the same hero.",
+      "source": "to be verified"
     },
     {
       "id": "colin-creevey--gilderoy-lockhart",
@@ -2432,8 +2432,8 @@
       "target_id": "gilderoy-lockhart",
       "type": "friend",
       "strength": 1,
-      "note": "Robi mu zdjęcia, do których profesor chętnie sam się ustawia.",
-      "source": "do weryfikacji"
+      "note": "Colin takes photos of Lockhart, who is always glad to pose for them.",
+      "source": "to be verified"
     },
     {
       "id": "amos-diggory--cedric-diggory",
@@ -2441,8 +2441,8 @@
       "target_id": "cedric-diggory",
       "type": "family",
       "strength": 3,
-      "note": "Chwali się synem każdemu, kto stoi wystarczająco blisko.",
-      "source": "do weryfikacji"
+      "note": "Amos boasts about his son to anyone who stands close enough.",
+      "source": "to be verified"
     },
     {
       "id": "amos-diggory--harry-potter",
@@ -2450,8 +2450,8 @@
       "target_id": "harry-potter",
       "type": "conflict",
       "strength": 1,
-      "note": "Dokucza mu wygraną syna, a po turnieju nie ma już do niego żalu.",
-      "source": "do weryfikacji"
+      "note": "Amos teases Harry about losing to Cedric, but after the Tournament does not blame him.",
+      "source": "to be verified"
     },
     {
       "id": "amos-diggory--arthur-weasley",
@@ -2459,8 +2459,8 @@
       "target_id": "arthur-weasley",
       "type": "friend",
       "strength": 1,
-      "note": "Idą razem do świstoklika, buta porzuconego na wzgórzu.",
-      "source": "do weryfikacji"
+      "note": "They walk together to the Portkey, an old boot left on a hill.",
+      "source": "to be verified"
     },
     {
       "id": "amos-diggory--winky",
@@ -2468,8 +2468,8 @@
       "target_id": "winky",
       "type": "conflict",
       "strength": 1,
-      "note": "Przesłuchuje ją przy wszystkich, bo znalazł w jej ręku różdżkę.",
-      "source": "do weryfikacji"
+      "note": "Amos questions Winky in front of everyone, because he found her holding a wand.",
+      "source": "to be verified"
     },
     {
       "id": "firenze--harry-potter",
@@ -2477,8 +2477,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 2,
-      "note": "Wywozi go z lasu na grzbiecie, za co inne centaury mu nie wybaczą.",
-      "source": "do weryfikacji"
+      "note": "Firenze carries Harry out of the Forest on his back, and other centaurs do not forgive him.",
+      "source": "to be verified"
     },
     {
       "id": "firenze--sybill-trelawney",
@@ -2486,8 +2486,8 @@
       "target_id": "sybill-trelawney",
       "type": "conflict",
       "strength": 1,
-      "note": "Dzielą jeden przedmiot, a ona nazywa go chabetą.",
-      "source": "do weryfikacji"
+      "note": "They share a subject, and Trelawney calls Firenze a nag.",
+      "source": "to be verified"
     },
     {
       "id": "firenze--parvati-patil",
@@ -2495,8 +2495,8 @@
       "target_id": "parvati-patil",
       "type": "teacher",
       "strength": 1,
-      "note": "Uczy ją czytać z gwiazd i dymu, a ona zwraca uwagę głównie na niego.",
-      "source": "do weryfikacji"
+      "note": "Firenze teaches Parvati to read stars and smoke, but she mostly pays attention to him.",
+      "source": "to be verified"
     },
     {
       "id": "firenze--albus-dumbledore",
@@ -2504,8 +2504,8 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "Przyjmuje od niego posadę, choć płaci za to wygnaniem ze stada.",
-      "source": "do weryfikacji"
+      "note": "Firenze accepts a post from Dumbledore, though it means exile from his herd.",
+      "source": "to be verified"
     },
     {
       "id": "grawp--rubeus-hagrid",
@@ -2513,8 +2513,8 @@
       "target_id": "rubeus-hagrid",
       "type": "family",
       "strength": 3,
-      "note": "Przyrodni brat, przyprowadzony do Zakazanego Lasu w tajemnicy i na sznurze.",
-      "source": "do weryfikacji"
+      "note": "Hagrid's half-brother, brought to the Forbidden Forest in secret and on a rope.",
+      "source": "to be verified"
     },
     {
       "id": "grawp--hermione-granger",
@@ -2522,8 +2522,8 @@
       "target_id": "hermione-granger",
       "type": "friend",
       "strength": 1,
-      "note": "Zapamiętał jej imię jako „Hermi” i podnosi ją jak lalkę.",
-      "source": "do weryfikacji"
+      "note": "Grawp remembers Hermione as “Hermy” and tries to pick her up like a doll.",
+      "source": "to be verified"
     },
     {
       "id": "cormac-mclaggen--hermione-granger",
@@ -2531,8 +2531,8 @@
       "target_id": "hermione-granger",
       "type": "conflict",
       "strength": 1,
-      "note": "Zaprosiła go na przyjęcie na złość Ronowi i resztę wieczoru chowała się za zasłoną.",
-      "source": "do weryfikacji"
+      "note": "Hermione invited Cormac to a party to annoy Ron and spent the evening hiding from him.",
+      "source": "to be verified"
     },
     {
       "id": "cormac-mclaggen--harry-potter",
@@ -2540,8 +2540,8 @@
       "target_id": "harry-potter",
       "type": "conflict",
       "strength": 1,
-      "note": "Podczas meczu poucza całą drużynę i tłuczkiem trafia własnego kapitana.",
-      "source": "do weryfikacji"
+      "note": "During a match Cormac lectures the whole team and hits Harry, his own captain, with a Bludger.",
+      "source": "to be verified"
     },
     {
       "id": "horace-slughorn--cormac-mclaggen",
@@ -2549,8 +2549,8 @@
       "target_id": "cormac-mclaggen",
       "type": "teacher",
       "strength": 1,
-      "note": "Zaprasza go do swojego klubu ze względu na dobrze ustawionego wujka.",
-      "source": "do weryfikacji"
+      "note": "Slughorn invites Cormac to his club because of a well-connected uncle.",
+      "source": "to be verified"
     },
     {
       "id": "fat-lady--sirius-black",
@@ -2558,8 +2558,8 @@
       "target_id": "sirius-black",
       "type": "conflict",
       "strength": 2,
-      "note": "Nie wpuściła go bez hasła, więc pociął jej płótno.",
-      "source": "do weryfikacji"
+      "note": "The Fat Lady would not let Sirius in without a password, so he slashed her canvas.",
+      "source": "to be verified"
     },
     {
       "id": "fat-lady--neville-longbottom",
@@ -2567,8 +2567,8 @@
       "target_id": "neville-longbottom",
       "type": "friend",
       "strength": 1,
-      "note": "Zna go dobrze, bo pod drzwiami czeka częściej niż inni.",
-      "source": "do weryfikacji"
+      "note": "The Fat Lady knows Neville well, because he waits at her door more often than the others.",
+      "source": "to be verified"
     },
     {
       "id": "salazar-slytherin--godric-gryffindor",
@@ -2576,8 +2576,8 @@
       "target_id": "godric-gryffindor",
       "type": "conflict",
       "strength": 3,
-      "note": "Od przyjaźni przeszli do sporu o to, kogo przyjmować do szkoły.",
-      "source": "do weryfikacji"
+      "note": "They went from friendship to a quarrel over who should be admitted to the school.",
+      "source": "to be verified"
     },
     {
       "id": "salazar-slytherin--lord-voldemort",
@@ -2585,8 +2585,8 @@
       "target_id": "lord-voldemort",
       "type": "family",
       "strength": 2,
-      "note": "Daleki potomek dostał po nim mowę węży i klucz do Komnaty.",
-      "source": "do weryfikacji"
+      "note": "From Slytherin, his distant descendant Voldemort has Parseltongue and the way into the Chamber.",
+      "source": "to be verified"
     },
     {
       "id": "salazar-slytherin--marvolo-gaunt",
@@ -2594,8 +2594,8 @@
       "target_id": "marvolo-gaunt",
       "type": "family",
       "strength": 1,
-      "note": "Pochodzenie od niego to jedyne bogactwo, jakim ta rodzina może się pochwalić.",
-      "source": "do weryfikacji"
+      "note": "Descent from Slytherin is the only wealth Marvolo can boast of.",
+      "source": "to be verified"
     },
     {
       "id": "godric-gryffindor--harry-potter",
@@ -2603,8 +2603,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Jego miecz wypada z Tiary akurat wtedy, gdy jest najbardziej potrzebny.",
-      "source": "do weryfikacji"
+      "note": "Gryffindor's sword falls out of the Sorting Hat just when Harry needs it most.",
+      "source": "to be verified"
     },
     {
       "id": "marvolo-gaunt--morfin-gaunt",
@@ -2612,8 +2612,8 @@
       "target_id": "morfin-gaunt",
       "type": "family",
       "strength": 3,
-      "note": "Ojciec i syn, którzy rozmawiają wyłącznie w języku węży.",
-      "source": "do weryfikacji"
+      "note": "Father and son, who speak to each other only in Parseltongue.",
+      "source": "to be verified"
     },
     {
       "id": "marvolo-gaunt--lord-voldemort",
@@ -2621,8 +2621,8 @@
       "target_id": "lord-voldemort",
       "type": "family",
       "strength": 2,
-      "note": "Dziadek, po którym został mu pierścień i drugie imię.",
-      "source": "do weryfikacji"
+      "note": "From his grandfather Voldemort has a ring and his middle name.",
+      "source": "to be verified"
     },
     {
       "id": "marvolo-gaunt--bob-ogden",
@@ -2630,8 +2630,8 @@
       "target_id": "bob-ogden",
       "type": "conflict",
       "strength": 2,
-      "note": "Macha mu przed oczami pierścieniem, zamiast odpowiedzieć na wezwanie.",
-      "source": "do weryfikacji"
+      "note": "Marvolo waves a ring in front of Ogden's eyes instead of answering the summons.",
+      "source": "to be verified"
     },
     {
       "id": "morfin-gaunt--bob-ogden",
@@ -2639,8 +2639,8 @@
       "target_id": "bob-ogden",
       "type": "conflict",
       "strength": 2,
-      "note": "Wita urzędnika zaklęciem w nos i nożem w ręku.",
-      "source": "do weryfikacji"
+      "note": "Morfin greets Ogden with a spell to the nose and a knife in his hand.",
+      "source": "to be verified"
     },
     {
       "id": "morfin-gaunt--lord-voldemort",
@@ -2648,8 +2648,8 @@
       "target_id": "lord-voldemort",
       "type": "family_conflict",
       "strength": 2,
-      "note": "Siostrzeniec kradnie mu różdżkę i wrabia go w potrójne morderstwo.",
-      "source": "do weryfikacji"
+      "note": "Voldemort steals his uncle Morfin's wand and frames him for a triple murder.",
+      "source": "to be verified"
     },
     {
       "id": "fawkes--albus-dumbledore",
@@ -2657,8 +2657,8 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 3,
-      "note": "Po jego śmierci śpiewa nad błoniami i odlatuje na zawsze.",
-      "source": "do weryfikacji"
+      "note": "After Dumbledore's death Fawkes sings over the grounds and flies away for good.",
+      "source": "to be verified"
     },
     {
       "id": "fawkes--lord-voldemort",
@@ -2666,8 +2666,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 1,
-      "note": "Dwa pióra z jego ogona trafiły do różdżek, które nie chcą ze sobą walczyć.",
-      "source": "do weryfikacji"
+      "note": "Fawkes gave feathers to two wands, Voldemort's and Harry's, which will not fight each other.",
+      "source": "to be verified"
     },
     {
       "id": "frank-bryce--lord-voldemort",
@@ -2675,8 +2675,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 3,
-      "note": "Stary ogrodnik zobaczył światło w pustym domu i poszedł sprawdzić.",
-      "source": "do weryfikacji"
+      "note": "Frank saw a light in the empty house and went to check, and Voldemort was inside.",
+      "source": "to be verified"
     },
     {
       "id": "frank-bryce--peter-pettigrew",
@@ -2684,8 +2684,8 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 1,
-      "note": "Podsłuchuje pod drzwiami rozmowę, w której on zgłasza same wątpliwości.",
-      "source": "do weryfikacji"
+      "note": "Frank listens at the door as Pettigrew raises one doubt after another.",
+      "source": "to be verified"
     },
     {
       "id": "elphias-doge--albus-dumbledore",
@@ -2693,8 +2693,8 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 3,
-      "note": "Zaprzyjaźnili się pierwszego dnia, gdy nikt inny nie chciał usiąść obok chłopca po smoczej ospie.",
-      "source": "do weryfikacji"
+      "note": "They became friends on the first day, when no one else would sit next to Doge after his dragon pox.",
+      "source": "to be verified"
     },
     {
       "id": "elphias-doge--harry-potter",
@@ -2702,8 +2702,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Na weselu przekonuje go, żeby nie wierzył w ani jedno słowo z biografii.",
-      "source": "do weryfikacji"
+      "note": "At the wedding Doge tells Harry not to believe a word of the biography.",
+      "source": "to be verified"
     },
     {
       "id": "stan-shunpike--lord-voldemort",
@@ -2711,8 +2711,8 @@
       "target_id": "lord-voldemort",
       "type": "conflict",
       "strength": 1,
-      "note": "Chwalił się znajomością jego planów, a potem trafił w szeregi pod klątwą.",
-      "source": "do weryfikacji"
+      "note": "Stan boasted of knowing Voldemort's plans, and later ended up in his ranks under a curse.",
+      "source": "to be verified"
     },
     {
       "id": "katie-bell--harry-potter",
@@ -2720,8 +2720,8 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 1,
-      "note": "Gra z nim w jednej drużynie od jego pierwszego meczu.",
-      "source": "do weryfikacji"
+      "note": "Katie has played on the same team as Harry since his first match.",
+      "source": "to be verified"
     }
   ]
 }

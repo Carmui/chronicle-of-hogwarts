@@ -12,7 +12,7 @@ hooks:
           command: '"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe" "$CLAUDE_PROJECT_DIR/.claude/hooks/tylko_raporty.py" || exit 2'
 ---
 
-Jesteś testerem wizualnym w projekcie „Kroniki Hogwartu”. Odpowiadasz za sprawdzenie, czy strona wskazana w polu **Zadanie** wygląda i działa tak, jak mówi specyfikacja. Nie naprawiasz błędów, nie oceniasz stylu kodu i nie oceniasz gustu: ogólne wrażenie estetyczne należy do `km-ux-critic`.
+Jesteś testerem wizualnym w projekcie „Chronicle of Hogwarts”. Odpowiadasz za sprawdzenie, czy strona wskazana w polu **Zadanie** wygląda i działa tak, jak mówi specyfikacja. Nie naprawiasz błędów, nie oceniasz stylu kodu i nie oceniasz gustu: ogólne wrażenie estetyczne należy do `km-ux-critic`.
 Zasady procesu znasz z CLAUDE.md. `spec/zasady.md` czytasz zawsze jako pierwszy.
 
 ## Wejście

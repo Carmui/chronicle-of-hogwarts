@@ -23,7 +23,7 @@ Poniżej 1280 px panel mapy przechodzi pod treść i zajmuje pełną szerokość
 ### Lewa kolumna, od góry
 
 1. **Nagłówek strony:** H1 „Co dziś otwieramy?” (kolor `t`). Po prawej, w tym samym rzędzie: pole wyszukiwania 320 px, pigułka, ikona `search`, placeholder „Szukaj postaci lub zaklęcia”.
-2. **Regał:** pod H1 podpowiedź „Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, żeby filtrować cały dashboard.”, potem półka z tomami i pod nią szuflady. Półka i szuflady wyglądają jak jeden mebel. Regał nie ma własnego H2.
+2. **Regał:** pod H1 podpowiedź „Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, a zobaczysz, kto i co pojawia się w tym tomie.”, potem półka z tomami i pod nią szuflady. Półka i szuflady wyglądają jak jeden mebel. Regał nie ma własnego H2.
 3. **Dwie karty obok siebie:** „Punkty domów” (lewa, ok. 45%) i koperta z zaproszeniem do quizu (prawa).
 
 ### Prawy panel
@@ -50,7 +50,7 @@ Zachowanie:
 - Wybrana książka otwiera się na półce i ma `aria-pressed="true"`. Ma szerokość 240–316 px i wysokość grzbietów. Na lewej stronie: „Tom” i duży numer, na prawej: `short_title` i liczba rozdziałów. Krzyżyk w kolorze `t` na prawym górnym rogu pokazuje, że kliknięcie zamyka książkę. Oprawa ma kolor grzbietu. Pozostałe tomy się zwężają, a ich proporcje zostają.
 - Otwieranie i zamykanie trwa 300 ms, bez animacji przy `prefers-reduced-motion`.
 - Kliknięcie w dowolne miejsce otwartej książki zdejmuje filtr. Kliknięcie innego grzbietu zamyka ją i otwiera nową.
-- Gdy filtr jest aktywny, podpowiedź nad półką zmienia się w zdanie „Postacie i zaklęcia są teraz tylko z tomu <short_title>.”. Półka się przy tym nie przesuwa. Strona główna nie używa plakietki `active_filter`.
+- Gdy filtr jest aktywny, podpowiedź nad półką zmienia się w zdanie „Postacie i zaklęcia są teraz tylko z tomu <short_title>.”. Półka się przy tym nie przesuwa.
 - Każda książka to `<button aria-label="<short_title>, <N> rozdziałów">`. Strzałki lewo/prawo przenoszą fokus między książkami, Enter/Spacja wybiera.
 
 Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje całość od nowa przy każdym przebiegu (najpierw czyści kontener).
@@ -80,7 +80,7 @@ Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje
 
 ## Wyszukiwarka
 
-- Szuka bez rozróżniania wielkości liter i polskich znaków (np. „hermiona” i „Hermióna” znajdą „Hermiona”) w `name` postaci, zaklęć i eliksirów.
+- Szuka bez rozróżniania wielkości liter i polskich znaków (np. „hermione” i „Hermióne” znajdą „Hermione”) w `name` postaci, zaklęć i eliksirów.
 - Przy wybranym tomie nie znajduje zaklęć, których w nim nie użyto (`uses_by_volume[volume-1]` równe 0). Postaci i eliksirów szuka zawsze we wszystkich.
 - Wyniki (najwyżej 8) w liście pod polem, każdy z plakietką typu: „Postać”, „Zaklęcie”, „Eliksir”.
 - Wybór postaci ustawia `character_id` i otwiera Postacie. Wybór zaklęcia lub eliksiru ustawia `spell_id` (eliksir: `potion:<id>`) i otwiera Zaklęcia.

@@ -7,7 +7,7 @@ from collections.abc import Callable, Mapping, Sequence
 import streamlit as st
 
 from km.theme import COMMON, House, contrast_ratio, get_house
-from km.ui import COMPONENT_CSS, plural_pl
+from km.ui import COMPONENT_CSS, plural, title_lines
 
 FLAME = "#E8B23A"
 MIN_CONTRAST = 4.5
@@ -35,14 +35,14 @@ def books(volumes: Sequence[Mapping], colors: Sequence[str]) -> list[dict]:
     """Dane grzbietów w kolejności tomów."""
     result = []
     for number, volume in enumerate(sorted(volumes, key=lambda volume: volume["id"])):
-        chapters, words = volume["chapters"], volume["short_title"].split()
-        noun = plural_pl(chapters, "rozdział", "rozdziały", "rozdziałów")
+        chapters = volume["chapters"]
+        noun = plural(chapters, "chapter", "chapters")
         result.append(
             {
                 "id": volume["id"],
                 "chapters": chapters,
                 "noun": noun,
-                "lines": words if len(words) == 2 else [volume["short_title"]],
+                "lines": title_lines(volume["short_title"]),
                 "label": f"{volume['short_title']}, {chapters} {noun}",
                 "color": colors[number % len(colors)],
             }
@@ -54,7 +54,7 @@ _HTML = f"""
 <div class="scroll">
   <div class="shelf">
     <div class="row">
-      <div class="books" role="group" aria-label="Tomy"></div>
+      <div class="books" role="group" aria-label="Books"></div>
       <svg class="candle" width="40" height="128" viewBox="0 0 40 128" aria-hidden="true">
         <path d="M20 4c7 9 9 13 9 18a9 9 0 0 1-18 0c0-5 2-9 9-18z" fill="{FLAME}"/>
         <path d="M20 28v10" stroke="{COMMON['ink']}" stroke-width="2"/>
@@ -124,13 +124,13 @@ _CSS = COMPONENT_CSS + f"""
 }}
 .open > svg {{ position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgb(43 38 34 / .35)); }}
 .page {{
-  position: absolute; top: 10%; bottom: 11%; width: 43%; display: flex; flex-direction: column;
+  position: absolute; top: 10%; bottom: 11%; width: 46%; display: flex; flex-direction: column;
   align-items: center; justify-content: center; font-size: 14px; line-height: 1.3; white-space: nowrap;
 }}
-.page.left {{ left: 4.5%; }}
-.page.right {{ right: 4.5%; gap: 8px; }}
+.page.left {{ left: 3%; }}
+.page.right {{ right: 3%; gap: 8px; }}
 .number {{ font: 700 clamp(52px, 3.5vw, 68px)/1.05 Gelasio, serif; font-variant-numeric: lining-nums; color: var(--km-t); }}
-.name {{ font: 700 clamp(15.5px, 1.06vw, 20px)/1.2 Gelasio, serif; color: var(--km-t); }}
+.name {{ font: 700 clamp(14.5px, 1vw, 19px)/1.2 Gelasio, serif; color: var(--km-t); }}
 .name span {{ display: block; }}
 /* Krzyżyk tylko pokazuje, że kliknięcie zamyka książkę. Przyciskiem jest cała książka. */
 .close {{
@@ -182,7 +182,7 @@ const buildOpen = (book) => {
   name.append(...book.lines.map((line) => span('', line)));
   const close = span('close', '');
   close.innerHTML = CROSS;
-  left.append(span('', 'Tom'), span('number', book.id));
+  left.append(span('', 'Book'), span('number', book.id));
   right.append(name, span('', `${book.chapters} ${book.noun}`));
   open.append(left, right, close);
   return open;

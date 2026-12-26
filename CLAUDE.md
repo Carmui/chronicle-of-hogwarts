@@ -1,6 +1,6 @@
-# Kroniki Hogwartu
+# Chronicle of Hogwarts
 
-Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Cały interfejs, razem z nazwą aplikacji, jest po polsku.
+Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Cały interfejs, adresy stron i dane są po angielsku, a specyfikacje, raporty i komentarze po polsku.
 
 ## Zanim zaczniesz
 

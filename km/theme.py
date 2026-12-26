@@ -64,7 +64,7 @@ HOUSES: dict[str, House] = {
 }
 
 DEFAULT_HOUSE = "gryffindor"
-SKIP_LABEL = "Przejdź do treści"
+SKIP_LABEL = "Skip to content"
 
 # Podpis pod wykresem. Ten sam styl na stronie i w komponentach v2 (km.ui.COMPONENT_CSS).
 SAMPLE_CSS = ".km-sample { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--km-ink2); }"
@@ -98,7 +98,6 @@ SEL_PAGE = ".st-key-km_page"
 SEL_A11Y = ".st-key-km_a11y"
 SEL_PILLS = '[class*="st-key-km_pills_"]'
 SEL_PILL = '[class*="st-key-km_pill_"]'
-SEL_ACTIVE_FILTER = '[class*="st-key-km_active_"]'
 SEL_EMPTY = '[class*="st-key-km_empty_"]'
 
 
@@ -108,7 +107,7 @@ def get_house() -> House:
 
 
 def set_house(key: str) -> None:
-    """Ustawia motyw sesji i parametr `?dom=`. Nieznany klucz jest ignorowany.
+    """Ustawia motyw sesji i parametr `?house=`. Nieznany klucz jest ignorowany.
 
     Nagłówek i style powstają przed treścią strony, więc wywołuj ją w callbacku:
 
@@ -124,7 +123,7 @@ def set_house(key: str) -> None:
     if key not in HOUSES:
         return
     st.session_state["house"] = key
-    st.query_params["dom"] = key
+    st.query_params["house"] = key
 
 
 def contrast_ratio(fg: str, bg: str) -> float:
@@ -137,6 +136,18 @@ def contrast_ratio(fg: str, bg: str) -> float:
 
     lighter, darker = sorted((luminance(fg), luminance(bg)), reverse=True)
     return (lighter + 0.05) / (darker + 0.05)
+
+
+def search_css(key: str) -> str:
+    """Pole wyszukiwania o kluczu `key`: zaokrąglone, z lupą po lewej. Wysokość ustala strona."""
+    field = f".st-key-{key} {SEL_INPUT}"
+    return f"""
+{field} {{ position: relative; padding-left: 32px; border-radius: 999px; }}
+{field}::before {{
+  content: ""; position: absolute; left: 16px; top: calc(50% - 10px); width: 20px; height: 20px;
+  background: var(--km-ink2); {icon_mask("search")}
+}}
+"""
 
 
 def _variables(house: House) -> str:
@@ -244,12 +255,6 @@ def _controls_css() -> str:
   background: var(--km-d); border-color: var(--km-d); color: var(--km-on-dark);
 }}
 {dots}
-
-{SEL_ACTIVE_FILTER} {{
-  width: fit-content; gap: 10px; padding: 0 16px; min-height: 38px; border-radius: 999px;
-  background: var(--km-card); border: 1px solid var(--km-line); font-size: 15px;
-}}
-{SEL_ACTIVE_FILTER} button {{ padding: 0; min-height: 36px; color: var(--km-t); }}
 
 {SEL_EMPTY} {{ align-items: center; gap: 14px; padding: 40px 20px; text-align: center; }}
 .km-empty {{ margin: 0; font-size: 16px; color: var(--km-ink2); }}

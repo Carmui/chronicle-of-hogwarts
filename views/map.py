@@ -104,12 +104,12 @@ def sea(places: list[dict], selected: str) -> None:
         film = None
     with st.container(key="ma_sea"):
         with st.container(key="ma_title"):
-            page_header("Mapa miejsc", "Plany filmowe i trasa, która je łączy")
+            page_header("Map of Places", "Film locations and the route linking them")
         parchment_map(load_geo()[0], places, selected, film, key="ma_map", on_pick=pick_place)
         if films:
             with st.container(key="ma_films"):
-                st.html('<p class="caption">Część filmu</p>')
-                options = [Pill(None, "Wszystkie"), *(Pill(value, value) for value in films)]
+                st.html('<p class="caption">Film</p>')
+                options = [Pill(None, "All"), *(Pill(value, value) for value in films)]
                 filter_pills("ma_film", options, film, choose_film)
 
 
@@ -123,18 +123,19 @@ def photo_html(place: dict) -> str:
     )
     return (
         f'<figure><div class="print"><img src="app/static/places/{place["photo"]}" alt="{escape(place["photo_alt"])}"></div>'
-        f"<figcaption>Fot. {author}, Wikimedia Commons, {licence}</figcaption></figure>"
+        f"<figcaption>Photo: {author}, Wikimedia Commons, {licence}</figcaption></figure>"
     )
 
 
 def place_panel(place: dict) -> None:
     texts = "".join(
         f"<h3>{title}</h3><p>{escape(place[field])}</p>"
-        for title, field in (("W filmie", "in_film"), ("Na miejscu", "on_site"))
+        for title, field in (("In the film", "in_film"), ("On site", "on_site"))
         if place[field]
     )
+    role = place["role"][0].upper() + place["role"][1:]
     with st.container(key="ma_panel"):
-        st.html(f'{photo_html(place)}<p class="role">{escape(place["role"])}</p><h2>{escape(place["name"])}</h2>{texts}')
+        st.html(f'{photo_html(place)}<p class="role">{escape(role)}</p><h2>{escape(place["name"])}</h2>{texts}')
 
 
 def main() -> None:

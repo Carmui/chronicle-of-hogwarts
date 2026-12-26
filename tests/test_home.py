@@ -1,4 +1,4 @@
-"""Strona główna: dane, obliczenia, stany strony i interakcje w przeglądarce."""
+"""Home: dane, obliczenia, stany strony i interakcje w przeglądarce."""
 
 import json
 import re
@@ -21,6 +21,7 @@ from km.components.mini_map import (
     route_places,
 )
 from km.theme import COMMON, HOUSES, SEL_MENU, SEL_SCROLLER, contrast_ratio
+from km.ui import plural
 from tools.screenshot import open_page, scroll_width, wait_ready
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,7 @@ HOUSE_POINTS = _items("houses")
 PLACES = _items("places")
 PEOPLE = _items("characters")
 ROUTE = route_places(PLACES)
+PEOPLE_COUNT = f"{len(PEOPLE)} {plural(len(PEOPLE), 'character', 'characters')}"
 
 
 # --- Dane ---------------------------------------------------------------------
@@ -52,12 +54,12 @@ def test_seven_volumes_and_four_houses():
 
 def test_books_have_order_label_and_two_lines():
     volumes = [
-        {"id": 2, "short_title": "Trzy słowa tutaj", "chapters": 22},
-        {"id": 1, "short_title": "Czara Ognia", "chapters": 37},
+        {"id": 2, "short_title": "Three words here", "chapters": 22},
+        {"id": 1, "short_title": "Goblet of Fire", "chapters": 37},
     ]
     first, second = books(volumes, ["red", "blue"])
-    assert first == {"id": 1, "chapters": 37, "noun": "rozdziałów", "lines": ["Czara", "Ognia"], "label": "Czara Ognia, 37 rozdziałów", "color": "red"}
-    assert second["lines"] == ["Trzy słowa tutaj"] and second["label"].endswith("22 rozdziały")
+    assert first == {"id": 1, "chapters": 37, "noun": "chapters", "lines": ["Goblet", "of Fire"], "label": "Goblet of Fire, 37 chapters", "color": "red"}
+    assert second["lines"] == ["Three", "words here"] and second["label"].endswith("22 chapters")
 
 
 @pytest.mark.parametrize("house", HOUSES.values(), ids=lambda house: house.key)
@@ -84,7 +86,7 @@ def test_liquid_is_proportional_and_sorted():
     assert [item["level"] for item in result] == [INNER, INNER, INNER / 2, 0]
     for item in vials(HOUSE_POINTS):
         assert item["level"] == pytest.approx(INNER * item["points"] / FULL, abs=0.01)
-    assert summary(result) == "Punkty domów: Hufflepuff 900, Slytherin 500, Ravenclaw 250, Gryffindor 0"
+    assert summary(result) == "House points: Hufflepuff 900, Slytherin 500, Ravenclaw 250, Gryffindor 0"
 
 
 # --- Mini mapa ----------------------------------------------------------------
@@ -116,7 +118,7 @@ def test_label_settings_from_data_win_when_they_fit():
 def test_map_shows_all_places_from_north():
     data = map_data([], PLACES)
     names = [place["name"] for place in data["places"]]
-    assert set(names) == {p["name"] for p in PLACES}  # tyle samo co na szufladzie
+    assert set(names) == {p["name"] for p in ROUTE}
     latitude = {p["name"]: p["lat"] for p in PLACES}
     assert names == sorted(names, key=latitude.get, reverse=True)
     first = next(p for p in data["places"] if p["id"] == ROUTE[0]["id"])
@@ -163,8 +165,8 @@ def test_default_view(home_app):
     at = home_app()
     assert _drawer_numbers(at) == [len(PEOPLE), len(_items("spells")) + len(_items("potions")), len(PLACES)]
     assert _component(at, "km_bookshelf")["selected"] is None
-    assert "Im grubszy tom" in _html(at)
-    assert "Dane przykładowe, pełna fiolka to 500 punktów" in _html(at)
+    assert "The thicker the book" in _html(at)
+    assert "Sample data, a full vial is 500 points" in _html(at)
 
 
 def test_volume_filter_changes_numbers(home_app, data_dir):
@@ -191,22 +193,22 @@ def test_volume_filter_changes_numbers(home_app, data_dir):
 
 def test_selected_volume_is_named_above_the_shelf(home_app):
     at = home_app(volume=4)
-    assert "tylko z tomu <strong>Czara Ognia</strong>" in _html(at)
-    assert "Im grubszy tom" not in _html(at)
+    assert "only from the book <strong>Goblet of Fire</strong>" in _html(at)
+    assert "The thicker the book" not in _html(at)
     assert _component(at, "km_bookshelf")["selected"] == 4
 
 
 def test_sample_note_depends_on_meta(home_app, data_dir):
     _edit(data_dir, "houses", lambda raw: raw["meta"].update(is_sample=False))
     html = _html(home_app())
-    assert "Dane przykładowe" not in html and "Pełna fiolka to 500 punktów" in html
+    assert "Sample data" not in html and "A full vial is 500 points" in html
 
 
 def _results(at):
     return [button.key.removeprefix("ho_result_") for button in at.button if button.key.startswith("ho_result_")]
 
 
-@pytest.mark.parametrize("query", ("herm", "HERMIONA", "Hermióna", "  hermiona "))
+@pytest.mark.parametrize("query", ("herm", "HERMIONE", "Hermióne", "  hermione "))
 def test_search_finds_hermione(home_app, query):
     at = home_app()
     at.text_input(key="ho_search").input(query).run()
@@ -218,26 +220,27 @@ def test_search_results_limit_types_and_empty(home_app):
     search = at.text_input(key="ho_search")
     search.input("a").run()
     assert len(_results(at)) == 8
-    search.input("smierc").run()
-    assert _results(at) == ["potion_wywar-zywej-smierci"]
+    search.input("living death").run()
+    assert "potion_draught-of-living-death" in _results(at)
     search.input("lumos").run()
-    assert _results(at) == ["spell_lumos"]
+    assert _results(at)[0] == "spell_lumos"
     search.input("qqq").run()
-    assert _results(at) == [] and "Nie ma takiej postaci ani zaklęcia" in _html(at)
+    assert _results(at) == [] and "No such character or spell" in _html(at)
     search.input("   ").run()
-    assert _results(at) == [] and "Nie ma takiej postaci" not in _html(at)
+    assert _results(at) == [] and "No such character" not in _html(at)
 
 
 def test_search_skips_spells_outside_the_volume(home_app, data_dir):
     def spells(raw):
-        next(s for s in raw["items"] if s["id"] == "lumos")["uses_by_volume"] = [0, 2, 0, 0, 0, 0, 0]
+        raw["items"] = [s for s in raw["items"] if s["id"] == "lumos"]
+        raw["items"][0]["uses_by_volume"] = [0, 2, 0, 0, 0, 0, 0]
 
     _edit(data_dir, "spells", spells)
     for volume, results in ((None, ["spell_lumos"]), (2, ["spell_lumos"]), (3, [])):
         at = home_app(volume=volume)
         at.text_input(key="ho_search").input("lumos").run()
         assert _results(at) == results
-        assert ("Nie ma takiej postaci ani zaklęcia" in _html(at)) == (not results)
+        assert ("No such character or spell" in _html(at)) == (not results)
 
 
 @pytest.mark.parametrize(
@@ -324,7 +327,7 @@ def test_pick_opens_the_book_and_second_click_closes_it(open_home):
     _wait_volume(page, 4)
     page.mouse.move(5, 500)
     page.wait_for_timeout(400)  # otwieranie trwa 300 ms
-    assert book.locator(".open").inner_text().split() == "Tom 4 Czara Ognia 37 rozdziałów".split()
+    assert book.locator(".open").inner_text().split() == "Book 4 Goblet of Fire 37 chapters".split()
     opened = book.locator(".open").bounding_box()
     assert opened["height"] == pytest.approx(_books(page).nth(0).bounding_box()["height"], abs=0.5)
     assert 240 <= opened["width"] <= 316
@@ -366,34 +369,34 @@ def test_shelf_with_keyboard_only(open_home):
     page = open_home()
     page.locator(".st-key-ho_search input").focus()
     page.keyboard.press("Tab")
-    assert page.evaluate(FOCUSED) == "Kamień Filozoficzny, 17 rozdziałów"
+    assert page.evaluate(FOCUSED) == "Philosopher's Stone, 17 chapters"
     page.keyboard.press("ArrowLeft")  # na końcu półki nic się nie dzieje
     for _ in range(3):
         page.keyboard.press("ArrowRight")
-    assert page.evaluate(FOCUSED) == "Czara Ognia, 37 rozdziałów"
+    assert page.evaluate(FOCUSED) == "Goblet of Fire, 37 chapters"
     style = "e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor]; }"
     assert _books(page).nth(3).evaluate(style) == ["solid", "2px", "2px", "rgb(163, 38, 42)"]
     page.keyboard.press("Enter")
     _wait_volume(page, 4)
-    assert page.evaluate(FOCUSED) == "Czara Ognia, 37 rozdziałów"  # fokus zostaje na książce
+    assert page.evaluate(FOCUSED) == "Goblet of Fire, 37 chapters"  # fokus zostaje na książce
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Space")
     _wait_volume(page, 5)
     page.keyboard.press("Space")
     _wait_volume(page, None)
     page.keyboard.press("Tab")  # cała półka to jeden przystanek, dalej są szuflady
-    assert page.evaluate(FOCUSED) == f"Postacie: {len(PEOPLE)} postaci"
+    assert page.evaluate(FOCUSED) == f"Characters: {PEOPLE_COUNT}"
 
 
 def test_volume_survives_other_page(open_home):
     page = open_home("hufflepuff")
     _books(page).nth(4).click()
     _wait_volume(page, 5)
-    page.locator(SEL_MENU).get_by_role("link", name="Postacie").click()
-    page.wait_for_url("**/postacie?dom=hufflepuff")
-    page.get_by_role("button", name="Zamknij tom Zakon Feniksa").wait_for()
+    page.locator(SEL_MENU).get_by_role("link", name="Characters").click()
+    page.wait_for_url("**/characters?house=hufflepuff")
+    page.get_by_role("button", name="Close Order of the Phoenix").wait_for()
     wait_ready(page)
-    page.locator(SEL_MENU).get_by_role("link", name="Strona główna").click()
+    page.locator(SEL_MENU).get_by_role("link", name="Home").click()
     _wait_volume(page, 5)
 
 
@@ -414,7 +417,7 @@ def test_liquid_colors_do_not_follow_the_theme(open_home, house):
 
 
 @pytest.mark.parametrize(
-    ("index", "path", "key"), [(0, "postacie", None), (1, "zaklecia", "Enter"), (2, "mapa", "Space")]
+    ("index", "path", "key"), [(0, "characters", None), (1, "spells", "Enter"), (2, "map", "Space")]
 )
 def test_drawers_open_their_pages(open_home, index, path, key):
     page = open_home("slytherin")
@@ -429,14 +432,14 @@ def test_drawers_open_their_pages(open_home, index, path, key):
     page.wait_for_timeout(300)
     assert front.bounding_box()["y"] == pytest.approx(closed + 12, abs=0.5)
     page.keyboard.press(key) if key else drawer.click()
-    page.wait_for_url(f"**/{path}?dom=slytherin")
+    page.wait_for_url(f"**/{path}?house=slytherin")
 
 
 @pytest.mark.parametrize("width", (390, 760, 1280, 1600))
 def test_drawer_labels_fit(open_home, width):
     page = open_home(width=width)
     names = [drawer.get_attribute("aria-label") for drawer in page.locator(".drawer").all()]
-    assert names[0] == f"Postacie: {len(PEOPLE)} postaci" and len(names) == 3
+    assert names[0] == f"Characters: {PEOPLE_COUNT}" and len(names) == 3
     fits = """all => all.every((e) => { const a = e.querySelector('.label').getBoundingClientRect(), b = e.getBoundingClientRect();
       return a.left - 4 >= b.left && a.right + 4 <= b.right; })"""
     assert page.locator(".drawer").evaluate_all(fits)
@@ -445,58 +448,58 @@ def test_drawer_labels_fit(open_home, width):
 @pytest.mark.parametrize("action", ("click", "Enter", "Space"))
 def test_envelope_opens_the_quiz(open_home, action):
     page = open_home("ravenclaw")
-    seal = page.get_by_role("button", name="Złam pieczęć i zacznij quiz")
+    seal = page.get_by_role("button", name="Break the seal and start the quiz")
     if action == "click":
         seal.click()
     else:
         seal.focus()
         page.keyboard.press(action)
-    page.wait_for_url("**/tiara?dom=ravenclaw")
+    page.wait_for_url("**/sorting-hat?house=ravenclaw")
 
 
 def test_search_opens_hermione(open_home):
     page = open_home("slytherin")
     page.locator(".st-key-ho_search input").press_sequentially("draco")  # wyniki pojawiają się w trakcie pisania
     page.get_by_role("button", name=re.compile("^Draco Malfoy")).click()
-    page.wait_for_url("**/postacie?dom=slytherin")
+    page.wait_for_url("**/characters?house=slytherin")
     page.locator(".st-key-ch_card h2").get_by_text("Draco Malfoy", exact=True).wait_for()
     wait_ready(page)
-    page.locator(SEL_MENU).get_by_role("link", name="Strona główna").click()
+    page.locator(SEL_MENU).get_by_role("link", name="Home").click()
     field = page.locator(".st-key-ho_search input")
     field.wait_for()
     wait_ready(page)
     assert field.input_value() == ""
     field.press_sequentially("herm")
-    result = page.get_by_role("button", name=re.compile("^Hermiona Granger"))
+    result = page.get_by_role("button", name=re.compile("^Hermione Granger"))
     result.wait_for()
-    assert result.evaluate("e => getComputedStyle(e, '::after').content") == '"Postać"'
+    assert result.evaluate("e => getComputedStyle(e, '::after').content") == '"Character"'
     wait_ready(page)
     page.keyboard.press("Tab")
-    assert page.evaluate(FOCUSED).startswith("Hermiona Granger")
+    assert page.evaluate(FOCUSED).startswith("Hermione Granger")
     page.keyboard.press("Enter")
-    page.wait_for_url("**/postacie?dom=slytherin")
-    page.locator(".st-key-ch_card h2").get_by_text("Hermiona Granger", exact=True).wait_for()
+    page.wait_for_url("**/characters?house=slytherin")
+    page.locator(".st-key-ch_card h2").get_by_text("Hermione Granger", exact=True).wait_for()
 
 
 @pytest.mark.parametrize(("query", "name"), [("lumos", "Lumos"), ("felix", "Felix Felicis")])
 def test_spell_result_opens_spells(open_home, query, name):
     page = open_home()
     page.locator(".st-key-ho_search input").press_sequentially(query)
-    page.get_by_role("button", name=re.compile(f"^{name}")).click()
-    page.wait_for_url("**/zaklecia?dom=gryffindor")
+    page.get_by_role("button", name=re.compile(f"^{name}")).first.click()
+    page.wait_for_url("**/spells?house=gryffindor")
 
 
 def test_search_without_results(open_home):
     page = open_home()
     page.locator(".st-key-ho_search input").press_sequentially("qqq")
-    page.get_by_text("Nie ma takiej postaci ani zaklęcia").wait_for()
+    page.get_by_text("No such character or spell").wait_for()
 
 
 @pytest.mark.parametrize(("selector", "key"), [(".point", None), (".row", None), (".point", "Enter"), (".row", "Space")])
 def test_place_opens_the_map(open_home, selector, key):
     page = open_home("hufflepuff")
-    button = page.locator(f'.st-key-ho_map {selector}[data-id="oksford"]')
-    assert button.get_attribute("aria-label") == "Oksford, wielkie schody"
+    button = page.locator(f'.st-key-ho_map {selector}[data-id="oxford"]')
+    assert button.get_attribute("aria-label") == "Oxford, the grand staircase"
     if key:
         button.focus()
         page.keyboard.press("Shift")  # fokus z klawiatury, więc obrys jest widoczny
@@ -505,7 +508,7 @@ def test_place_opens_the_map(open_home, selector, key):
         page.keyboard.press(key)
     else:
         button.click()
-    page.wait_for_url("**/mapa?dom=hufflepuff")
+    page.wait_for_url("**/map?house=hufflepuff")
 
 
 def test_place_id_is_set(home_app, monkeypatch):

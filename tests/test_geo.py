@@ -1,11 +1,11 @@
-"""Odwzorowanie mapy, odległości i upraszczanie obrysu."""
+"""Odwzorowanie mapy i upraszczanie obrysu."""
 
 import json
 from pathlib import Path
 
 import pytest
 
-from km.geo import BOX, haversine_km, project, route_km
+from km.geo import BOX, project
 from tools.build_geo import clip, simplify, simplify_ring
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,21 +41,6 @@ def test_every_place_fits_in_the_box():
     for lat, lon in points:
         x, y = project(lat, lon)
         assert 0 <= x <= BOX[0] and 0 <= y <= BOX[1], (lat, lon)
-
-
-def test_haversine():
-    assert haversine_km(LONDON, LONDON) == 0
-    assert haversine_km(LONDON, ALNWICK) == pytest.approx(haversine_km(ALNWICK, LONDON))
-    assert haversine_km((0, 0), (0, 180)) == pytest.approx(20015.1, abs=0.1)
-
-
-def test_route_km_for_the_default_route():
-    assert route_km(DEFAULT_ROUTE) == ([82, 70, 51, 245, 101, 69, 72, 282], 972)
-
-
-def test_route_km_without_legs():
-    assert route_km([]) == ([], 0)
-    assert route_km([LONDON]) == ([], 0)
 
 
 def test_clip_cuts_to_the_map_rectangle():

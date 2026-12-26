@@ -6,7 +6,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from km.theme import SEL_APP, SEL_PILLS
-from km.ui import icon, normalize, plural_pl, sample_text, sort_key_pl, volume_squares
+from km.ui import icon, normalize, plural, sample_text, sort_key_pl, title_lines, volume_squares
 
 
 def test_sort_key_pl_follows_the_polish_alphabet():
@@ -32,14 +32,26 @@ def test_normalize():
 @pytest.mark.parametrize(
     ("numbers", "form"),
     [
-        ([1], "przystanek"),
-        ([2, 3, 4, 22, 23, 24, 102, 104], "przystanki"),
-        ([0, 5, 11, 12, 13, 14, 15, 20, 21, 25, 31, 100, 101, 111, 112, 114], "przystanków"),
+        ([1], "stop"),
+        ([0, 2, 5, 11, 21, 101], "stops"),
     ],
 )
-def test_plural_pl(numbers, form):
+def test_plural(numbers, form):
     for n in numbers:
-        assert plural_pl(n, "przystanek", "przystanki", "przystanków") == form, n
+        assert plural(n, "stop", "stops") == form, n
+
+
+@pytest.mark.parametrize(
+    ("title", "lines"),
+    [
+        ("Goblet of Fire", ["Goblet", "of Fire"]),
+        ("Order of the Phoenix", ["Order of", "the Phoenix"]),
+        ("Deathly Hallows", ["Deathly", "Hallows"]),
+        ("Quidditch", ["Quidditch"]),
+    ],
+)
+def test_title_lines(title, lines):
+    assert title_lines(title) == lines
 
 
 def test_icon_points_to_a_local_file():
@@ -51,15 +63,15 @@ def test_icon_points_to_a_local_file():
 def test_volume_squares_describe_every_volume():
     html = volume_squares([1, 7])
     assert html.count('role="img"') == 7
-    assert 'aria-label="Tom 1: występuje"' in html
-    assert 'aria-label="Tom 2: nie występuje"' in html
+    assert 'aria-label="Book 1: appears"' in html
+    assert 'aria-label="Book 2: does not appear"' in html
 
 
 def test_sample_text():
-    detail = "pełna fiolka to 500 punktów"
-    assert sample_text({"is_sample": True}) == "Dane przykładowe"
-    assert sample_text({"is_sample": True}, detail) == "Dane przykładowe, pełna fiolka to 500 punktów"
-    assert sample_text({"is_sample": False}, detail) == "Pełna fiolka to 500 punktów"
+    detail = "a full vial is 500 points"
+    assert sample_text({"is_sample": True}) == "Sample data"
+    assert sample_text({"is_sample": True}, detail) == "Sample data, a full vial is 500 points"
+    assert sample_text({"is_sample": False}, detail) == "A full vial is 500 points"
     assert sample_text({"is_sample": False}) == ""
 
 
@@ -73,10 +85,10 @@ def clear(): st.session_state["choice"] = None
 
 theme.inject_css()
 ui.page_header("Tytuł <b>", "Opis **3** <i>osób</i>")
-ui.filter_pills("tt", [ui.Pill(None, "Wszystkie"), ui.Pill("a", "A", house="gryffindor")],
+ui.filter_pills("tt", [ui.Pill(None, "All"), ui.Pill("a", "A", house="gryffindor")],
                 st.session_state["choice"], choose)
 if st.session_state["choice"]:
-    ui.active_filter("tt", "Filtr", st.session_state["choice"], clear)
+    ui.volume_book("tt", 3, clear)
 else:
     ui.empty_state("tt", "Pusto", "Pokaż", lambda: choose("a"))
 ui.sample_note({"is_sample": True})
@@ -97,10 +109,11 @@ def test_shared_elements_keep_state_outside_widgets():
     assert not at.exception
     html = "".join(element.proto.body for element in at.html)
     assert "Tytuł &lt;b&gt;" in html and "<strong>3</strong> &lt;i&gt;" in html
-    assert html.count("Dane przykładowe") == 2
-    assert "Dane przykładowe, opis &lt;i&gt;" in html
+    assert html.count("Sample data") == 2
+    assert "Sample data, opis &lt;i&gt;" in html
 
-    at.button(key="km_clear_tt").click().run()
+    assert at.button(key="tt_close_volume").label == "Close Prisoner of Azkaban"
+    at.button(key="tt_close_volume").click().run()
     assert at.session_state["choice"] is None
     at.button(key="km_reset_tt").click().run()
     assert at.session_state["choice"] == "a"
@@ -118,7 +131,7 @@ def test_shared_elements_in_the_browser(browser, tmp_path):
     with serve(script) as url, browser.new_context() as context:
         page = context.new_page()
         page.goto(url)
-        pills = page.get_by_role("button", name="Wszystkie"), page.get_by_role("button", name="A", exact=True)
+        pills = page.get_by_role("button", name="All"), page.get_by_role("button", name="A", exact=True)
         pills[1].wait_for()
         wait_ready(page)
         assert [pill.get_attribute("aria-pressed") for pill in pills] == ["false", "true"]
@@ -129,7 +142,7 @@ def test_shared_elements_in_the_browser(browser, tmp_path):
         page.wait_for_function("e => e.getAttribute('aria-pressed') === 'true'", arg=pills[0].element_handle())
 
         # Wybór klawiaturą nie gubi fokusu, choć Streamlit tworzy przycisk od nowa.
-        for key, name in (("Enter", "A"), ("Space", "Wszystkie")):
+        for key, name in (("Enter", "A"), ("Space", "All")):
             page.keyboard.press("Tab" if name == "A" else "Shift+Tab")
             page.keyboard.press(key)
             page.wait_for_function(
@@ -145,7 +158,7 @@ def test_shared_elements_in_the_browser(browser, tmp_path):
         assert page.get_by_role("button", name="Prawa").bounding_box()["x"] > row["x"] + 100
 
         # Podpis wygląda tak samo na stronie i w komponencie.
-        for text in ("Dane przykładowe, opis <i>", "Podpis w komponencie"):
+        for text in ("Sample data, opis <i>", "Podpis w komponencie"):
             style = page.get_by_text(text).evaluate("e => [getComputedStyle(e).fontSize, getComputedStyle(e).color]")
             assert style == ["12.5px", "rgb(95, 86, 78)"], text
         mask = page.get_by_role("button", name="W górę").evaluate("e => getComputedStyle(e, '::before').maskImage")

@@ -77,7 +77,7 @@ export default function ({ data, parentElement, setTriggerValue }) {
     if (card) pick(card);
   };
   group.onkeydown = (event) => {
-    // Przytrzymany Enter z „Następne pytanie” nie może wybrać odpowiedzi w nowym pytaniu.
+    // Przytrzymany Enter z „Next question” nie może wybrać odpowiedzi w nowym pytaniu.
     if (event.repeat && event.key === 'Enter') event.preventDefault();
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     const index = cards.indexOf(event.target.closest('.card'));

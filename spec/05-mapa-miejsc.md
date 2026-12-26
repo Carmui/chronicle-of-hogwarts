@@ -45,12 +45,12 @@ Filtr tomu (`volume`) nie dotyczy tej strony: miejsca mają części filmu, nie 
 
 ## Dane
 
-`places.json`, wszystkie `"do weryfikacji"`:
+`places.json`, wszystkie `"to be verified"`:
 
 | id | Nazwa | lat | lon | role | route_order |
 |---|---|---|---|---|---|
-| `londyn` | Londyn | 51.5320 | -0.1240 | dworzec King's Cross | 1 |
-| `oksford` | Oksford | 51.7500 | -1.2560 | wielkie schody | 2 |
+| `london` | London | 51.5320 | -0.1240 | dworzec King's Cross | 1 |
+| `oxford` | Oxford | 51.7500 | -1.2560 | wielkie schody | 2 |
 | `lacock` | Lacock | 51.4147 | -2.1170 | sale lekcyjne | 3 |
 | `gloucester` | Gloucester | 51.8675 | -2.2466 | szkolne korytarze | 4 |
 | `malham-cove` | Malham Cove | 54.0730 | -2.1580 | wapienny klif | 5 |

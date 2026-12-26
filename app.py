@@ -1,4 +1,4 @@
-"""Kroniki Hogwartu: stan domyślny, motyw, nagłówek i nawigacja."""
+"""Chronicle of Hogwarts: stan domyślny, motyw, nagłówek i nawigacja."""
 
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from km import ui
 from km.data import DataError
 from km.theme import DEFAULT_HOUSE, HOUSES, get_house, inject_css, set_house
 
-APP_NAME = "Kroniki Hogwartu"
+APP_NAME = "Chronicle of Hogwarts"
 ICON = Path(__file__).parent / "static" / "icons" / "moon.svg"
 
 
@@ -16,8 +16,8 @@ def init_state() -> None:
     """Ustawia brakujące klucze wspólne (spec/zasady.md §7)."""
     state = st.session_state
     if "house" not in state:
-        # `?dom=` czytamy tylko przy wejściu. Później motyw zmienia set_house().
-        requested = st.query_params.get("dom")
+        # `?house=` czytamy tylko przy wejściu. Później motyw zmienia set_house().
+        requested = st.query_params.get("house")
         state["house"] = requested if requested in HOUSES else DEFAULT_HOUSE
     state.setdefault("volume", None)
     state.setdefault("character_id", "hermione-granger")
@@ -28,7 +28,7 @@ def init_state() -> None:
 
 
 def header(pages: list, current) -> None:
-    query = {"dom": st.session_state["house"]}
+    query = {"house": st.session_state["house"]}
     with st.container(key="km_header", horizontal=True, vertical_alignment="center"):
         with st.container(key="km_logo", horizontal=True, vertical_alignment="center"):
             st.page_link(pages[0], label=APP_NAME, query_params=query)
@@ -38,7 +38,7 @@ def header(pages: list, current) -> None:
                     st.page_link(page, query_params=query)
         with st.container(key="km_theme", horizontal=True, vertical_alignment="center"):
             st.html(
-                f'<span class="km-theme-name">Motyw: <strong>{get_house().name}</strong></span>',
+                f'<span class="km-theme-name">Theme: <strong>{get_house().name}</strong></span>',
                 width="content",
             )
             for key, house in HOUSES.items():
@@ -52,11 +52,11 @@ def header(pages: list, current) -> None:
 
 
 pages = [
-    st.Page("views/home.py", title="Strona główna", default=True),
-    st.Page("views/characters.py", title="Postacie", url_path="postacie"),
-    st.Page("views/spells.py", title="Zaklęcia i eliksiry", url_path="zaklecia"),
-    st.Page("views/map.py", title="Mapa miejsc", url_path="mapa"),
-    st.Page("views/quiz.py", title="Tiara Przydziału", url_path="tiara"),
+    st.Page("views/home.py", title="Home", default=True),
+    st.Page("views/characters.py", title="Characters", url_path="characters"),
+    st.Page("views/spells.py", title="Spells & Potions", url_path="spells"),
+    st.Page("views/map.py", title="Map of Places", url_path="map"),
+    st.Page("views/quiz.py", title="Sorting Hat", url_path="sorting-hat"),
 ]
 page = st.navigation(pages, position="hidden")
 st.set_page_config(

@@ -28,11 +28,11 @@ from tools.screenshot import open_page, screenshot_full, scroll_width, serve, wa
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWS = {
-    "home": ("views/home.py", "Strona główna"),
-    "postacie": ("views/characters.py", "Postacie"),
-    "zaklecia": ("views/spells.py", "Zaklęcia i eliksiry"),
-    "mapa": ("views/map.py", "Mapa miejsc"),
-    "tiara": ("views/quiz.py", "Tiara Przydziału"),
+    "home": ("views/home.py", "Home"),
+    "characters": ("views/characters.py", "Characters"),
+    "spells": ("views/spells.py", "Spells & Potions"),
+    "map": ("views/map.py", "Map of Places"),
+    "sorting-hat": ("views/quiz.py", "Sorting Hat"),
 }
 
 
@@ -66,7 +66,7 @@ def test_default_state():
 @pytest.mark.parametrize(("value", "house"), [("ravenclaw", "ravenclaw"), ("xyz", "gryffindor"), ("", "gryffindor")])
 def test_house_from_address(value, house):
     at = _app()
-    at.query_params["dom"] = value
+    at.query_params["house"] = value
     at.run()
     assert at.session_state["house"] == house
     assert not at.exception and not at.error
@@ -76,7 +76,7 @@ def test_house_button_sets_session_and_address():
     at = _app().run()
     at.button(key="km_house_slytherin").click().run()
     assert at.session_state["house"] == "slytherin"
-    assert at.query_params["dom"] == "slytherin"
+    assert at.query_params["house"] == "slytherin"
     at.switch_page("views/quiz.py").run()
     assert at.session_state["house"] == "slytherin"
 
@@ -112,7 +112,7 @@ def test_data_error_leaves_header_working(data_dir):
     (data_dir / "places.json").write_text("{", encoding="utf-8")
     at = _app().run()
     assert not at.exception
-    assert at.error[0].value.startswith("data/places.json: niepoprawny JSON")
+    assert at.error[0].value.startswith("data/places.json: invalid JSON")
     at.button(key="km_house_ravenclaw").click().run()
     assert at.session_state["house"] == "ravenclaw"
     at.switch_page("views/characters.py").run()
@@ -157,7 +157,7 @@ def _expect_house(page, key):
           return color(header, 'backgroundColor') === dark && color(`${content} h1`, 'color') === main
             && pressed.includes(label);
         }""",
-        arg=[SEL_HEADER, SEL_PAGE, _rgb(house.dd), _rgb(house.t), f"Motyw: {house.name}"],
+        arg=[SEL_HEADER, SEL_PAGE, _rgb(house.dd), _rgb(house.t), f"Theme: {house.name}"],
         timeout=10_000,
     )
 
@@ -166,7 +166,7 @@ def _expect_house(page, key):
 def test_direct_address(open_app, name):
     page = open_app(name)
     title = VIEWS[name][1]
-    assert page.title() == f"{title} · Kroniki Hogwartu"
+    assert page.title() == f"{title} · Chronicle of Hogwarts"
     assert page.locator(f"{SEL_NAV_ACTIVE} a").inner_text() == title
     assert page.locator(f"{SEL_MENU} a[aria-current=page]").count() == 1
     assert page.locator(f"{SEL_PAGE} h1").count() == 1
@@ -175,7 +175,7 @@ def test_direct_address(open_app, name):
 def test_menu_opens_every_page_and_keeps_house(open_app):
     page = open_app()
     page.evaluate("window.kmSamePage = true")
-    page.get_by_role("button", name="Motyw: Hufflepuff").click()
+    page.get_by_role("button", name="Theme: Hufflepuff").click()
     _expect_house(page, "hufflepuff")
     for name, (_, title) in [*list(VIEWS.items())[1:], ("home", VIEWS["home"])]:
         page.locator(SEL_MENU).get_by_role("link", name=title, exact=True).click()
@@ -183,20 +183,20 @@ def test_menu_opens_every_page_and_keeps_house(open_app):
         page.locator(SEL_NAV_ACTIVE).get_by_text(title, exact=True).wait_for()
         _expect_house(page, "hufflepuff")
         path = "" if name == "home" else name
-        assert re.search(rf"/{path}\?dom=hufflepuff$", page.url)
+        assert re.search(rf"/{path}\?house=hufflepuff$", page.url)
     assert page.evaluate("window.kmSamePage") is True  # bez przeładowania strony
 
 
 def test_address_follows_the_house_after_going_back(open_app):
-    page = open_app("mapa")
+    page = open_app("map")
     for key in ("slytherin", "ravenclaw"):
-        page.get_by_role("button", name=f"Motyw: {HOUSES[key].name}").click()
+        page.get_by_role("button", name=f"Theme: {HOUSES[key].name}").click()
         _expect_house(page, key)
-        page.wait_for_url(f"**/mapa?dom={key}")
+        page.wait_for_url(f"**/map?house={key}")
     entries = page.evaluate("history.length")
     for _ in range(2):  # do wpisów sprzed obu zmian motywu
         page.go_back()
-        page.wait_for_url("**/mapa?dom=ravenclaw")
+        page.wait_for_url("**/map?house=ravenclaw")
         wait_ready(page)
         _expect_house(page, "ravenclaw")
     assert page.evaluate("history.length") == entries  # „Dalej” nadal działa
@@ -205,7 +205,7 @@ def test_address_follows_the_house_after_going_back(open_app):
 
 
 def test_address_follows_the_house_after_a_quick_menu_click(open_app):
-    page = open_app("mapa", house="gryffindor")
+    page = open_app("map", house="gryffindor")
     # Najgorszy moment: adres ma już nowy dom, a link w menu jeszcze poprzedni. Kliknięcie
     # dociera do serwera dopiero wtedy, gdy przebieg po zmianie domu jest skończony.
     page.evaluate(
@@ -222,18 +222,18 @@ def test_address_follows_the_house_after_a_quick_menu_click(open_app):
             queueMicrotask(() => link.click());
           };
         }""",
-        [SEL_MENU, "Postacie"],
+        [SEL_MENU, "Characters"],
     )
-    page.get_by_role("button", name="Motyw: Slytherin").click()
+    page.get_by_role("button", name="Theme: Slytherin").click()
     page.wait_for_function("Boolean(window.kmRelease)")
-    page.locator(f'{SEL_THEME} button[aria-label="Motyw: Slytherin"][aria-pressed="true"]').wait_for()
+    page.locator(f'{SEL_THEME} button[aria-label="Theme: Slytherin"][aria-pressed="true"]').wait_for()
     page.wait_for_timeout(500)  # nagłówek i jego skrypt mają już nowy dom
     page.evaluate("window.kmRelease()")
     page.wait_for_timeout(500)  # adres sprzed kliknięcia menu też byłby poprawny
-    page.wait_for_function("title => document.title.startsWith(title)", arg="Postacie ·")
+    page.wait_for_function("title => document.title.startsWith(title)", arg="Characters ·")
     _expect_house(page, "slytherin")
     wait_ready(page)
-    page.wait_for_url("**/postacie?dom=slytherin", timeout=5_000)
+    page.wait_for_url("**/characters?house=slytherin", timeout=5_000)
     page.reload()
     _expect_house(page, "slytherin")
 
@@ -286,8 +286,8 @@ def test_header_script_keeps_one_set_of_listeners(open_app):
     start = page.evaluate("kmActive()")
     assert start["observers"] == 1
     assert min(start.values()) >= 1
-    for key, title in (("slytherin", "Postacie"), ("ravenclaw", "Mapa miejsc"), ("hufflepuff", "Strona główna")):
-        page.get_by_role("button", name=f"Motyw: {HOUSES[key].name}").click()
+    for key, title in (("slytherin", "Characters"), ("ravenclaw", "Map of Places"), ("hufflepuff", "Home")):
+        page.get_by_role("button", name=f"Theme: {HOUSES[key].name}").click()
         _expect_house(page, key)
         page.locator(SEL_MENU).get_by_role("link", name=title, exact=True).click()
         page.wait_for_function("title => document.title.startsWith(title)", arg=f"{title} ·")
@@ -297,20 +297,20 @@ def test_header_script_keeps_one_set_of_listeners(open_app):
 
 
 def test_logo_opens_home(open_app):
-    page = open_app("mapa")
+    page = open_app("map")
     page.locator(f"{SEL_LOGO} a").click()
-    page.wait_for_function("document.title.startsWith('Strona główna')")
+    page.wait_for_function("document.title.startsWith('Home')")
 
 
 def test_two_sessions_have_independent_houses(open_app):
     first, second = open_app(), open_app()
-    first.get_by_role("button", name="Motyw: Slytherin").click()
+    first.get_by_role("button", name="Theme: Slytherin").click()
     _expect_house(first, "slytherin")
-    second.get_by_role("button", name="Motyw: Ravenclaw").click()
+    second.get_by_role("button", name="Theme: Ravenclaw").click()
     _expect_house(second, "ravenclaw")
     # Kolejny przebieg pierwszej sesji nie może przejąć motywu drugiej.
-    first.locator(SEL_MENU).get_by_role("link", name="Postacie").click()
-    first.wait_for_function("document.title.startsWith('Postacie')")
+    first.locator(SEL_MENU).get_by_role("link", name="Characters").click()
+    first.wait_for_function("document.title.startsWith('Characters')")
     _expect_house(first, "slytherin")
     _expect_house(second, "ravenclaw")
 
@@ -372,7 +372,7 @@ def test_narrow_header_fits_and_keeps_words_whole(open_app, width):
 
 @pytest.mark.parametrize("width", (360, 390, 600, 779, 880, 899))
 def test_header_has_two_rows_below_900(open_app, width):
-    page = open_app("tiara", width=width)
+    page = open_app("sorting-hat", width=width)
     logo, menu, theme = (page.locator(s).bounding_box() for s in (SEL_LOGO, SEL_MENU, SEL_THEME))
     assert menu["y"] >= logo["y"] + logo["height"]
     assert menu["height"] <= 60
@@ -419,7 +419,7 @@ def test_menu_focus_outline_is_fully_visible(open_app, width):
 def test_house_switch_is_accessible(open_app):
     page = open_app(house="slytherin")
     buttons = page.locator(f"{SEL_THEME} button")
-    assert [b.get_attribute("aria-label") for b in buttons.all()] == [f"Motyw: {h.name}" for h in HOUSES.values()]
+    assert [b.get_attribute("aria-label") for b in buttons.all()] == [f"Theme: {h.name}" for h in HOUSES.values()]
     assert [b.get_attribute("aria-pressed") for b in buttons.all()] == ["false", "true", "false", "false"]
     box = buttons.first.bounding_box()
     assert (box["width"], box["height"]) == (38, 38)
@@ -435,14 +435,14 @@ def test_house_switch_is_accessible(open_app):
         page.wait_for_function(
             """label => { const e = document.activeElement;
               return e.ariaLabel === label && e.ariaPressed === 'true' && e.matches(':focus-visible'); }""",
-            arg=f"Motyw: {HOUSES[house].name}",
+            arg=f"Theme: {HOUSES[house].name}",
         )
 
 
 def test_menu_link_keeps_focus_after_enter(open_app):
     page = open_app()
     page.locator(f"{SEL_MENU} a").first.focus()
-    for step, title in (("Tab", "Postacie"), ("Tab", "Zaklęcia i eliksiry"), ("Shift+Tab", "Postacie")):
+    for step, title in (("Tab", "Characters"), ("Tab", "Spells & Potions"), ("Shift+Tab", "Characters")):
         page.keyboard.press(step)
         page.keyboard.press("Enter")
         page.wait_for_function("title => document.title.startsWith(title)", arg=f"{title} ·")
@@ -458,18 +458,18 @@ def test_menu_link_keeps_focus_after_enter(open_app):
 
 def test_mouse_click_elsewhere_does_not_bring_focus_back(open_app):
     page = open_app()
-    page.get_by_role("button", name="Motyw: Slytherin").click()
+    page.get_by_role("button", name="Theme: Slytherin").click()
     _expect_house(page, "slytherin")
     page.locator(f"{SEL_PAGE} h1").click()
     page.evaluate("document.activeElement.blur()")
     page.locator(f"{SEL_MENU} a").nth(1).evaluate("e => e.click()")
-    page.wait_for_function("document.title.startsWith('Postacie')")
+    page.wait_for_function("document.title.startsWith('Characters')")
     wait_ready(page)
     assert page.evaluate("document.activeElement.closest('button')") is None
 
 
 def test_skip_link_moves_focus_past_the_header(open_app):
-    page = open_app("postacie")
+    page = open_app("characters")
     url = page.url
     page.keyboard.press("Tab")
     page.keyboard.press("Enter")
@@ -506,7 +506,7 @@ def test_browser_uses_only_local_resources_without_console_errors(browser, app_u
         page.on("console", lambda m: messages.append(m.text)
                 if m.type in ("error", "warning") and "/_stcore/" not in m.location["url"] else None)  # fmt: skip
         page.on("pageerror", lambda error: messages.append(str(error)))
-        open_page(page, app_url, "postacie", "ravenclaw")
+        open_page(page, app_url, "characters", "ravenclaw")
         loaded = page.evaluate("[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)")
     assert {"Gelasio", "Inter"} <= {family.strip('"') for family in loaded}
     assert any(url.endswith("/app/static/icons/moon.svg") for url in requests)

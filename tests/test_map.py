@@ -1,4 +1,4 @@
-"""Mapa miejsc: dane, etykiety, trasa, panel ze zdjęciem, filtr części filmu i przeglądarka."""
+"""Map of Places: dane, etykiety, trasa, panel ze zdjęciem, filtr części filmu i przeglądarka."""
 
 import json
 import math
@@ -21,7 +21,7 @@ PLACES = json.loads((ROOT / "data/places.json").read_text(encoding="utf-8"))["it
 BY_ID = {place["id"]: place for place in PLACES}
 ROUTE = [p["id"] for p in sorted((p for p in PLACES if p["route_order"]), key=lambda p: p["route_order"])]
 SIZES = ((1280, 880), (1600, 900), (1920, 911))
-FILMS = {"londyn": ["1", "7.2"], "glenfinnan": ["2", "3"], "malham-cove": ["7.1"]}
+FILMS = {"london": ["1", "7.2"], "glenfinnan": ["2", "3"], "malham-cove": ["7.1"]}
 
 
 def _write_films(folder, extra=0):
@@ -49,7 +49,7 @@ def test_places_are_complete():
     assert len(PLACES) >= 9 and [BY_ID[stop]["route_order"] for stop in ROUTE] == list(range(1, len(ROUTE) + 1))
     for place in PLACES:
         assert place["in_film"] and place["on_site"] and place["films"], place["id"]
-        assert place["source"] != "do weryfikacji", place["id"]
+        assert place["source"] != "to be verified", place["id"]
 
 
 def test_every_photo_is_small_and_has_a_free_licence():
@@ -74,13 +74,13 @@ def test_labels_do_not_collide(height, selected):
 
 
 def test_map_data_numbers_dimming_and_summary():
-    orders = {"durham": 5, "londyn": 9}
+    orders = {"durham": 5, "london": 9}
     places = [{**p, "films": FILMS.get(p["id"], []), "route_order": orders.get(p["id"])} for p in PLACES]
     data = map_data([], places, "durham", "7.2")
     points = {p["id"]: p for p in data["places"]}
-    assert (points["durham"]["stop"], points["londyn"]["stop"], points["oksford"]["stop"]) == (1, 2, None)
-    assert [p["id"] for p in data["places"] if not p["dim"]] == ["londyn"]
-    assert data["summary"] == "Trasa zwiedzania: Durham, Londyn. Miejsca z części 7.2: Londyn."
+    assert (points["durham"]["stop"], points["london"]["stop"], points["oxford"]["stop"]) == (1, 2, None)
+    assert [p["id"] for p in data["places"] if not p["dim"]] == ["london"]
+    assert data["summary"] == "Sightseeing route: Durham, London. Places from film 7.2: London."
     assert not any(p["dim"] for p in map_data([], places, "durham", None)["places"])
 
 
@@ -117,6 +117,7 @@ def _assert_place(at, place_id):
     """Mapa i panel pokazują to samo miejsce."""
     html, place = _html(at), BY_ID[place_id]
     assert _map(at)["selected"] == place_id
+    assert f'<p class="role">{escape(place["role"][0].upper() + place["role"][1:])}</p>' in html
     assert all(text in html for text in (f"<h2>{place['name']}</h2>", escape(place["in_film"]), escape(place["on_site"])))
     assert f'src="app/static/places/{place["photo"]}"' in html and escape(place["photo_alt"]) in html
     for text, url in (("photo_author", "photo_url"), ("photo_license", "photo_license_url")):
@@ -127,8 +128,8 @@ def test_default_view_opens_the_first_stop(map_app):
     at = map_app()
     _assert_place(at, ROUTE[0])
     stops = {p["id"]: p["stop"] for p in _map(at)["places"]}
-    assert stops == {stop: number for number, stop in enumerate(ROUTE, start=1)}
-    assert "Plany filmowe i trasa, która je łączy" in _html(at)
+    assert stops == dict.fromkeys(BY_ID) | {stop: number for number, stop in enumerate(ROUTE, start=1)}
+    assert "Film locations and the route linking them" in _html(at)
 
 
 @pytest.mark.parametrize("place_id", BY_ID)
@@ -144,27 +145,27 @@ def test_missing_photo_and_text_leave_no_empty_parts(map_app, data_dir):
     path = data_dir / "places.json"
     raw = json.loads(path.read_text(encoding="utf-8"))
     item = next(item for item in raw["items"] if item["id"] == "durham")
-    item.update({field: None for field in item if field.startswith("photo")} | {"on_site": None, "source": "do weryfikacji"})
+    item.update({field: None for field in item if field.startswith("photo")} | {"on_site": None, "source": "to be verified"})
     path.write_text(json.dumps(raw), encoding="utf-8")
     html = _html(map_app(place_id="durham"))
-    assert "<h2>Durham</h2>" in html and "W filmie" in html
-    assert "<img" not in html and "Fot." not in html and "Na miejscu" not in html and "None" not in html
+    assert "<h2>Durham</h2>" in html and "In the film" in html
+    assert "<img" not in html and "Fot." not in html and "On site" not in html and "None" not in html
 
 
 def test_place_survives_another_page(map_app):
-    at = map_app(place_id="oksford")
+    at = map_app(place_id="oxford")
     at.switch_page("views/quiz.py").run()
     at.switch_page("views/map.py").run()
-    _assert_place(at, "oksford")
+    _assert_place(at, "oxford")
 
 
 def test_film_filter(map_app, data_dir):
     _write_films(data_dir)
     at = map_app()
     pills = [button.label for button in at.button if button.key.startswith("km_pill_ma_film_")]
-    assert pills == ["Wszystkie", "1", "2", "3", "7.1", "7.2"] and "Część filmu" in _html(at)
+    assert pills == ["All", "1", "2", "3", "7.1", "7.2"] and ">Film<" in _html(at)
     at.button(key="km_pill_ma_film_7.2").click().run()
-    assert [p["id"] for p in _map(at)["places"] if not p["dim"]] == ["londyn"]
+    assert [p["id"] for p in _map(at)["places"] if not p["dim"]] == ["london"]
     at.button(key="km_pill_ma_film_all").click().run()
     assert not any(p["dim"] for p in _map(at)["places"])
 
@@ -176,7 +177,7 @@ def test_film_filter_disappears_without_films(map_app, data_dir):
         item["films"] = []
     path.write_text(json.dumps(raw), encoding="utf-8")
     at = map_app(ma_film="3")  # wybór sprzed zmiany danych
-    assert not any(key.startswith("km_pill_ma_film") for key in _keys(at)) and "Część filmu" not in _html(at)
+    assert not any(key.startswith("km_pill_ma_film") for key in _keys(at)) and ">Film<" not in _html(at)
     assert not any(p["dim"] for p in _map(at)["places"])
 
 
@@ -197,7 +198,7 @@ def open_map(browser, app_url):
     """Otwiera stronę w osobnej sesji. Błędy konsoli przerywają test na końcu."""
     contexts, messages = [], []
 
-    def opener(house="gryffindor", size=(1280, 880), url=app_url, name="mapa", **options):
+    def opener(house="gryffindor", size=(1280, 880), url=app_url, name="map", **options):
         context = browser.new_context(viewport={"width": size[0], "height": size[1]}, **options)
         contexts.append(context)
         page = context.new_page()
@@ -205,7 +206,7 @@ def open_map(browser, app_url):
                 if m.type in ("error", "warning") and "/_stcore/" not in m.location["url"] else None)  # fmt: skip
         page.on("pageerror", lambda error: messages.append(str(error)))
         open_page(page, url, name, house)
-        if name == "mapa":
+        if name == "map":
             page.locator(".st-key-ma_map .feet g").first.wait_for(state="attached")
         return page
 
@@ -295,9 +296,9 @@ def test_layout_matches_the_mockup(open_map, size):
     assert panel == {"x": size[0] - side, "y": 76, "width": side, "height": size[1] - 76}
     title = page.locator(".km-page-header h1").bounding_box()
     assert (title["x"], title["y"]) == (40, 108) and title["height"] < 60
-    expected = {1280: (718, 742), 1920: (981, 767)}.get(size[0])  # Londyn na makiecie
+    expected = {1280: (718, 742), 1920: (981, 767)}.get(size[0])  # London na makiecie
     if expected:
-        box = _point(page, "londyn").bounding_box()
+        box = _point(page, "london").bounding_box()
         assert (box["x"] + 13, box["y"] + 13) == pytest.approx(expected, abs=2)
 
 
@@ -348,7 +349,7 @@ def test_point_label_and_keyboard_open_the_card(open_map):
     page = open_map("slytherin")
     _point(page, "goathland").locator(".label").click()
     _wait_place(page, "goathland")
-    assert _point(page, "goathland").get_attribute("aria-label") == "Goathland, stacja w wiosce"
+    assert _point(page, "goathland").get_attribute("aria-label") == "Goathland, village station"
     _point(page, "durham").focus()
     page.keyboard.press("Shift")  # fokus z klawiatury, więc obrys jest widoczny
     style = "e => [getComputedStyle(e).outlineWidth, getComputedStyle(e).outlineColor]"
@@ -382,32 +383,33 @@ def test_place_survives_other_page_in_browser(open_map):
     page = open_map()
     _point(page, "durham").click()
     _wait_place(page, "durham")
-    page.locator(SEL_MENU).get_by_role("link", name="Tiara Przydziału").click()
-    page.wait_for_url("**/tiara*")
-    page.get_by_role("button", name="Zaczynamy").wait_for()
+    page.locator(SEL_MENU).get_by_role("link", name="Sorting Hat").click()
+    page.wait_for_url("**/sorting-hat*")
+    page.get_by_role("button", name="Begin").wait_for()
     wait_ready(page)
-    page.locator(SEL_MENU).get_by_role("link", name="Mapa miejsc").click()
-    page.wait_for_url("**/mapa*")
+    page.locator(SEL_MENU).get_by_role("link", name="Map of Places").click()
+    page.wait_for_url("**/map*")
     _wait_place(page, "durham")
 
 
 def test_place_from_home_page(open_map):
     page = open_map("hufflepuff", name="home")
     page.locator('.st-key-ho_map .row[data-id="lacock"]').click()
-    page.wait_for_url("**/mapa?dom=hufflepuff")
+    page.wait_for_url("**/map?house=hufflepuff")
     _wait_place(page, "lacock")
 
 
 @pytest.mark.parametrize("size", SIZES)
 def test_film_filter_and_long_route(open_map, films_url, size):
     page = open_map(size=size, url=films_url)
-    assert page.locator(".st-key-ma_films button").all_inner_texts() == ["Wszystkie", "1", "2", "3", "7.1", "7.2"]
+    assert page.locator(".st-key-ma_films button").all_inner_texts() == ["All", "1", "2", "3", "7.1", "7.2"]
     feet = page.locator(".st-key-ma_map .feet g").count()
     page.get_by_role("button", name="7.1", exact=True).press("Enter")
-    page.locator('.st-key-ma_map [data-id="londyn"].dim').wait_for()
+    page.locator('.st-key-ma_map [data-id="london"].dim').wait_for()
     wait_ready(page)
     dimmed = page.locator(".st-key-ma_map .point.dim")
-    assert dimmed.count() == 12 and _point(page, "malham-cove").get_attribute("class") == "point left on"
+    points = page.locator(".st-key-ma_map .point").count()
+    assert dimmed.count() == points - 1 and _point(page, "malham-cove").get_attribute("class") == "point left on"
     assert dimmed.first.locator(".dot").evaluate("e => getComputedStyle(e).opacity") == "0.3"
     assert page.locator(".st-key-ma_map .feet g").count() == feet
     pills = page.locator(".st-key-ma_films").bounding_box()

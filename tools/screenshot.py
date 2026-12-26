@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from km.theme import HOUSES, SEL_APP, SEL_PAGE, SEL_SCROLLER  # noqa: E402
 
-PAGES = ("home", "postacie", "zaklecia", "mapa", "tiara")
+PAGES = ("home", "characters", "spells", "map", "sorting-hat")
 WIDTHS = (1280, 1600)
 HEIGHT = 1000
 START_TIMEOUT_S = 60
@@ -87,7 +87,7 @@ def open_page(page: Page, url: str, name: str = "home", house: str | None = None
     Kontener strony pojawia się przed końcem przebiegu, więc o końcu decyduje `wait_ready`.
     """
     path = "" if name == "home" else name
-    query = f"?dom={house}" if house else ""
+    query = f"?house={house}" if house else ""
     page.goto(f"{url.rstrip('/')}/{path}{query}")
     page.wait_for_selector(SEL_PAGE)
     wait_ready(page)

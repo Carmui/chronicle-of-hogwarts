@@ -11,19 +11,19 @@ from km.theme import HOUSES
 from km.ui import volume_squares
 
 ROWS = (
-    ("alias", "Znany też jako"),
-    ("born", "Urodziny"),
-    ("died", "Śmierć"),
-    ("ancestry", "Pochodzenie"),
-    ("occupation", "Zajęcie"),
+    ("alias", "Also known as"),
+    ("born", "Born"),
+    ("died", "Died"),
+    ("ancestry", "Ancestry"),
+    ("occupation", "Occupation"),
     ("quidditch", "Quidditch"),
-    ("groups", "Należy do"),
+    ("groups", "Member of"),
     ("patronus", "Patronus"),
-    ("animagus", "Animag"),
-    ("boggart", "Bogin"),
-    ("looks", "Wygląd"),
-    ("wand", "Różdżka"),
-    ("wand_core", "Rdzeń"),
+    ("animagus", "Animagus"),
+    ("boggart", "Boggart"),
+    ("looks", "Appearance"),
+    ("wand", "Wand"),
+    ("wand_core", "Core"),
 )
 
 FEW_ROWS = 5  # do tylu wierszy portret jest duży i stoi nad nazwiskiem
@@ -77,7 +77,7 @@ def card_html(character: Mapping) -> str:
         f'<div class="ch-portrait" aria-hidden="true">{escape(character["initials"])}</div>'
         f'<div><h2>{escape(character["name"])}</h2>{subtitle}</div></div>'
         f"{f'<dl style="--rows:{len(filled)}">{rows}</dl>' if rows else ''}"
-        f"<h3>Występuje w tomach</h3>{volume_squares(character['volumes'])}</div>"
+        f"<h3>Appears in books</h3>{volume_squares(character['volumes'])}</div>"
     )
 
 

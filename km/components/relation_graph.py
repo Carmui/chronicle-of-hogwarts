@@ -13,15 +13,15 @@ from dataclasses import asdict, dataclass
 import streamlit as st
 
 from km.theme import COMMON, HOUSES
-from km.ui import COMPONENT_CSS, icon, plural_pl, sort_key_pl
+from km.ui import COMPONENT_CSS, icon, plural, sort_key_pl
 
 MAX_NEIGHBOURS = 12
 # Znaczek na linii → podpis i ikona. Kolejność obowiązuje w legendzie.
 TYPES = {
-    "friend": ("przyjaźń", "heart"),
-    "family": ("rodzina", "home"),
-    "teacher": ("nauczyciel", "book"),
-    "conflict": ("konflikt", "close"),
+    "friend": ("friendship", "heart"),
+    "family": ("family", "home"),
+    "teacher": ("teacher", "book"),
+    "conflict": ("conflict", "close"),
 }
 # Typ relacji → jego znaczki. Kolejność obowiązuje w grupach na okręgu.
 BADGES = {
@@ -60,8 +60,8 @@ class Neighbour:
     def type_label(self) -> str:
         """Kim ta osoba jest dla osoby w środku. W relacji `teacher` nauczycielem jest `source_id`."""
         if self.relation["type"] == "teacher" and self.relation["target_id"] == self.person["id"]:
-            return "uczeń"
-        return " i ".join(TYPES[badge][0] for badge in BADGES[self.relation["type"]])
+            return "student"
+        return " and ".join(TYPES[badge][0] for badge in BADGES[self.relation["type"]])
 
 
 def neighbours(
@@ -422,7 +422,7 @@ def hidden_text(count: int) -> str:
     """Napis o relacjach, które nie zmieściły się na okręgu. Pusty, gdy widać wszystkie."""
     if not count:
         return ""
-    return f"Ukryto {count} {plural_pl(count, 'słabszą relację', 'słabsze relacje', 'słabszych relacji')}"
+    return f"{count} weaker {plural(count, 'relationship', 'relationships')} hidden"
 
 
 def relation_graph(
@@ -468,7 +468,7 @@ def relation_graph(
     _component(
         key=key,
         data={
-            "label": f"Relacje: {character['name']}",
+            "label": f"Relationships: {character['name']}",
             "legend": [{"type": key, "label": label, "icon": icon(name, 16)} for key, (label, name) in TYPES.items()],
             "center": {
                 "id": character["id"],

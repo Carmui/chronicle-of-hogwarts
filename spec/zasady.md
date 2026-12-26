@@ -1,20 +1,22 @@
-# Zasady projektu „Kroniki Hogwartu”
+# Zasady projektu „Chronicle of Hogwarts”
 
 Ten plik czyta każdy agent przed każdym zadaniem. Jest nadrzędny wobec specyfikacji stron: gdy coś się kłóci, wygrywa ten plik, a konflikt opisz w raporcie.
 
 ## 1. Produkt
 
-Fanowski dashboard o świecie Harry'ego Pottera. Nazwa aplikacji to „Kroniki Hogwartu” (zawsze w tej formie). Cały interfejs jest wyłącznie po polsku. Estetyka: biblioteka czarodzieja (książki, pergamin, fiolki, koperta). Zasada nadrzędna: **każda ozdoba albo pokazuje dane, albo jest klikalna i dokądś prowadzi**. Czysta dekoracja jest dozwolona tylko jako tło dla takich elementów.
+Fanowski dashboard o świecie Harry'ego Pottera. Nazwa aplikacji to „Chronicle of Hogwarts” (zawsze w tej formie). Cały interfejs, adresy stron i dane są wyłącznie po angielsku (pisownia brytyjska, nazwy jak w brytyjskim wydaniu książek). Specyfikacje, raporty i komentarze w kodzie zostają po polsku. Estetyka: biblioteka czarodzieja (książki, pergamin, fiolki, koperta). Zasada nadrzędna: **każda ozdoba albo pokazuje dane, albo jest klikalna i dokądś prowadzi**. Czysta dekoracja jest dozwolona tylko jako tło dla takich elementów.
+
+**Teksty w specyfikacjach:** polskie napisy cytowane w `spec/01`–`06` opisują znaczenie tekstu. Obowiązująca angielska wersja jest w kodzie i w `data/`. Nowy napis piszemy od razu po angielsku.
 
 Pięć stron:
 
 | Strona | Plik | `url_path` | Specyfikacja |
 |---|---|---|---|
-| Strona główna | `views/home.py` | (domyślna) | `02-strona-glowna.md` |
-| Postacie | `views/characters.py` | `postacie` | `03-postacie.md` |
-| Zaklęcia i eliksiry | `views/spells.py` | `zaklecia` | `04-zaklecia-i-eliksiry.md` |
-| Mapa miejsc | `views/map.py` | `mapa` | `05-mapa-miejsc.md` |
-| Tiara Przydziału | `views/quiz.py` | `tiara` | `06-tiara-przydzialu.md` |
+| Home | `views/home.py` | (domyślna) | `02-strona-glowna.md` |
+| Characters | `views/characters.py` | `characters` | `03-postacie.md` |
+| Spells & Potions | `views/spells.py` | `spells` | `04-zaklecia-i-eliksiry.md` |
+| Map of Places | `views/map.py` | `map` | `05-mapa-miejsc.md` |
+| Sorting Hat | `views/quiz.py` | `sorting-hat` | `06-tiara-przydzialu.md` |
 
 ## 2. Technologia
 
@@ -31,7 +33,7 @@ app.py                       konfiguracja strony, stan domyślny, motyw, nagłó
 km/theme.py                  HOUSES, tokeny, get_house(), set_house(), inject_css(), selektory data-testid
 km/data.py                   wczytywanie, walidacja, st.cache_data, DataError
 km/ui.py                     elementy wspólne stron i pomocnicze funkcje tekstu (lista w 01)
-km/geo.py                    odwzorowanie mapy i haversine (bez importu Streamlita)
+km/geo.py                    odwzorowanie mapy (bez importu Streamlita)
 km/quiz_logic.py             logika quizu (bez importu Streamlita)
 km/components/<nazwa>.py     jeden komponent v2 na plik
 views/*.py                   strony
@@ -107,21 +109,21 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 |---|---|---|---|---|
 | `house` | `str` | `"gryffindor"` | aktywny motyw | nagłówek, wynik quizu |
 | `volume` | `int` 1–7 lub `None` | `None` | filtr tomu w całej aplikacji | półka, plakietka „Filtr” |
-| `character_id` | `str` | `"hermione-granger"` | wybrana postać | Postacie, wyszukiwarka, Zaklęcia |
+| `character_id` | `str` | `"hermione-granger"` | wybrana postać | Postacie, wyszukiwarka, Zaklęcia, Tiara |
 | `character_house_filter` | `str` lub `None` | `None` | filtr domu na liście postaci | Postacie, wynik quizu |
 | `spell_id` | `str` | `"expecto-patronum"` | wybrane zaklęcie | Zaklęcia, wyszukiwarka |
 | `place_id` | `str` lub `None` | `None` | wybrane miejsce na mapie | Mapa, mini mapa |
 | `quiz` | `dict` | `{"answers": {}, "step": 0, "done": False}` | stan quizu | Tiara |
 
 - Żaden z tych kluczy nie jest kluczem widżetu. Streamlit kasuje stan widżetu po zmianie strony, więc widżety mają własne klucze z prefiksem strony (np. `ch_search`), a wartość przepisujemy do kluczy wspólnych w callbacku.
-- Parametr `?dom=<klucz>` ustawia motyw przy wejściu. Błędna wartość daje `gryffindor` bez komunikatu o błędzie.
-- `st.page_link` i `st.switch_page` gubią parametry adresu, więc zawsze przekazuj `query_params={"dom": st.session_state.house}`.
+- Parametr `?house=<klucz>` ustawia motyw przy wejściu. Błędna wartość daje `gryffindor` bez komunikatu o błędzie.
+- `st.page_link` i `st.switch_page` gubią parametry adresu, więc zawsze przekazuj `query_params={"house": st.session_state.house}`.
 
 ## 8. Dane
 
 - Wszystko, co widać na ekranie, pochodzi z `data/*.json`. Liczby w tekstach liczymy z danych, nie wpisujemy ich na sztywno.
 - Schematy, minimalne liczności i reguły walidacji są w `dane.md`.
-- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło, dokładnie `"do weryfikacji"` albo, dla treści wymyślonych w projekcie, `"opracowanie własne"` (`dane.md`). Liczby ilustracyjne (punkty domów, użycia zaklęć) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Dane przykładowe”.
+- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło, dokładnie `"to be verified"` albo, dla treści wymyślonych w projekcie, `"own work"` (`dane.md`). Liczby ilustracyjne (punkty domów, użycia zaklęć) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Sample data”.
 - Opisy piszemy własnymi słowami.
 
 ## 9. Prawa autorskie
@@ -150,7 +152,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 3. Strona jest obejrzana na zrzutach w 4 motywach przy 1280 i 1600 px.
 4. Interakcje ze specyfikacji są sprawdzone w przeglądarce (Playwright), nie tylko w kodzie.
 5. Wszystkie kryteria odbioru ze specyfikacji są odhaczone albo opisane jako niespełnione.
-6. Raport `raporty/<agent>-<zadanie>-<runda>.md` (runda: `r0` pierwsze podejście, `r1`, `r2` poprawki) zawiera: zmienione pliki, odstępstwa od specyfikacji, prośby o zmiany w cudzych plikach, rekordy `"do weryfikacji"` i otwarte problemy.
+6. Raport `raporty/<agent>-<zadanie>-<runda>.md` (runda: `r0` pierwsze podejście, `r1`, `r2` poprawki) zawiera: zmienione pliki, odstępstwa od specyfikacji, prośby o zmiany w cudzych plikach, rekordy `"to be verified"` i otwarte problemy.
 
 ## 13. Agenci sprawdzający (obowiązki orkiestratora)
 

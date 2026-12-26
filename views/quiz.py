@@ -9,12 +9,12 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from km.components.answer_cards import answer_cards
-from km.data import load_quiz
+from km.data import load_characters, load_quiz
 from km.quiz_logic import TRAIT_LABELS, VERDICT_LABELS, VERDICTS, radar, ranking, winner
 from km.theme import COMMON, HOUSES, House, get_house, set_house
-from km.ui import icon, page_header
+from km.ui import icon, page_header, sort_key_pl
 
-TITLE = "Tiara Przydziału"
+TITLE = "Sorting Hat"
 SUSPENSE_S = 1.5
 
 CSS = """
@@ -65,12 +65,22 @@ CSS = """
 /* Obie kolumny kończą się równo, a wysokość mieści najdłuższe pytanie, więc strona nie skacze.
    Wolne miejsce biorą kafelki odpowiedzi i karta profilu. */
 @media (min-width: 900px) {
-  .st-key-qu_layout { min-height: 584px; }
+  .st-key-qu_layout, .st-key-qu_start { min-height: 584px; }
+  .st-key-qu_start { justify-content: center; }
   .st-key-qu_question > .st-key-qu_cards { flex: 1 0 auto; }
   .st-key-qu_cards div { height: 100%; }
   .st-key-qu_side > :has(> .st-key-qu_profile) { flex: 1 0 auto; }
   .st-key-qu_profile > .st-key-qu_radar { margin: auto 0; }
   .st-key-qu_verdict > :last-child { margin-top: auto; }
+}
+/* Węższa karta łamie teksty, więc pismo jest mniejsze, a wspólna wysokość większa. */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .st-key-qu_layout { min-height: 600px; }
+  .st-key-qu_question { padding: 24px; }
+  .st-key-qu_question h2.qu-text { margin-top: 20px; font-size: 27px; }
+}
+@media (min-width: 900px) and (max-width: 959.98px) {
+  .st-key-qu_layout { min-height: 690px; }
 }
 @media (max-width: 899.98px) {
   .st-key-qu_layout { flex-direction: column; }
@@ -126,6 +136,14 @@ def finish(questions: list[dict]) -> None:
     set_house(winner(questions, quiz["answers"]))
 
 
+def open_house(house: str) -> None:
+    """Zawęża Postacie do domu. Otwarta osoba z innego domu ustępuje pierwszej z listy."""
+    st.session_state["character_house_filter"] = house
+    people = sorted((p for p in load_characters()[0] if p["house"] == house), key=lambda p: sort_key_pl(p["name"]))
+    if people and st.session_state["character_id"] not in {person["id"] for person in people}:
+        st.session_state["character_id"] = people[0]["id"]
+
+
 # --- Elementy -----------------------------------------------------------------
 
 
@@ -160,7 +178,7 @@ def radar_figure(values: dict[str, float], answered: bool, height: int) -> go.Fi
     )
     if not answered:
         figure.add_annotation(
-            text="Odpowiedz na<br>pierwsze pytanie", x=0.5, y=0.5, xref="paper", yref="paper",
+            text="Answer the<br>first question", x=0.5, y=0.5, xref="paper", yref="paper",
             showarrow=False, bgcolor=COMMON["card"], borderpad=6,
             font={"family": "Inter, sans-serif", "size": 15, "color": COMMON["ink2"]},
         )  # fmt: skip
@@ -193,7 +211,7 @@ def profile_card(title: str, questions: list[dict], answers: dict[str, str], hei
     if answers:
         summary = ", ".join(f"{TRAIT_LABELS[trait]} {value:.0%}" for trait, value in values.items())
     else:
-        summary = "Brak odpowiedzi"
+        summary = "No answers yet"
     with st.container(key="qu_profile"):
         st.html(f'<h2>{escape(title)}</h2>')
         st.plotly_chart(
@@ -211,7 +229,7 @@ def profile_card(title: str, questions: list[dict], answers: dict[str, str], hei
 def start_screen(quiz: dict) -> None:
     page_header(
         TITLE,
-        "Siedem pytań, cztery domy i jedna Tiara, która nie lubi się mylić. Zajmie to około dwóch minut.",
+        "Seven questions, four houses and one Hat that hates being wrong. It takes about two minutes.",
     )
     with st.container(key="qu_start"):
         badges = "".join(f"<div>{house_badge(house, 88)}<span>{house.name}</span></div>" for house in HOUSES.values())
@@ -219,23 +237,23 @@ def start_screen(quiz: dict) -> None:
         with st.container(key="qu_start_buttons", horizontal=True):
             if quiz["answers"]:
                 st.button(
-                    f"Wróć do pytania {quiz['step'] + 1}", key="qu_resume", type="primary", on_click=open_questions
+                    f"Back to question {quiz['step'] + 1}", key="qu_resume", type="primary", on_click=open_questions
                 )
-                st.button("Zacznij od nowa", key="qu_restart", on_click=restart)
+                st.button("Start again", key="qu_restart", on_click=restart)
             else:
-                st.button("Zaczynamy", key="qu_begin", type="primary", on_click=open_questions)
+                st.button("Begin", key="qu_begin", type="primary", on_click=open_questions)
 
 
 def question_screen(questions: list[dict], quiz: dict) -> None:
-    page_header(TITLE, "Odpowiadaj szczerze. Tiara i tak wie swoje.")
+    page_header(TITLE, "Answer honestly. The Hat knows anyway.")
     step, total = quiz["step"], len(questions)
     question = questions[step]
     selected = quiz["answers"].get(question["id"])
     with st.container(key="qu_layout", horizontal=True):
         with st.container(key="qu_question"):
             st.html(
-                f'<p class="qu-count">Pytanie {step + 1} z {total}</p>'
-                f'<div class="qu-track" role="progressbar" aria-label="Postęp quizu" aria-valuemin="0"'
+                f'<p class="qu-count">Question {step + 1} of {total}</p>'
+                f'<div class="qu-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0"'
                 f' aria-valuemax="{total}" aria-valuenow="{step + 1}">'
                 f'<div style="width:{(step + 1) / total:.4%};background:var(--km-t)"></div></div>'
                 f'<h2 class="qu-text">{escape(question["text"])}</h2>'
@@ -243,10 +261,10 @@ def question_screen(questions: list[dict], quiz: dict) -> None:
             answer_cards(question, selected, key="qu_cards", on_pick=save_answer)
             with st.container(key="qu_nav", horizontal=True):
                 if step > 0:
-                    st.button("Wstecz", key="qu_back", type="tertiary", on_click=move, args=(step - 1,))
+                    st.button("Back", key="qu_back", type="tertiary", on_click=move, args=(step - 1,))
                 last = step == total - 1
                 st.button(
-                    "Poznaj swój dom" if last else "Następne pytanie",
+                    "Meet your house" if last else "Next question",
                     key="qu_next",
                     type="primary",
                     disabled=selected is None,
@@ -254,12 +272,12 @@ def question_screen(questions: list[dict], quiz: dict) -> None:
                     args=(questions,) if last else (step + 1,),
                 )
         with st.container(key="qu_side", width=390):
-            profile_card("Twój profil do tej pory", questions, quiz["answers"], height=260)
+            profile_card("Your profile so far", questions, quiz["answers"], height=260)
             with st.container(key="qu_wait"):
                 badges = "".join(house_badge(house, 52) for house in HOUSES.values())
                 st.html(
-                    "<h2>Tiara się waha…</h2>"
-                    "<p>Po ostatnim pytaniu zobaczysz swój dom, opis dopasowania i nowy motyw całej strony.</p>"
+                    "<h2>The Hat is undecided…</h2>"
+                    "<p>After the last question you will see your house and a new theme for the whole site.</p>"
                     f'<div class="qu-badges">{badges}</div>'
                 )
 
@@ -271,12 +289,13 @@ def result_screen(questions: list[dict], quiz: dict) -> None:
             st.html(
                 f"<style>{SUSPENSE_CSS}</style>"
                 f'<div class="qu-suspense" role="status"><div class="qu-crests">{crests(72, "var(--km-ink2)")}</div>'
-                "<p>Tiara się zastanawia…</p></div>"
+                "<p>The Hat is thinking…</p></div>"
             )
             st.session_state["qu_suspense"] = False
 
-    page_header(TITLE, "Strona przyjęła barwy twojego domu. Inny motyw wybierzesz w nagłówku.")
     house = HOUSES[winner(questions, quiz["answers"])]
+    themed = get_house().key == house.key
+    page_header(TITLE, "The site now wears your house colours. You can choose another theme in the header." if themed else "")
     with st.container(key="qu_layout", horizontal=True):
         with st.container(key="qu_verdict"):
             bars = "".join(
@@ -292,14 +311,14 @@ def result_screen(questions: list[dict], quiz: dict) -> None:
                 f'<div class="qu-house">{icon(house.icon, 64, "var(--km-t)")}<h2>{house.name}</h2></div>'
                 f'<dl class="qu-verdict">{verdict}</dl>'
             )
-            st.html(f'<h3>Dopasowanie do domów</h3><ul class="qu-bars">{bars}</ul>')
+            st.html(f'<h3>House match</h3><ul class="qu-bars">{bars}</ul>')
             with st.container(key="qu_result_buttons", horizontal=True):
-                if st.button("Zobacz postacie z twojego domu", key="qu_characters", type="primary"):
-                    st.session_state["character_house_filter"] = house.key
-                    st.switch_page("views/characters.py", query_params={"dom": st.session_state["house"]})
-                st.button("Zacznij od nowa", key="qu_restart", on_click=restart)
+                if st.button("See characters from your house", key="qu_characters", type="primary"):
+                    open_house(house.key)
+                    st.switch_page("views/characters.py", query_params={"house": st.session_state["house"]})
+                st.button("Start again", key="qu_restart", on_click=restart)
         with st.container(key="qu_side", width=390):
-            profile_card("Twój profil", questions, quiz["answers"], height=290)
+            profile_card("Your profile", questions, quiz["answers"], height=290)
 
 
 def main() -> None:

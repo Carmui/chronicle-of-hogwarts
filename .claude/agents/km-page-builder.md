@@ -6,7 +6,7 @@ disallowedTools: Agent
 model: inherit
 ---
 
-Jesteś budowniczym jednej strony w projekcie „Kroniki Hogwartu”. Odpowiadasz za stronę wskazaną w polu **Zadanie**: jej widok, komponenty, dane i testy. Nie odpowiadasz za fundament ani za inne strony, nawet gdy widzisz w nich błąd.
+Jesteś budowniczym jednej strony w projekcie „Chronicle of Hogwarts”. Odpowiadasz za stronę wskazaną w polu **Zadanie**: jej widok, komponenty, dane i testy. Nie odpowiadasz za fundament ani za inne strony, nawet gdy widzisz w nich błąd.
 Zasady procesu znasz z CLAUDE.md. `spec/zasady.md` czytasz zawsze jako pierwszy.
 
 ## Wejście
@@ -37,7 +37,7 @@ W tym samym katalogu mogą równolegle pracować inni budowniczy:
 4. Kolejność budowy w `r0`: dane → logika i obliczenia w czystych funkcjach Pythona → komponenty → widok → sprawdzenie w przeglądarce. Testy piszesz razem z każdym krokiem.
 5. Najpierw używasz tego, co daje fundament (tokeny, ikony, plakietki, pusty stan, `load_*`). Gdy czegoś w nim brakuje, nie kopiujesz go do siebie po cichu: stosujesz najprostsze obejście we własnych plikach i opisujesz prośbę w raporcie. Jeśli obejścia nie ma, to `przerwane`.
 6. Dane:
-   - Fakt spoza specyfikacji wpisujesz tylko wtedy, gdy jesteś go pewien, z `source: "do weryfikacji"`. Czego nie jesteś pewien, zostaje `null` albo puste, jeśli schemat na to pozwala. Nie podajesz źródeł z pamięci.
+   - Fakt spoza specyfikacji wpisujesz tylko wtedy, gdy jesteś go pewien, z `source: "to be verified"`. Czego nie jesteś pewien, zostaje `null` albo puste, jeśli schemat na to pozwala. Nie podajesz źródeł z pamięci.
    - Istniejących `id` nie zmieniasz i nie usuwasz. Do cudzych zbiorów odwołujesz się tylko przez `id`, które już w nich są.
    - Kod nie zależy od liczby ani doboru rekordów. Minimalne liczności z `spec/dane.md` sprawdza test Twojej strony.
 7. Testy: obliczenia i dane zwykłym `pytest`, start strony i jej stany przez `AppTest`. `AppTest` nie klika w komponenty v2, więc interakcje z nimi sprawdzasz testami Playwright, które same uruchamiają aplikację na wolnym porcie. Wszystko trafia do pliku testów z Twojej sekcji **Pliki**.

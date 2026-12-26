@@ -20,7 +20,7 @@ Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (
 4. Od 1280×880 px strona mieści się w oknie bez przewijania (`zasady.md` §6), także z filtrem tomu, najdłuższym opisem i eliksirem o najdłuższej liście składników. Przewija się tylko spis. Księga i spis rosną z wysokością okna.
 5. Poniżej 1280 px spis przechodzi nad księgę albo zostaje obok, jeśli się mieści, i strona może się przewijać. Poniżej 900 px wszystko stoi w jednej kolumnie.
 
-**Filtr tomu** (`volume`): ta sama mała otwarta książka co na Postaciach (`volume_book` w `views/characters.py`: „Tom N”, tytuł, krzyżyk, kliknięcie czyści filtr), między tytułem a pigułkami. Przy oknie poniżej 1536 px ma ok. 156 px szerokości, żeby się tam zmieścić. Kod jest dziś w cudzym widoku, więc odtwórz go z prefiksem `sp_`, a wydzielenie do `km/ui.py` opisz w raporcie jako prośbę.
+**Filtr tomu** (`volume`): ta sama mała otwarta książka co na Postaciach (`volume_book` z `km/ui.py`), między tytułem a pigułkami. Tytuł tomu nie wychodzi poza kartkę. Opis pod H1 zmienia się wtedy na „Zaklęcia z wybranego tomu”.
 
 ## Księga (komponent v2)
 
@@ -36,7 +36,7 @@ Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (
 
 **Prawa strona, zaklęcie:**
 - H3 „Użycia w kolejnych tomach”.
-- Wykres „łodyg”: oś pozioma od zera, 7 pozycji I–VII. Dla wartości > 0: pionowa łodyga 2 px w kolorze `t` i czteroramienna gwiazdka 16 px na szczycie, wartość nad gwiazdką (600, 15 px). Dla 0: mała szara kropka na osi i wartość „0”. Wysokość proporcjonalna do maksimum w danym zaklęciu; gdy wszystkie wartości to 0, oś stoi pusta z kropkami.
+- Wykres „łodyg”: oś pozioma od zera, 7 pozycji 1–7. Dla wartości > 0: pionowa łodyga 2 px w kolorze `t` i czteroramienna gwiazdka 16 px na szczycie, wartość nad gwiazdką (600, 15 px). Dla 0: mała szara kropka na osi i wartość „0”. Wysokość proporcjonalna do maksimum w danym zaklęciu; gdy wszystkie wartości to 0, oś stoi pusta z kropkami.
 - Pod wykresem „Dane przykładowe” przy `is_sample: true`.
 - H3 „Kto je rzuca”: pigułki z `short_name` postaci. Kliknięcie ustawia `character_id` i otwiera Postacie. Pusta lista: „Brak danych”.
 
@@ -63,7 +63,7 @@ Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (
 ## Zachowanie
 
 - Domyślnie otwarte jest `expecto-patronum`.
-- Filtr kategorii i `volume` (zaklęcie musi mieć `uses_by_volume[volume-1] > 0`) zawężają spis. Przewracanie stron chodzi po zawężonej liście, cyklicznie. Eliksirów filtry nie dotyczą: szafka jest zawsze pełna, a otwarty eliksir zostaje otwarty.
+- Filtr kategorii i `volume` (zaklęcie musi mieć `uses_by_volume[volume-1] > 0`) zawężają spis. Przewracanie stron chodzi po zawężonej liście, cyklicznie. Szafka jest zawsze pełna, a otwarty eliksir zostaje otwarty. Przy wybranym tomie naczynia eliksirów, których w nim nie ma (`volumes`), są przygaszone do 30%, ale nadal klikalne; nazwa zostaje czytelna, a otwarte naczynie nie przygasa. Kategoria nie dotyczy eliksirów.
 - Jeśli otwarte zaklęcie wypadnie z filtra, otwiera się pierwsze z listy.
 - Pusta lista: „Żadne zaklęcie nie pasuje do filtrów” i przycisk „Wyczyść filtry” w miejscu spisu. W księdze zostaje ostatnio otwarte zaklęcie, bez przewracania stron.
 - `spell_id` w formacie `potion:<id>` otwiera eliksir (ustawia go wyszukiwarka ze strony głównej).

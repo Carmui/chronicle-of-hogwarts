@@ -10,11 +10,11 @@ from km.components.envelope import envelope
 from km.components.house_vials import FULL, house_vials
 from km.components.mini_map import mini_map
 from km.data import load_characters, load_geo, load_houses, load_places, load_potions, load_spells, load_volumes
-from km.theme import SEL_INPUT, icon_mask
-from km.ui import normalize, page_header, plural_pl, sample_note, sort_key_pl
+from km.theme import SEL_INPUT, search_css
+from km.ui import normalize, page_header, plural, sample_note, sort_key_pl
 
 MAX_RESULTS = 8
-RESULT_LABELS = {"character": "Postać", "spell": "Zaklęcie", "potion": "Eliksir"}
+RESULT_LABELS = {"character": "Character", "spell": "Spell", "potion": "Potion"}
 
 # Od 1280 px szerokości strona mieści się w oknie o wysokości od 880 px. `--ho-fit` to zapas
 # ponad to minimum, który dzielą między siebie książki, probówki, mapa i odstępy.
@@ -37,12 +37,8 @@ CSS = f"""
 .st-key-ho_top {{ justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; gap: 24px; }}
 .st-key-ho_search_box {{ position: relative; width: 320px; flex: none; margin-top: 6px; }}
 .st-key-ho_top > :has(> .st-key-ho_search_box) {{ width: auto; flex: none; }}
-.st-key-ho_search {SEL_INPUT} {{ height: 44px; padding-left: 32px; border-radius: 999px; position: relative; }}
-.st-key-ho_search {SEL_INPUT}::before {{
-  content: ""; position: absolute; left: 16px; top: 11px; width: 20px; height: 20px;
-  background: var(--km-ink2); {icon_mask("search")}
-}}
-/* Lista leży nad półką, żeby pisanie nie przesuwało strony. */
+.st-key-ho_search {SEL_INPUT} {{ height: 44px; }}
+{search_css("ho_search")}/* Lista leży nad półką, żeby pisanie nie przesuwało strony. */
 :has(> .st-key-ho_results) {{ position: absolute; top: 52px; left: 0; right: 0; z-index: 10; }}
 .st-key-ho_results {{
   gap: 0; padding: 6px; background: var(--km-card); border: 1px solid var(--km-line); border-radius: 16px;
@@ -152,7 +148,7 @@ def toggle_volume(volume: int) -> None:
 
 
 def open_view(path: str) -> None:
-    st.switch_page(path, query_params={"dom": st.session_state["house"]})
+    st.switch_page(path, query_params={"house": st.session_state["house"]})
 
 
 def open_result(kind: str, item_id: str) -> None:
@@ -169,12 +165,12 @@ def open_result(kind: str, item_id: str) -> None:
 
 def top_row(characters: list[dict], spells: list[dict], potions: list[dict]) -> None:
     with st.container(key="ho_top", horizontal=True):
-        page_header("Co dziś otwieramy?")
+        page_header("Open the Chronicle")
         with st.container(key="ho_search_box"):
             query = st.text_input(
-                "Szukaj postaci lub zaklęcia",
+                "Search characters or spells",
                 key="ho_search",
-                placeholder="Szukaj postaci lub zaklęcia",
+                placeholder="Search characters or spells",
                 label_visibility="collapsed",
                 live=True,
             )
@@ -186,7 +182,7 @@ def top_row(characters: list[dict], spells: list[dict], potions: list[dict]) -> 
 def search_results(results: list[tuple[str, dict]]) -> None:
     with st.container(key="ho_results"):
         if not results:
-            st.html("<p>Nie ma takiej postaci ani zaklęcia</p>")
+            st.html("<p>No such character or spell</p>")
         for kind, item in results:
             if st.button(item["name"], key=f"ho_result_{kind}_{item['id']}", type="tertiary", width="stretch"):
                 open_result(kind, item["id"])
@@ -194,10 +190,10 @@ def search_results(results: list[tuple[str, dict]]) -> None:
 
 def shelf(volumes: list[dict]) -> None:
     selected = st.session_state["volume"]
-    text = "Im grubszy tom, tym więcej rozdziałów. Kliknij grzbiet, żeby filtrować cały dashboard."
+    text = "The thicker the book, the more chapters it has. Click a spine to see who and what appears in it."
     if selected is not None:
         title = next(volume["short_title"] for volume in volumes if volume["id"] == selected)
-        text = f"Postacie i zaklęcia są teraz tylko z tomu <strong>{escape(title)}</strong>."
+        text = f"Characters and spells now come only from the book <strong>{escape(title)}</strong>."
     with st.container(key="ho_shelf_top", horizontal=True):
         st.html(f"<p>{text}</p>")
     bookshelf(volumes, selected, key="ho_books", on_pick=toggle_volume)
@@ -207,18 +203,18 @@ def drawer_row(characters: list[dict], spells: list[dict], potions: list[dict], 
     people, magic = counts(characters, spells, potions, st.session_state["volume"])
     picked = drawers(
         [
-            Drawer("views/characters.py", people, plural_pl(people, "postać", "postacie", "postaci"), "Postacie"),
+            Drawer("views/characters.py", people, plural(people, "character", "characters"), "Characters"),
             Drawer(
                 "views/spells.py",
                 magic,
-                plural_pl(magic, "zaklęcie i eliksir", "zaklęcia i eliksiry", "zaklęć i eliksirów"),
-                "Zaklęcia i eliksiry",
+                plural(magic, "spell or potion", "spells and potions"),
+                "Spells & Potions",
             ),
             Drawer(
                 "views/map.py",
                 len(places),
-                f"{plural_pl(len(places), 'miejsce', 'miejsca', 'miejsc')} na mapie",
-                "Mapa miejsc",
+                f"{plural(len(places), 'place', 'places')} on the map",
+                "Map of Places",
             ),
         ],
         key="ho_drawers",
@@ -231,9 +227,9 @@ def cards() -> None:
     houses, meta = load_houses()
     with st.container(key="ho_cards"):
         with st.container(key="ho_points"):
-            st.html("<h2>Punkty domów</h2>")
+            st.html("<h2>House points</h2>")
             house_vials(houses, key="ho_vials")
-            sample_note(meta, f"pełna fiolka to {FULL} punktów")
+            sample_note(meta, f"a full vial is {FULL} points")
         if envelope(key="ho_envelope"):
             open_view("views/quiz.py")
 
@@ -241,7 +237,7 @@ def cards() -> None:
 def map_panel(places: list[dict]) -> None:
     land, _ = load_geo()
     with st.container(key="ho_panel"):
-        st.html("<h2>Gdzie kręcono magię</h2><p>Plany filmowe w Wielkiej Brytanii</p>")
+        st.html("<h2>Magic on location</h2><p>Film locations in Great Britain</p>")
         if place_id := mini_map(land, places, key="ho_map"):
             st.session_state["place_id"] = place_id
             open_view("views/map.py")

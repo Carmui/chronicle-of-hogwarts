@@ -1,4 +1,4 @@
-"""Tiara Przydziału: logika, dane, ekrany i przejście quizu w przeglądarce."""
+"""Sorting Hat: logika, dane, ekrany i przejście quizu w przeglądarce."""
 
 import json
 import random
@@ -11,11 +11,13 @@ from streamlit.testing.v1 import AppTest
 from km.data import TRAITS
 from km.quiz_logic import TRAIT_HOUSE, TRAIT_LABELS, VERDICT_LABELS, VERDICTS, percentages, radar, ranking, score, winner
 from km.theme import HOUSES, SEL_HEADER, SEL_MENU, SEL_SCROLLER
+from km.ui import sort_key_pl
 from tools.screenshot import open_page, scroll_width, wait_ready
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = json.loads((ROOT / "data/quiz.json").read_text(encoding="utf-8"))["items"]
 TOTAL = len(RECORDS)
+PEOPLE = json.loads((ROOT / "data/characters.json").read_text(encoding="utf-8"))["items"]
 
 
 def _answers(trait, questions=RECORDS):
@@ -127,7 +129,7 @@ def test_questions_are_finished_and_do_not_reveal_houses():
     for question in RECORDS:
         texts = [question["text"], *(a["text"] for a in question["answers"])]
         assert len(set(texts)) == 5
-        assert question["source"] == "opracowanie własne"
+        assert question["source"] == "own work"
         for text in texts:
             assert "do napisania" not in text
             assert not any(house.name.lower() in text.lower() for house in HOUSES.values())
@@ -151,7 +153,7 @@ def quiz_app():
 
     def start(house="gryffindor", **quiz):
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=15)
-        at.query_params["dom"] = house
+        at.query_params["house"] = house
         at.run()
         at.session_state["quiz"] = {"answers": {}, "step": 0, "done": False, **quiz}
         at.switch_page("views/quiz.py").run()
@@ -172,12 +174,12 @@ def _keys(at):
 def test_start_screen(quiz_app):
     at = quiz_app()
     assert _keys(at) == {"qu_begin"}
-    assert "Zajmie to około dwóch minut." in _html(at)
+    assert "It takes about two minutes." in _html(at)
     for house in HOUSES.values():
         assert f"<span>{house.name}</span>" in _html(at)
         assert f"background:{house.c}" in _html(at)
     at.button(key="qu_begin").click().run()
-    assert f"Pytanie 1 z {TOTAL}" in _html(at)
+    assert f"Question 1 of {TOTAL}" in _html(at)
     for house in HOUSES.values():
         assert f"width:52px;height:52px;background:{house.c}" in _html(at)
     assert _keys(at) == {"qu_next"}  # bez „Wstecz”
@@ -187,9 +189,9 @@ def test_start_screen(quiz_app):
 def test_start_screen_of_a_quiz_in_progress(quiz_app):
     answers = dict(list(_answers("wisdom").items())[:3])
     at = quiz_app(answers=answers, step=3)
-    assert at.button(key="qu_resume").label == "Wróć do pytania 4"
+    assert at.button(key="qu_resume").label == "Back to question 4"
     at.button(key="qu_resume").click().run()
-    assert f"Pytanie 4 z {TOTAL}" in _html(at)
+    assert f"Question 4 of {TOTAL}" in _html(at)
     assert at.session_state["quiz"]["answers"] == answers
 
     at = quiz_app(answers=answers, step=3)
@@ -205,7 +207,7 @@ def test_leaving_the_page_keeps_answers(quiz_app):
     at.switch_page("views/map.py").run()
     at.switch_page("views/quiz.py").run()
     assert at.session_state["quiz"] == before
-    assert at.button(key="qu_resume").label == "Wróć do pytania 2"
+    assert at.button(key="qu_resume").label == "Back to question 2"
 
 
 def test_theme_change_does_not_leave_the_question(quiz_app):
@@ -213,7 +215,7 @@ def test_theme_change_does_not_leave_the_question(quiz_app):
     at.button(key="qu_begin").click().run()
     for key in ("ravenclaw", "slytherin"):
         at.button(key=f"km_house_{key}").click().run()
-        assert f"Pytanie 1 z {TOTAL}" in _html(at)
+        assert f"Question 1 of {TOTAL}" in _html(at)
 
 
 @pytest.mark.parametrize("trait", TRAITS)
@@ -223,7 +225,7 @@ def test_result_sets_the_house(quiz_app, trait):
     at = quiz_app(other, answers=_answers(trait), step=TOTAL - 1)
     at.button(key="qu_resume").click().run()
     assert at.session_state["house"] == other
-    assert at.button(key="qu_next").label == "Poznaj swój dom"
+    assert at.button(key="qu_next").label == "Meet your house"
     at.button(key="qu_next").click().run()
     assert not at.exception
     assert at.session_state["house"] == house
@@ -231,9 +233,9 @@ def test_result_sets_the_house(quiz_app, trait):
     assert f"<h2>{HOUSES[house].name}</h2>" in _html(at)
     for label, text in zip(VERDICT_LABELS, VERDICTS[house], strict=True):
         assert f"<dt>{label}</dt><dd>{text}</dd>" in _html(at)
-    assert "Tiara się zastanawia…" in _html(at)
+    assert "The Hat is thinking…" in _html(at)
     at.run()
-    assert "Tiara się zastanawia…" not in _html(at)  # tylko raz
+    assert "The Hat is thinking…" not in _html(at)  # tylko raz
 
     at.button(key="qu_restart").click().run()
     assert at.session_state["quiz"] == {"answers": {}, "step": 0, "done": False}
@@ -244,7 +246,7 @@ def test_finished_quiz_opens_the_result(quiz_app):
     at = quiz_app("hufflepuff", answers=_answers("ambition"), step=TOTAL - 1, done=True)
     assert "<h2>Slytherin</h2>" in _html(at)
     assert at.session_state["house"] == "hufflepuff"  # powrót nie nadpisuje motywu z nagłówka
-    assert "Tiara się zastanawia…" not in _html(at)
+    assert "The Hat is thinking…" not in _html(at)
 
 
 def test_characters_button_sets_the_filter(quiz_app):
@@ -252,6 +254,21 @@ def test_characters_button_sets_the_filter(quiz_app):
     at.button(key="qu_characters").click().run()
     assert not at.exception
     assert at.session_state["character_house_filter"] == "hufflepuff"
+    people = sorted((p for p in PEOPLE if p["house"] == "hufflepuff"), key=lambda p: sort_key_pl(p["name"]))
+    assert at.session_state["character_id"] == people[0]["id"]
+
+
+def test_characters_button_keeps_a_person_from_the_house(quiz_app):
+    at = quiz_app(answers=_answers("courage"), step=TOTAL - 1, done=True)
+    at.button(key="qu_characters").click().run()
+    assert at.session_state["character_id"] == "hermione-granger"
+
+
+def test_result_does_not_claim_a_theme_that_is_not_there(quiz_app):
+    at = quiz_app("slytherin", answers=_answers("ambition"), step=TOTAL - 1, done=True)
+    assert "The site now wears your house colours" in _html(at)
+    at.button(key="km_house_hufflepuff").click().run()
+    assert "The site now wears your house colours" not in _html(at) and "<h2>Slytherin</h2>" in _html(at)
 
 
 # --- Przeglądarka -------------------------------------------------------------
@@ -269,7 +286,7 @@ def open_quiz(browser, app_url):
         page.on("console", lambda m: messages.append(m.text)
                 if m.type in ("error", "warning") and "/_stcore/" not in m.location["url"] else None)  # fmt: skip
         page.on("pageerror", lambda error: messages.append(str(error)))
-        open_page(page, app_url, "tiara", house)
+        open_page(page, app_url, "sorting-hat", house)
         return page
 
     yield opener
@@ -279,12 +296,12 @@ def open_quiz(browser, app_url):
 
 
 def _begin(page):
-    page.get_by_role("button", name="Zaczynamy").click()
+    page.get_by_role("button", name="Begin").click()
     _wait_question(page, 1)
 
 
 def _wait_question(page, number):
-    page.get_by_text(f"Pytanie {number} z {TOTAL}", exact=True).wait_for()
+    page.get_by_text(f"Question {number} of {TOTAL}", exact=True).wait_for()
     page.get_by_role("radiogroup", name=RECORDS[number - 1]["text"]).wait_for()
     wait_ready(page)
 
@@ -330,7 +347,7 @@ def _press_until(page, key, condition, limit=30):
 
 def test_whole_quiz_with_keyboard_only(open_quiz):
     page = open_quiz("gryffindor")
-    _press_until(page, "Tab", "e => e.textContent === 'Zaczynamy'")
+    _press_until(page, "Tab", "e => e.textContent === 'Begin'")
     page.keyboard.press("Enter")
     for number in range(1, TOTAL + 1):
         _wait_question(page, number)
@@ -355,9 +372,9 @@ def test_whole_quiz_with_keyboard_only(open_quiz):
     page.get_by_role("heading", name="Ravenclaw", exact=True).wait_for()
     assert _header_color(page) == _rgb(HOUSES["ravenclaw"].dd)
     page.wait_for_timeout(1600)
-    _press_until(page, "Tab", "e => e.textContent === 'Zobacz postacie z twojego domu'")
+    _press_until(page, "Tab", "e => e.textContent === 'See characters from your house'")
     page.keyboard.press("Enter")
-    page.wait_for_url("**/postacie?dom=ravenclaw")
+    page.wait_for_url("**/characters?house=ravenclaw")
 
 
 def test_arrows_wrap_and_move_the_choice(open_quiz):
@@ -403,17 +420,17 @@ def test_card_styles_follow_the_specification(open_quiz):
 def test_back_restores_and_changes_the_answer(open_quiz):
     page = open_quiz()
     _begin(page)
-    page.locator(".st-key-qu_radar").get_by_text("pierwsze pytanie").wait_for()
+    page.locator(".st-key-qu_radar").get_by_text("first question").wait_for()
     _choose(page, 1, "courage")
-    page.locator(".st-key-qu_radar").get_by_text("pierwsze pytanie").wait_for(state="detached")
+    page.locator(".st-key-qu_radar").get_by_text("first question").wait_for(state="detached")
     _next(page).click()
     _wait_question(page, 2)
-    page.get_by_role("button", name="Wstecz").click()
+    page.get_by_role("button", name="Back").click()
     _wait_question(page, 1)
     assert _card(page, 1, "courage").get_attribute("aria-checked") == "true"
-    assert page.get_by_role("button", name="Wstecz").count() == 0
+    assert page.get_by_role("button", name="Back").count() == 0
     _choose(page, 1, "ambition")
-    page.locator('.st-key-qu_radar [aria-label*="Odwaga 0%"][aria-label*="Ambicja 100%"]').wait_for()
+    page.locator('.st-key-qu_radar [aria-label*="Courage 0%"][aria-label*="Ambition 100%"]').wait_for()
 
 
 def test_leaving_and_returning_in_browser(open_quiz):
@@ -422,14 +439,14 @@ def test_leaving_and_returning_in_browser(open_quiz):
     _choose(page, 1, "loyalty")
     _next(page).click()
     _wait_question(page, 2)
-    page.locator(SEL_MENU).get_by_role("link", name="Mapa miejsc").click()
-    page.wait_for_url("**/mapa*")
-    page.get_by_role("heading", name="Londyn").wait_for()
+    page.locator(SEL_MENU).get_by_role("link", name="Map of Places").click()
+    page.wait_for_url("**/map*")
+    page.get_by_role("heading", name="London").wait_for()
     wait_ready(page)  # nagłówek przerysowuje się po zmianie adresu
-    page.locator(SEL_MENU).get_by_role("link", name="Tiara Przydziału").click()
-    page.get_by_role("button", name="Wróć do pytania 2").click()
+    page.locator(SEL_MENU).get_by_role("link", name="Sorting Hat").click()
+    page.get_by_role("button", name="Back to question 2").click()
     _wait_question(page, 2)
-    page.get_by_role("button", name="Wstecz").click()
+    page.get_by_role("button", name="Back").click()
     _wait_question(page, 1)
     assert _card(page, 1, "loyalty").get_attribute("aria-checked") == "true"
 
@@ -442,27 +459,27 @@ def test_theme_changes_only_on_the_result(open_quiz):
         _wait_question(page, number)
         _choose(page, number, "ambition")
         assert _header_color(page) == before
-        assert "dom=hufflepuff" in page.url
+        assert "house=hufflepuff" in page.url
         _next(page).click()
     curtain = page.locator(".qu-suspense")
     curtain.wait_for()  # zasłona jest widoczna
-    assert not page.get_by_role("button", name="Zacznij od nowa").is_visible()
+    assert not page.get_by_role("button", name="Start again").is_visible()
     curtain.wait_for(state="hidden", timeout=4_000)
-    page.wait_for_url("**/tiara?dom=slytherin")
+    page.wait_for_url("**/sorting-hat?house=slytherin")
     assert _header_color(page) == _rgb(HOUSES["slytherin"].dd)
     name = page.get_by_role("heading", name="Slytherin", exact=True)
     assert name.evaluate("e => [getComputedStyle(e).fontSize, getComputedStyle(e).color]") == [
         "44px",
         _rgb(HOUSES["slytherin"].t),
     ]
-    page.get_by_role("button", name="Zobacz postacie z twojego domu").click()
-    page.wait_for_url("**/postacie?dom=slytherin")
+    page.get_by_role("button", name="See characters from your house").click()
+    page.wait_for_url("**/characters?house=slytherin")
     wait_ready(page)  # nagłówek przerysowuje się po zmianie adresu
-    page.locator(SEL_MENU).get_by_role("link", name="Tiara Przydziału").click()
+    page.locator(SEL_MENU).get_by_role("link", name="Sorting Hat").click()
     name.wait_for()
     assert curtain.count() == 0  # napięcie tylko przy pierwszym wejściu
-    page.get_by_role("button", name="Zacznij od nowa").click()
-    page.get_by_role("button", name="Zaczynamy").wait_for()
+    page.get_by_role("button", name="Start again").click()
+    page.get_by_role("button", name="Begin").wait_for()
     assert _header_color(page) == _rgb(HOUSES["slytherin"].dd)
 
 
@@ -472,7 +489,7 @@ def test_reduced_motion_skips_the_suspense(open_quiz):
     _finish(page, "courage")
     page.locator(".qu-suspense").wait_for(state="attached")
     assert not page.locator(".qu-suspense").is_visible()
-    assert page.get_by_role("button", name="Zacznij od nowa").is_visible()
+    assert page.get_by_role("button", name="Start again").is_visible()
 
 
 @pytest.mark.parametrize("size", ((1280, 880), (1920, 911)))
@@ -489,7 +506,7 @@ def test_columns_are_level_and_page_does_not_scroll(open_quiz, size):
     _begin(page)
     seen = set()
     for number in range(1, len(RECORDS) + 1):
-        page.get_by_text(f"Pytanie {number} z {len(RECORDS)}", exact=True).wait_for()
+        page.get_by_text(f"Question {number} of {len(RECORDS)}", exact=True).wait_for()
         wait_ready(page)
         assert edges("question") == edges("side")
         seen.add(edges("question"))
@@ -511,6 +528,25 @@ def test_columns_are_level_and_page_does_not_scroll(open_quiz, size):
     wait_ready(page)
     assert edges("verdict") == edges("side") == edges("profile")
     assert page.evaluate(fits, SEL_SCROLLER)
+
+
+def test_question_height_is_constant_in_narrower_windows(open_quiz):
+    """Wysokość nie zależy od pytania ani od pogrubienia wybranej odpowiedzi."""
+    heights = {900: 690, 959: 690, 960: 600, 1024: 600, 1199: 600, 1200: 584}
+    page = open_quiz(width=1280)
+    assert page.locator(".st-key-qu_start").bounding_box()["height"] == 584
+    _begin(page)
+    for number in range(1, TOTAL + 1):
+        page.get_by_text(f"Question {number} of {TOTAL}", exact=True).wait_for()
+        for card in range(4):
+            page.get_by_role("radio").nth(card).click()
+            page.get_by_role("radio", checked=True).wait_for()
+            wait_ready(page)
+            for width, height in heights.items():
+                page.set_viewport_size({"width": width, "height": 1000})
+                box = page.locator(".st-key-qu_question").bounding_box()
+                assert box["height"] == pytest.approx(height, abs=1), (number, card, width)
+        page.locator(".st-key-qu_next button:enabled").click()
 
 
 @pytest.mark.parametrize("width", (700, 900, 1280, 1600))

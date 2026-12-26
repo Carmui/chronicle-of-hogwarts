@@ -1,4 +1,4 @@
-"""Szafka z eliksirami: naczynia na drewnianych półkach (komponent v2)."""
+"""Potion cabinet: naczynia na drewnianych półkach (komponent v2)."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def shelf_html(potions: Sequence[Mapping]) -> str:
     return "".join(shelves)
 
 
-_HTML = '<div class="case" role="group" aria-label="Szafka z eliksirami"></div>'
+_HTML = '<div class="case" role="group" aria-label="Potion cabinet"></div>'
 
 # Od 1536 px szafka z ramą i ciemnym wnętrzem, niżej jedna listwa, a poniżej 900 px listwy po dwa naczynia.
 # Wysokość podaje strona w `--sp-shelf-height`.
@@ -78,9 +78,12 @@ button {{
 button:is(:hover, :focus-visible, [aria-pressed="true"]) .bottle {{ transform: translateY(-4px); }}
 .front {{ flex: none; display: flex; align-items: center; justify-content: center; width: 100%; height: var(--front, 40px); padding-top: 3px; }}
 .label {{
-  max-width: 100%; padding: 4px 7px; border: 2px solid #75532C; border-radius: 4px; background: var(--km-card);
-  color: var(--km-ink); font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center;
+  max-width: min(100%, 130px); min-height: 24px; padding: 2px 7px; border: 2px solid #75532C; border-radius: 4px; background: var(--km-card);
+  color: var(--km-ink); font-size: 13px; font-weight: 500; line-height: 1.1; text-align: center;
+  align-content: center; text-wrap: balance;
 }}
+/* Eliksir spoza wybranego tomu. Nazwa zostaje czytelna, a otwarte naczynie wyraźne. */
+.dim:not([aria-pressed="true"]) .bottle {{ opacity: .3; }}
 button[aria-pressed="true"] .label {{ border-color: var(--km-t); box-shadow: 0 0 0 1px var(--km-t); }}
 
 @media (min-width: 1536px) {{
@@ -113,6 +116,10 @@ export default function ({ data, parentElement, setTriggerValue }) {
   }
   group.querySelectorAll('button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.id === data.selected));
+    const dim = data.dimmed.includes(button.dataset.id);
+    button.classList.toggle('dim', dim);
+    if (dim) button.setAttribute('aria-description', 'Does not appear in the chosen book');
+    else button.removeAttribute('aria-description');
   });
   group.onclick = (event) => {
     const button = event.target.closest('button');
@@ -124,8 +131,15 @@ export default function ({ data, parentElement, setTriggerValue }) {
 _component = st.components.v2.component("km_potion_shelf", html=_HTML, css=_CSS, js=_JS)
 
 
-def potion_shelf(potions: Sequence[Mapping], selected: str | None, *, key: str, on_pick: Callable[[str], None]) -> None:
-    """Rysuje rekordy z `load_potions()`. `on_pick(id)` działa przed kolejnym przebiegiem."""
+def potion_shelf(
+    potions: Sequence[Mapping],
+    selected: str | None,
+    dimmed: Sequence[str] = (),
+    *,
+    key: str,
+    on_pick: Callable[[str], None],
+) -> None:
+    """Rysuje rekordy z `load_potions()`. Naczynia z `dimmed` są przygaszone. `on_pick(id)` działa przed kolejnym przebiegiem."""
     ids = {potion["id"] for potion in potions}
 
     def picked() -> None:
@@ -133,4 +147,4 @@ def potion_shelf(potions: Sequence[Mapping], selected: str | None, *, key: str, 
         if potion_id in ids:
             on_pick(potion_id)
 
-    _component(key=key, data={"html": shelf_html(potions), "selected": selected}, on_picked_change=picked)
+    _component(key=key, data={"html": shelf_html(potions), "selected": selected, "dimmed": list(dimmed)}, on_picked_change=picked)

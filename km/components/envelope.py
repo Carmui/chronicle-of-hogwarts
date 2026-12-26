@@ -7,13 +7,13 @@ import streamlit as st
 from km.theme import get_house
 from km.ui import COMPONENT_CSS, icon
 
-SEAL_LABEL = "Złam pieczęć i zacznij quiz"
+SEAL_LABEL = "Break the seal and start the quiz"
 
 _HTML = f"""
 <div class="stack">
 <div class="letter">
-  <h2>Do którego domu należysz?</h2>
-  <p>Siedem pytań od Tiary Przydziału. Wynik zmieni motyw strony.</p>
+  <h2>Which house do you belong to?</h2>
+  <p>Seven questions from the Sorting Hat. The result sets the theme.</p>
 </div>
 <div class="envelope">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

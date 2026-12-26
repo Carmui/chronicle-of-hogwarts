@@ -1,4 +1,4 @@
-"""Szuflady regału pod półką z tomami: liczby ze zbiorów i przejście na ich strony (komponent v2)."""
+"""Shelf drawers pod półką z tomami: liczby ze zbiorów i przejście na ich strony (komponent v2)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ class Drawer:
     page: str  # nazwa strony dla czytników ekranu
 
 
-_HTML = '<div class="case" role="group" aria-label="Szuflady regału"></div>'
+_HTML = '<div class="case" role="group" aria-label="Shelf drawers"></div>'
 
 _CSS = COMPONENT_CSS + f"""
 /* Ruch szuflady wychodzi poza listwę, więc cień regału potrzebuje miejsca na dole. */

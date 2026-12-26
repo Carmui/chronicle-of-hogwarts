@@ -31,7 +31,7 @@ def vials(houses: Sequence[Mapping]) -> list[dict]:
 
 def summary(items: Sequence[Mapping]) -> str:
     """Tekst dla czytników ekranu."""
-    return "Punkty domów: " + ", ".join(f"{item['name']} {item['points']}" for item in items)
+    return "House points: " + ", ".join(f"{item['name']} {item['points']}" for item in items)
 
 
 _HTML = '<div class="vials" role="img"></div>'

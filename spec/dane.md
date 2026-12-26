@@ -7,14 +7,14 @@ Każdy plik `data/<zbiór>.json` ma ten sam kształt:
 ```json
 {
   "meta": { "dataset": "characters", "is_sample": false, "updated": "2026-12-22" },
-  "items": [ { "id": "...", "...": "...", "source": "do weryfikacji" } ]
+  "items": [ { "id": "...", "...": "...", "source": "to be verified" } ]
 }
 ```
 
 - `id` to slug: małe litery ASCII, cyfry i myślniki (`^[a-z0-9]+(-[a-z0-9]+)*$`), unikalny w zbiorze. Wyjątek: `volumes`, gdzie `id` to liczba 1–7.
 - `id` nadany raz się nie zmienia, bo odwołują się do niego inne zbiory i stan sesji. Zmiana `id` to jedna zmiana obejmująca wszystkie odwołania (np. `relations`, `spells.cast_by`), z opisem w raporcie.
 - Zbiory mogą rosnąć bez zmian w kodzie. Minimalne liczności to dolna granica, nie docelowy rozmiar.
-- `source` jest w każdym rekordzie: URL, nazwa publikacji albo dokładnie `"do weryfikacji"`. Kilka źródeł rozdziela ` ; `. Treści wymyślone w projekcie (pytania quizu, punkty domów) mają dokładnie `"opracowanie własne"`; tej wartości nie używa się dla faktów.
+- `source` jest w każdym rekordzie: URL, nazwa publikacji albo dokładnie `"to be verified"`. Kilka źródeł rozdziela ` ; `. Treści wymyślone w projekcie (pytania quizu, punkty domów) mają dokładnie `"own work"`; tej wartości nie używa się dla faktów.
 - Klucze domów: `gryffindor`, `slytherin`, `ravenclaw`, `hufflepuff`.
 - Tomy: liczby całkowite 1–7.
 
@@ -24,11 +24,11 @@ Każdy plik `data/<zbiór>.json` ma ten sam kształt:
 | Pole | Typ | Uwagi |
 |---|---|---|
 | `id` | int 1–7 | numer tomu |
-| `title` | str | pełny polski tytuł, np. „Harry Potter i Czara Ognia” |
-| `short_title` | str | „Czara Ognia”, używany na grzbiecie |
+| `title` | str | pełny tytuł wydania brytyjskiego, np. „Harry Potter and the Goblet of Fire” |
+| `short_title` | str | „Goblet of Fire”, używany na grzbiecie |
 | `chapters` | int > 0 | liczba rozdziałów bez epilogu |
 
-Na start: 17, 18, 22, 37, 38, 30, 36 (tomy 1–7), wszystkie `"do weryfikacji"`.
+Na start: 17, 18, 22, 37, 38, 30, 36 (tomy 1–7), wszystkie `"to be verified"`.
 
 ### `houses.json` (właściciel: 02), `is_sample: true`
 | Pole | Typ |
@@ -104,7 +104,7 @@ Para osób występuje najwyżej raz, niezależnie od kierunku. `source_id != tar
 | Pole | Typ | Uwagi |
 |---|---|---|
 | `id` | slug | |
-| `name` | str | polska nazwa, np. „Londyn” |
+| `name` | str | angielska nazwa, np. „London” |
 | `lat`, `lon` | float | stopnie dziesiętne, WGS84 |
 | `role` | str | krótko, co tu kręcono, np. „wiadukt kolejowy” |
 | `in_film` | str | co się tu działo w filmach, ≤ 220 znaków |
@@ -120,7 +120,7 @@ Para osób występuje najwyżej raz, niezależnie od kierunku. `source_id != tar
 | `label_dy` | int | przesunięcie etykiety w pionie, px |
 | `route_order` | int lub `null` | pozycja w trasie domyślnej (1–9) |
 
-Dziesięć miejsc i trasa domyślna są w `05`.
+Lista miejsc i trasa domyślna są w `05`.
 
 ### `quiz.json` (właściciel: 06)
 | Pole | Typ | Uwagi |
@@ -160,11 +160,11 @@ Sprawdzane reguły:
 7. `source` niepuste.
 8. Pola `photo*` w `places` są wszystkie wypełnione albo wszystkie `null`, a plik `photo` istnieje (plik sprawdza `tests/test_map.py`).
 
-**Puste pola w danych startowych.** Rekord z `source` równym `"do weryfikacji"` może nie mieć wartości w polach: `characters.volumes`; `relations.strength`, `note`; `spells.category`, `description`, `wand_path`, `uses_by_volume`; `potions.effect`, `appearance`, `color`; `places.in_film`, `on_site`. Brak zapisuje się jako `[]` w polach listowych i `null` w pozostałych. To wyjątek tymczasowy:
+**Puste pola w danych startowych.** Rekord z `source` równym `"to be verified"` może nie mieć wartości w polach: `characters.volumes`; `relations.strength`, `note`; `spells.category`, `description`, `wand_path`, `uses_by_volume`; `potions.effect`, `appearance`, `color`; `places.in_film`, `on_site`. Brak zapisuje się jako `[]` w polach listowych i `null` w pozostałych. To wyjątek tymczasowy:
 - właściciel zbioru (02–06) uzupełnia te pola i sprawdza to testem swojej strony;
 - w kroku 7 (integracja) wyjątek znika z `km/data.py` i z tego pliku.
 
-Minimalne liczności z tabel powyżej (np. 25 postaci, 20 zaklęć) **nie są** regułą walidacji `km/data.py`, bo zalążki z `01` są mniejsze. Sprawdzają je testy stron właścicieli zbiorów (np. `tests/test_characters.py`).
+Minimalne liczności z tabel powyżej (np. 100 postaci, 20 zaklęć) **nie są** regułą walidacji `km/data.py`, bo zalążki z `01` są mniejsze. Sprawdzają je testy stron właścicieli zbiorów (np. `tests/test_characters.py`).
 
 Aplikacja przy `DataError` pokazuje `st.error` z komunikatem i nie renderuje strony, ale nagłówek i nawigacja działają.
 

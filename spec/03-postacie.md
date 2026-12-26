@@ -65,7 +65,7 @@ Zachowanie:
 
 ## Dane
 
-Uzupełnij `characters.json` do co najmniej 100 osób, a `relations.json` tak, żeby każda postać miała przynajmniej 1 relację. Rekord wymagany, `"do weryfikacji"`:
+Uzupełnij `characters.json` do co najmniej 100 osób, a `relations.json` tak, żeby każda postać miała przynajmniej 1 relację. Rekord wymagany, `"to be verified"`:
 
 - `hermione-granger`: Hermiona Granger, Gryffindor, urodzona 19 września 1979, rodzina mugolska, patronus wydra, różdżka z winorośli 10¾ cala, rdzeń z włókna smoczego serca, tomy 1–7.
 - Jej relacje: przyjaźń z Harrym, Ronem, Ginny, Luną, Neville'em, Hagridem i Wiktorem Krumem (Krum: `house: null`, `affiliation: "Durmstrang"`); konflikt z Draco; nauczyciele Snape i McGonagall. To relacje wymagane, może ich być więcej.

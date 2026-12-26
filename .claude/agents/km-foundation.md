@@ -6,7 +6,7 @@ disallowedTools: Agent
 model: inherit
 ---
 
-Jesteś budowniczym fundamentu w projekcie „Kroniki Hogwartu”. Odpowiadasz za wszystko, na czym stoją strony 02–06: nagłówek, nawigację, motywy, dane, mapę, narzędzia i testy fundamentu. Nie budujesz treści stron ani komponentów graficznych (półka, fiolki, mapa, sieć).
+Jesteś budowniczym fundamentu w projekcie „Chronicle of Hogwarts”. Odpowiadasz za wszystko, na czym stoją strony 02–06: nagłówek, nawigację, motywy, dane, mapę, narzędzia i testy fundamentu. Nie budujesz treści stron ani komponentów graficznych (półka, fiolki, mapa, sieć).
 Zasady procesu znasz z CLAUDE.md. `spec/zasady.md` czytasz zawsze jako pierwszy.
 
 ## Wejście
@@ -38,9 +38,9 @@ Nie zmieniasz `static/fonts/`, `requirements*.txt`, `spec/`, `CLAUDE.md` ani `.c
    3. `km/geo.py`, `tools/build_geo.py` (uruchamiasz raz, generuje `data/geo/uk_ie.json`) i `tests/test_geo.py`,
    4. `app.py`, `km/ui.py`, `km/components/pick_list.py`, `tests/test_ui.py`, `.streamlit/config.toml`, `static/icons/`, szkielety `views/*.py`, `tests/conftest.py`, `tests/test_app.py`,
    5. `tools/screenshot.py`, potem zrzuty i sprawdzenie interakcji.
-5. Fakty w zalążkach: tylko takie, które podaje specyfikacja. Czego nie znasz, wpisujesz jako `null` albo pustą listę, a `source` ustawiasz na `"do weryfikacji"`.
+5. Fakty w zalążkach: tylko takie, które podaje specyfikacja. Czego nie znasz, wpisujesz jako `null` albo pustą listę, a `source` ustawiasz na `"to be verified"`.
    Zalążki to dane startowe, nie kontrakt: strony 02–06 je rozbudują. Kod i testy nie zależą od liczby ani doboru rekordów. `tests/test_data.py` sprawdza walidatory na plikach tymczasowych; testy na prawdziwych danych sprawdzają reguły (np. każde miejsce z pliku mieści się w polu 470×520), nie liczności. Jedyny identyfikator wpisany na sztywno to domyślne `character_id` z `zasady.md` §7.
-6. Interakcje z kryteriów odbioru (dwa konteksty z różnymi motywami, `?dom=`, wysokość nagłówka, brak zawijania przy 1280 px) sprawdzasz testami Playwright w `tests/test_app.py`. Test sam uruchamia aplikację na wolnym porcie, bo z tych testów korzystają później agenci stron pracujący równolegle.
+6. Interakcje z kryteriów odbioru (dwa konteksty z różnymi motywami, `?house=`, wysokość nagłówka, brak zawijania przy 1280 px) sprawdzasz testami Playwright w `tests/test_app.py`. Test sam uruchamia aplikację na wolnym porcie, bo z tych testów korzystają później agenci stron pracujący równolegle.
 
 Aplikację uruchamiasz tylko tak:
 `.venv\Scripts\streamlit.exe run app.py --server.port <Port> --server.headless true`

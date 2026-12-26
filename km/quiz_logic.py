@@ -20,34 +20,34 @@ TRAIT_HOUSE: dict[str, str] = {
     "ambition": "slytherin",
 }
 TRAIT_LABELS: dict[str, str] = {
-    "courage": "Odwaga",
-    "wisdom": "Wiedza",
-    "loyalty": "Lojalność",
-    "ambition": "Ambicja",
+    "courage": "Courage",
+    "wisdom": "Wisdom",
+    "loyalty": "Loyalty",
+    "ambition": "Ambition",
 }
 
 # Opis dopasowania: po jednym zdaniu na każdy podpis z VERDICT_LABELS.
-VERDICT_LABELS = ("Odruch", "Działanie", "Dom")
+VERDICT_LABELS = ("Instinct", "Action", "House")
 VERDICTS: dict[str, tuple[str, str, str]] = {
     "gryffindor": (
-        "Najpierw robisz krok, a dopiero potem sprawdzasz, czy była tam podłoga.",
-        "Gdy inni jeszcze się naradzają, ty już stoisz po drugiej stronie drzwi.",
-        "W tym domu nikt nie zapyta, czy się boisz, tylko czy idziesz.",
+        "You take the step first and only then check whether there was a floor.",
+        "While others are still discussing it, you are already on the other side of the door.",
+        "In this house no one asks if you are afraid, only if you are coming.",
     ),
     "slytherin": (
-        "Widzisz cel wcześniej niż inni i umiesz poczekać na dobry moment.",
-        "Nie zdradzasz planów, dopóki nie są gotowe, a potem doprowadzasz je do końca.",
-        "Wśród ludzi, którzy też mierzą wysoko, łatwo znajdziesz sojuszników.",
+        "You see the goal before others do and know how to wait for the right moment.",
+        "You keep your plans to yourself until they are ready, then see them through.",
+        "Among people who also aim high, you will easily find allies.",
     ),
     "ravenclaw": (
-        "Zagadka nie daje ci spać, dopóki nie wiesz, jak działa.",
-        "Zanim coś zrobisz, sprawdzasz źródła, a zanim uwierzysz, zadajesz jeszcze jedno pytanie.",
-        "Trafiasz tam, gdzie rozmowy o książkach trwają do świtu.",
+        "A riddle keeps you awake until you know how it works.",
+        "You check the sources before you act, and ask one more question before you believe.",
+        "You belong where talks about books last until dawn.",
     ),
     "hufflepuff": (
-        "Pamiętasz o tych, o których reszta zapomniała, i zostajesz, gdy trzeba posprzątać.",
-        "Nie robisz z tego wielkiej sprawy, więc ludzie po prostu na tobie polegają.",
-        "Twój dom ceni pracę, która nie potrzebuje oklasków.",
+        "You remember those the rest forgot, and you stay when there is tidying up to do.",
+        "You never make a fuss about it, so people simply rely on you.",
+        "Your house values work that needs no applause.",
     ),
 }
 

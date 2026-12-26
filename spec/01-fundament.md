@@ -16,13 +16,13 @@ Działająca aplikacja z pięcioma pustymi stronami, wspólnym nagłówkiem, prz
 
 Pasek na całą szerokość okna, wysokość **76 px**, tło `dd`, bez cienia. Elementy w jednym rzędzie, wyśrodkowane w pionie, poziome marginesy 40 px:
 
-1. **Logo:** ikona `moon` 26 px w kolorze `a`, obok „Kroniki Hogwartu” (Gelasio 700, 24 px, `on_dark`, bez zawijania). Kliknięcie prowadzi na stronę główną.
+1. **Logo:** ikona `moon` 26 px w kolorze `a`, obok „Chronicle of Hogwarts” (Gelasio 700, 24 px, `on_dark`, bez zawijania). Kliknięcie prowadzi na stronę główną.
 2. **Menu:** 5 linków (Inter 500, 15 px, `on_dark` z przezroczystością 80%; aktywny 100%), odstęp 34 px. Aktywny link ma pod tekstem kreskę **3 px** w kolorze `a` o szerokości tekstu linku, 14 px nad dolną krawędzią paska, a poniżej 900 px 4 px nad dolną krawędzią linku (na samej krawędzi biel zlewa się z tłem strony).
 3. **Przełącznik motywu** (wyrównany do prawej): tekst „Motyw: **<Nazwa domu>**” (15 px, `on_dark`), potem 4 okrągłe przyciski **38 px** z tłem `c` danego domu i ikoną 26 px w kolorze `on_c` tego domu (`zasady.md` §4), odstęp 8 px. Przycisk aktywnego domu ma obwódkę 2 px w kolorze `a` z odstępem 2 px. Każdy przycisk ma `aria-label="Motyw: <Nazwa domu>"` i `aria-pressed`.
 
 Przy 1280 px cały nagłówek mieści się w jednym rzędzie bez zawijania. Poniżej 1440 px: nazwa w logo ma 20 px, odstęp między linkami menu 22 px, a tekst „Motyw: …” jest ukryty wizualnie (zostaje dla czytników ekranu). Poniżej 900 px menu i przełącznik motywu przechodzą do drugiego rzędu.
 
-Tytuł karty przeglądarki (`st.set_page_config(page_title=...)`): „<Nazwa strony> · Kroniki Hogwartu”.
+Tytuł karty przeglądarki (`st.set_page_config(page_title=...)`): „<Nazwa strony> · Chronicle of Hogwarts”.
 
 ## Wzorzec techniczny
 
@@ -39,7 +39,7 @@ nav.run()
 ```
 
 - `set_house(h)` ustawia `st.session_state.house` i `st.query_params["dom"]`. Nieznany klucz domu jest ignorowany.
-- Odczyt `?dom=` przy wejściu odbywa się w `app.py`, przed narysowaniem nagłówka.
+- Odczyt `?house=` przy wejściu odbywa się w `app.py`, przed narysowaniem nagłówka.
 - Styl nagłówka idzie przez `.st-key-km_header`. Wbudowany pasek Streamlita (`stHeader`) i jego marginesy (`stMainBlockContainer`) ukrywamy i zdejmujemy selektorami ze stałych w `km/theme.py`.
 - Ikony w przyciskach wstawiamy przez CSS `mask-image` z `static/icons/`. Tekst przycisku (nazwa domu) jest ukryty wizualnie, ale dostępny dla czytników ekranu.
 
@@ -56,7 +56,7 @@ Strony 02–06 powstają równolegle, więc wszystko, czego używa więcej niż 
 `km/ui.py`:
 - `page_header(title, subtitle)`, `sample_note(meta)` („Dane przykładowe” tylko przy `is_sample: true`), `icon(name, size, color)`;
 - `filter_pills(...)`: pigułki filtrów z opcjonalną kropką koloru (Postacie, Zaklęcia, Mapa), wygląd według `03`;
-- `active_filter(...)`: plakietka aktywnego filtra z przyciskiem zdjęcia (Strona główna, Postacie, Zaklęcia);
+- `volume_book(key, volume, on_close)`: aktywny filtr tomu jako mała otwarta książka, wygląd według `03` (Postacie, Zaklęcia);
 - `empty_state(text, button)`: pusty stan z opcjonalnym przyciskiem;
 - `volume_squares(volumes)`: 7 kwadratów „Występuje w tomach” według `03` (Postacie, Zaklęcia);
 - `COMPONENT_CSS`: wspólne style do wstawiania w komponentach v2 (przycisk, wiersz listy, widoczny fokus, `prefers-reduced-motion`).
@@ -64,7 +64,8 @@ Strony 02–06 powstają równolegle, więc wszystko, czego używa więcej niż 
 Czyste funkcje bez Streamlita, w tym samym pliku:
 - `sort_key_pl(text)`: sortowanie z polskimi literami („Ł” po „L”);
 - `normalize(text)`: porównywanie bez wielkości liter i polskich znaków („łódź” = „lodz”);
-- `plural_pl(n, one, few, many)`: odmiana, np. 1 przystanek, 3 przystanki, 12 przystanków.
+- `plural(n, one, many)`: forma rzeczownika, np. 1 place, 3 places;
+- `title_lines(title)`: tytuł tomu w dwóch możliwie równych wierszach.
 
 `km/components/pick_list.py` (komponent v2): przewijana lista wyboru dla Postaci i Zaklęć. Dostaje wiersze (`id`, `title`, `subtitle`, opcjonalnie inicjały i kolory koła), `selected` i wysokość, a zwraca `id` wybranego wiersza. Cała lista to **jeden** element Streamlita niezależnie od liczby wierszy. Wiersze to przyciski, strzałki góra/dół przenoszą fokus, wybrany wiersz jest przewijany do widoku. Teksty z danych wstawia jako tekst, nie jako HTML.
 
@@ -73,15 +74,13 @@ Czyste funkcje bez Streamlita, w tym samym pliku:
 - `km/data.py` według `dane.md`: funkcje `load_*`, czyste walidatory, `DataError`.
 - Katalog danych jest konfigurowalny: zmienna środowiskowa `KM_DATA_DIR`, domyślnie `data/`. Strony wołają `load_*()` bez argumentów, więc ta sama strona działa na danych prawdziwych i testowych.
 - `tests/conftest.py` daje fixture `data_dir`: kopiuje `data/` do katalogu tymczasowego, ustawia na niego `KM_DATA_DIR`, czyści `st.cache_data` przed testem i po nim, i zwraca ścieżkę. Test może podmienić w kopii dowolny plik (np. wygenerować 300 postaci) bez dotykania `data/`.
-- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 9 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"do weryfikacji"` (w `quiz` i `houses` na `"opracowanie własne"`).
+- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 9 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"to be verified"` (w `quiz` i `houses` na `"opracowanie własne"`).
 
 ## Mapa: `km/geo.py` i `tools/build_geo.py`
 
 - `tools/build_geo.py` (uruchamiany ręcznie, nie przez aplikację): pobiera Natural Earth 1:10m Admin 0 Countries w formacie GeoJSON, wybiera Wielką Brytanię, Irlandię i Wyspę Man, przycina do prostokąta z `dane.md`, upraszcza (Douglas-Peucker, tolerancja 0,6 px po rzutowaniu) i zapisuje `data/geo/uk_ie.json`. Tylko biblioteka standardowa.
 - `km/geo.py`, bez Streamlita:
   - `project(lat, lon) -> (x, y)`: Mercator, `y_m = ln(tan(π/4 + φ/2))`, prostokąt z `dane.md` wpisany w pole 470×520 z zachowaniem proporcji i wyśrodkowany.
-  - `haversine_km(a, b) -> float`, promień Ziemi 6371 km.
-  - `route_km(points) -> (list[int], int)`: odcinki zaokrąglone do pełnych km, suma to suma zaokrąglonych odcinków.
 
 ## Szkielety stron
 
@@ -93,18 +92,17 @@ Każdy plik `views/*.py` wywołuje `km.ui.page_header(title, subtitle)` i nic wi
 
 ## Kryteria odbioru
 
-- [ ] Pięć stron otwiera się z menu i z bezpośredniego adresu (`/postacie`, `/zaklecia`, `/mapa`, `/tiara`).
+- [ ] Pięć stron otwiera się z menu i z bezpośredniego adresu (`/characters`, `/spells`, `/map`, `/sorting-hat`).
 - [ ] Kliknięcie domu przemalowuje nagłówek i treść bez przeładowania strony; wybór zostaje po przejściu na inną stronę.
 - [ ] Dwie karty przeglądarki mogą jednocześnie mieć różne motywy (test Playwright z dwoma kontekstami).
-- [ ] `?dom=ravenclaw` otwiera motyw Ravenclaw; `?dom=xyz` daje Gryffindor bez komunikatu o błędzie.
+- [ ] `?house=ravenclaw` otwiera motyw Ravenclaw; `?house=xyz` daje Gryffindor bez komunikatu o błędzie.
 - [ ] Nagłówek ma 76 px wysokości i mieści się w jednym rzędzie przy 1280 px.
 - [ ] Uszkodzony JSON (test z plikiem tymczasowym) daje komunikat z nazwą pliku i id rekordu.
 - [ ] Test z fixture `data_dir` i podmienionym plikiem pokazuje, że `load_*` czyta z `KM_DATA_DIR`, a `data/` zostaje nietknięty.
 - [ ] Testy kontrastu z `zasady.md` §4 przechodzą.
 - [ ] `project()` jest deterministyczne; wszystkie 9 miejsc z `05` mieści się w polu 470×520; Glenfinnan ma mniejsze `y` niż Londyn i mniejsze `x` niż Alnwick.
-- [ ] `route_km` dla trasy domyślnej z `05` daje `[82, 70, 51, 245, 101, 69, 72, 282]` i 972.
 - [ ] `AppTest` uruchamia każdą z 5 stron bez wyjątków.
-- [ ] `tests/test_ui.py` sprawdza `sort_key_pl`, `normalize` i `plural_pl` (także 12–14 i 22–24).
+- [ ] `tests/test_ui.py` sprawdza `sort_key_pl`, `normalize` i `plural` i `title_lines`.
 - [ ] `pick_list` z 300 wierszami: wybór myszą i klawiaturą działa, a wybrany wiersz jest widoczny (test Playwright na małej aplikacji testowej w katalogu tymczasowym).
 
 ## Poza zakresem

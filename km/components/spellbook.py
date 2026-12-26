@@ -11,13 +11,12 @@ from km.components.potion_shelf import bottle_svg
 from km.ui import COMPONENT_CSS, sample_text, volume_squares
 
 KINDS = {
-    "defensive": "Zaklęcie obronne",
-    "utility": "Zaklęcie użytkowe",
-    "transfiguration": "Transmutacja",
-    "unforgivable": "Zaklęcie niewybaczalne",
+    "defensive": "Defensive spell",
+    "utility": "Utility spell",
+    "transfiguration": "Transfiguration",
+    "unforgivable": "Unforgivable Curse",
 }
-NUMERALS = ("I", "II", "III", "IV", "V", "VI", "VII")
-NO_DATA = "Brak danych"
+NO_DATA = "No data"
 STAR = "M0 -8Q1.2 -1.2 8 0Q1.2 1.2 0 8Q-1.2 1.2 -8 0Q-1.2 -1.2 0 -8Z"
 
 
@@ -29,16 +28,16 @@ def chart_html(uses: Sequence[int], note: str) -> str:
     """Wykres łodyg. Wysokości są względne wobec największej wartości, same zera dają pustą oś."""
     highest = max(uses, default=0)
     columns = []
-    for numeral, value in zip(NUMERALS, uses, strict=False):
+    for number, value in enumerate(uses, start=1):
         mark = f'<svg class="star" viewBox="-8 -8 16 16"><path d="{STAR}"/></svg><i class="stem"></i>' if value else '<i class="dot"></i>'
         share = value / highest if highest else 0
         columns.append(
             f'<div class="column" style="--share:{share:.3f}"><span class="value">{value}</span>{mark}'
-            f'<span class="numeral">{numeral}</span></div>'
+            f'<span class="number">{number}</span></div>'
         )
-    text = ", ".join(f"tom {numeral}: {value}" for numeral, value in zip(NUMERALS, uses, strict=False))
+    text = ", ".join(f"book {number}: {value}" for number, value in enumerate(uses, start=1))
     sample = f'<p class="km-sample">{escape(note)}</p>' if note else ""
-    return f'<div class="chart" role="img" aria-label="Liczba użyć, {text}">{"".join(columns)}</div>{sample}'
+    return f'<div class="chart" role="img" aria-label="Number of uses, {text}">{"".join(columns)}</div>{sample}'
 
 
 def _wand_html(path: str | None) -> str:
@@ -48,7 +47,7 @@ def _wand_html(path: str | None) -> str:
     return (
         '<div class="wand"><div class="field"><svg viewBox="0 0 380 150" aria-hidden="true">'
         f'<path class="trace" d="{escape(path)}"/><circle class="from" r="5"/><path class="to" d="{STAR}"/></svg>'
-        '<span class="start">start</span></div></div><p class="km-sample">Rysunek poglądowy</p>'
+        '<span class="start">start</span></div></div><p class="km-sample">Illustrative drawing</p>'
     )
 
 
@@ -62,7 +61,7 @@ def _turn_html(found: Sequence[Mapping], opened: Mapping, labels: tuple[str, str
     return (
         f'<div class="turn"><button type="button" data-turn="{previous["id"]}" data-focus="previous" '
         f'aria-label="{labels[0]}: {escape(previous["name"])}">← {escape(previous["name"])}</button>'
-        f"<span>{index + 1} z {len(found)}</span></div>",
+        f"<span>{index + 1} of {len(found)}</span></div>",
         f'<div class="turn end"><button type="button" data-turn="{following["id"]}" data-focus="next" '
         f'aria-label="{labels[1]}: {escape(following["name"])}">{escape(following["name"])} →</button></div>',
     )
@@ -70,33 +69,33 @@ def _turn_html(found: Sequence[Mapping], opened: Mapping, labels: tuple[str, str
 
 def spell_html(spell: Mapping, meta: Mapping, people: Mapping[str, Mapping], found: Sequence[Mapping]) -> str:
     """Dwie strony zaklęcia. `found` to lista ze spisu, po której chodzi przewracanie stron."""
-    left_turn, right_turn = _turn_html(found, spell, ("Poprzednie zaklęcie", "Następne zaklęcie"))
+    left_turn, right_turn = _turn_html(found, spell, ("Previous spell", "Next spell"))
     cast_by = "".join(
         f'<button type="button" class="person" data-person="{person_id}">{escape(people[person_id]["short_name"])}</button>'
         for person_id in spell["cast_by"]
     )
     return (
-        f'<div class="page left"><p class="kind">{KINDS.get(spell["category"], "Zaklęcie")}</p><h2>{escape(spell["name"])}</h2>'
-        f'{_paragraph(spell["description"])}<h3>Ruch różdżki</h3>{_wand_html(spell["wand_path"])}{left_turn}</div>'
-        f'<div class="page right"><h3>Użycia w kolejnych tomach</h3>'
+        f'<div class="page left"><p class="kind">{KINDS.get(spell["category"], "Spell")}</p><h2>{escape(spell["name"])}</h2>'
+        f'{_paragraph(spell["description"])}<h3>Wand movement</h3>{_wand_html(spell["wand_path"])}{left_turn}</div>'
+        f'<div class="page right"><h3>Uses in each book</h3>'
         f'{chart_html(spell["uses_by_volume"] or [0] * 7, sample_text(meta))}'
-        f'<h3>Kto je rzuca</h3>{f"<div class=people>{cast_by}</div>" if cast_by else _paragraph(None)}{right_turn}</div>'
+        f'<h3>Who casts it</h3>{f"<div class=people>{cast_by}</div>" if cast_by else _paragraph(None)}{right_turn}</div>'
     )
 
 
 def potion_html(potion: Mapping, potions: Sequence[Mapping] = ()) -> str:
     """Dwie strony eliksiru. `potions` to kolejność z szafki, po której chodzi przewracanie stron."""
-    left_turn, right_turn = _turn_html(potions, potion, ("Poprzedni eliksir", "Następny eliksir"))
+    left_turn, right_turn = _turn_html(potions, potion, ("Previous potion", "Next potion"))
     ingredients = "".join(f"<li>{escape(item)}</li>" for item in potion["ingredients"])
     return (
-        f'<div class="page left"><p class="kind">Eliksir</p><h2>{escape(potion["name"])}</h2>{_paragraph(potion["effect"])}'
-        f'<h3>Wygląd</h3>{_paragraph(potion["appearance"])}{bottle_svg(potion)}{left_turn}</div>'
-        f'<div class="page right"><h3>Składniki</h3>{f"<ul>{ingredients}</ul>" if ingredients else _paragraph(None)}'
-        f'<h3>Występuje w tomach</h3>{volume_squares(potion["volumes"])}{right_turn}</div>'
+        f'<div class="page left"><p class="kind">Potion</p><h2>{escape(potion["name"])}</h2>{_paragraph(potion["effect"])}'
+        f'<h3>Appearance</h3>{_paragraph(potion["appearance"])}{bottle_svg(potion)}{left_turn}</div>'
+        f'<div class="page right"><h3>Ingredients</h3>{f"<ul>{ingredients}</ul>" if ingredients else _paragraph(None)}'
+        f'<h3>Appears in books</h3>{volume_squares(potion["volumes"])}{right_turn}</div>'
     )
 
 
-_HTML = '<div class="book" role="region" aria-label="Księga"></div>'
+_HTML = '<div class="book" role="region" aria-label="Spellbook"></div>'
 
 # Wysokość podaje strona w `--sp-book-height`. Rysunek i wykres biorą miejsce, które zostaje po tekście.
 _CSS = COMPONENT_CSS + """
@@ -142,7 +141,7 @@ p + h3, ul + h3, .km-sample + h3 { margin-top: 10px; }
 /* 44 px to miejsce na gwiazdkę i liczbę nad najwyższą łodygą. */
 .stem { flex: none; width: 2px; height: calc((100% - 44px) * var(--share)); min-height: 10px; background: var(--km-t); }
 .dot { width: 8px; height: 8px; margin: 4px 0 -4px; border-radius: 50%; background: #A09A8E; }
-.numeral { position: absolute; bottom: 0; font-size: 14px; line-height: 20px; color: var(--km-ink2); }
+.number { position: absolute; bottom: 0; font-size: 14px; line-height: 20px; color: var(--km-ink2); }
 
 .people { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .person { min-height: 36px; padding: 6px 14px; border: 1px solid var(--km-line); border-radius: 999px; background: var(--km-bg); font-weight: 500; }
@@ -159,8 +158,8 @@ p + h3, ul + h3, .km-sample + h3 { margin-top: 10px; }
 ul { padding: 4px 0 0 20px; font-size: 16px; line-height: 1.65; }
 h3 + div { margin-top: 6px; }
 /* Kwadraty z `volume_squares` są jasne pod ciemną kartę postaci, a tu leżą na jasnej kartce. */
-[aria-label^="Tom "] { opacity: 1 !important; color: var(--km-ink2) !important; }
-[aria-label$=": występuje"] { background: var(--km-t) !important; border-color: var(--km-t) !important; color: #FFFFFF !important; }
+[aria-label^="Book "] { opacity: 1 !important; color: var(--km-ink2) !important; }
+[aria-label$=": appears"] { background: var(--km-t) !important; border-color: var(--km-t) !important; color: #FFFFFF !important; }
 
 @media (min-width: 1536px) {
   .page { padding-top: 28px; padding-bottom: 16px; }
@@ -231,7 +230,7 @@ def spellbook(html: str, *, key: str, on_turn: Callable[[str], None]) -> str | N
     """Rysuje strony ze `spell_html()` albo `potion_html()`.
 
     `on_turn(id)` dostaje zaklęcie albo eliksir z sąsiedniej strony przed kolejnym przebiegiem.
-    Zwraca `id` postaci z „Kto je rzuca” tylko w przebiegu po kliknięciu.
+    Zwraca `id` postaci z „Who casts it” tylko w przebiegu po kliknięciu.
     """
 
     def turned() -> None:

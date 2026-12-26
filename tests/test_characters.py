@@ -1,4 +1,4 @@
-"""Postacie: dane, rozkład sieci, stany strony i interakcje w przeglądarce."""
+"""Characters: dane, rozkład sieci, stany strony i interakcje w przeglądarce."""
 
 import json
 import math
@@ -85,9 +85,9 @@ def test_everyone_has_details_and_a_source():
 
 def test_hermione_record_and_relations():
     person = BY_ID["hermione-granger"]
-    assert (person["house"], person["born"], person["patronus"]) == ("gryffindor", "19 września 1979", "wydra")
-    assert (person["wand"], person["wand_core"]) == ("winorośl, 10¾ cala", "włókno smoczego serca")
-    assert person["ancestry"] == "rodzina mugolska" and person["volumes"] == [1, 2, 3, 4, 5, 6, 7]
+    assert (person["house"], person["born"], person["patronus"]) == ("gryffindor", "19 September 1979", "otter")
+    assert (person["wand"], person["wand_core"]) == ("vine, 10¾ inches", "dragon heartstring")
+    assert person["ancestry"] == "Muggle-born" and person["volumes"] == [1, 2, 3, 4, 5, 6, 7]
     assert BY_ID["viktor-krum"]["house"] is None and BY_ID["viktor-krum"]["affiliation"] == "Durmstrang"
     pairs = [({r["source_id"], r["target_id"]}, r["type"]) for r in RELATIONS]
     found = {next(iter(p - {"hermione-granger"})): kind for p, kind in pairs if "hermione-granger" in p}
@@ -153,8 +153,8 @@ def test_groups_and_polish_order_on_the_ring():
 def test_teacher_label_depends_on_direction():
     people = {p["id"]: p for p in (_person(0), _person(1))}
     relations = [_relation("p0", "p1", "teacher")]
-    assert neighbours("p1", people, relations)[0][0].type_label == "nauczyciel"
-    assert neighbours("p0", people, relations)[0][0].type_label == "uczeń"
+    assert neighbours("p1", people, relations)[0][0].type_label == "teacher"
+    assert neighbours("p0", people, relations)[0][0].type_label == "student"
 
 
 def test_missing_strength_counts_as_weakest():
@@ -165,7 +165,7 @@ def test_missing_strength_counts_as_weakest():
 
 @pytest.mark.parametrize(
     ("count", "text"),
-    [(0, ""), (1, "Ukryto 1 słabszą relację"), (3, "Ukryto 3 słabsze relacje"), (16, "Ukryto 16 słabszych relacji")],
+    [(0, ""), (1, "1 weaker relationship hidden"), (3, "3 weaker relationships hidden"), (16, "16 weaker relationships hidden")],
 )
 def test_hidden_text(count, text):
     assert hidden_text(count) == text
@@ -261,8 +261,8 @@ def test_layout_is_deterministic_and_starts_at_the_top():
 def test_card_skips_empty_rows_and_escapes_text():
     person = {**BY_ID["hermione-granger"], "name": "<b>X</b>", "patronus": None, "volumes": [2]}
     html = card_html(person)
-    assert "<b>" not in html and "Patronus" not in html and "Urodziny" in html
-    assert 'aria-label="Tom 2: występuje"' in html and 'aria-label="Tom 1: nie występuje"' in html
+    assert "<b>" not in html and "Patronus" not in html and "Born" in html
+    assert 'aria-label="Book 2: appears"' in html and 'aria-label="Book 1: does not appear"' in html
     empty = dict.fromkeys((*(field for field, _ in ROWS), "house", "affiliation"))
     html = card_html({**person, **empty})
     assert "<dl>" not in html and "<p>" not in html and "None" not in html
@@ -329,7 +329,7 @@ def test_house_filter(characters_app):
 
 def test_search_ignores_case_and_polish_letters(characters_app):
     at = characters_app()
-    at.text_input(key="ch_search").input("  ŁUNA ").run()
+    at.text_input(key="ch_search").input("  LÚNA ").run()
     assert _list(at) == ["luna-lovegood"]
     at.text_input(key="ch_search").input("weasley").run()
     assert set(_list(at)) == {p["id"] for p in PEOPLE if "Weasley" in p["name"]}
@@ -340,8 +340,8 @@ def test_volume_filter_and_its_badge(characters_app):
     assert set(_list(at)) == {p["id"] for p in PEOPLE if 1 in p["volumes"]}
     assert "luna-lovegood" not in _list(at)
     title = next(v["short_title"] for v in _items("volumes") if v["id"] == 1)
-    assert "Postacie z wybranego tomu" in _html(at)
-    assert at.button(key="ch_close_volume").label == f"Zamknij tom {title}"
+    assert "Characters from the chosen book" in _html(at)
+    assert at.button(key="ch_close_volume").label == f"Close {title}"
     at.button(key="ch_close_volume").click().run()
     assert at.session_state["volume"] is None and len(_list(at)) == len(PEOPLE)
 
@@ -350,9 +350,9 @@ def test_empty_list_and_clearing_all_filters(characters_app):
     at = characters_app(volume=1, character_house_filter="hufflepuff")
     at.text_input(key="ch_search").input("harry").run()
     assert _component(at, "km_pick_list") is None
-    assert "Nikt nie pasuje do filtrów" in _html(at)
+    assert "No one matches the filters" in _html(at)
     assert _shown_person(at) == "hermione-granger"
-    assert at.button(key="km_reset_ch_none").label == "Wyczyść filtry"
+    assert at.button(key="km_reset_ch_none").label == "Clear filters"
     at.button(key="km_reset_ch_none").click().run()
     assert not at.exception
     assert at.session_state["volume"] is None and at.session_state["character_house_filter"] is None
@@ -386,7 +386,7 @@ def _generate(data_dir, people, relations):
     """Zapisuje w kopii danych wygenerowane postacie i relacje. Id Hermiony zostaje."""
     generator = random.Random(3)
     houses = [*HOUSES, None]
-    base = {**BY_ID["hermione-granger"], "source": "opracowanie własne"}
+    base = {**BY_ID["hermione-granger"], "source": "own work"}
     items = [base] + [
         {**base, "id": f"osoba-{i}", "name": f"Osoba {i}", "short_name": f"Osoba {i}", "initials": "O",
          "house": houses[i % 5], "affiliation": None}
@@ -403,7 +403,7 @@ def _generate(data_dir, people, relations):
         "relations",
         [
             {"id": f"{a}--{b}", "source_id": a, "target_id": b, "type": ("friend", "conflict", "teacher")[i % 3],
-             "strength": i % 3 + 1, "note": "Zdanie testowe.", "source": "opracowanie własne"}
+             "strength": i % 3 + 1, "note": "Zdanie testowe.", "source": "own work"}
             for i, (a, b) in enumerate(sorted(pairs))
         ],
     )  # fmt: skip
@@ -450,7 +450,7 @@ def open_characters(browser, app_url):
                 if m.type in ("error", "warning") and not any(i in m.location["url"] for i in ignored) else None)  # fmt: skip
         page.on("pageerror", lambda error: messages.append(str(error)))
         if url == app_url:
-            open_page(page, url, "postacie", house)
+            open_page(page, url, "characters", house)
         else:
             page.goto(url)
         page.locator(".st-key-ch_graph .center").wait_for()
@@ -525,7 +525,7 @@ def test_hover_dims_the_rest_and_shows_the_note(open_characters):
     _node(page, "draco-malfoy").hover()
     text = next(r["note"] for r in RELATIONS if r["id"] == "hermione-granger--draco-malfoy")
     note.get_by_text(text, exact=True).wait_for()
-    assert note.locator("strong").inner_text() == "Draco Malfoy · Slytherin · konflikt"
+    assert note.locator("strong").inner_text() == "Draco Malfoy · Slytherin · conflict"
     assert not note.locator(".hidden-count").is_visible()  # ustępuje opisowi
     page.wait_for_timeout(250)
     opacity = "all => [...new Set(all.map((e) => getComputedStyle(e).opacity))]"
@@ -548,13 +548,13 @@ def test_list_and_search(open_characters):
     names = sorted((p["name"] for p in PEOPLE), key=sort_key_pl)
     following = names[names.index("Luna Lovegood") + 1]
     _wait_person(page, next(p["id"] for p in PEOPLE if p["name"] == following))
-    search = page.get_by_role("textbox", name="Szukaj postaci")
-    search.press_sequentially("zgred")  # lista zawęża się w trakcie pisania
+    search = page.get_by_role("textbox", name="Search characters")
+    search.press_sequentially("dobb")  # lista zawęża się w trakcie pisania
     page.locator(".st-key-ch_list button").nth(1).wait_for(state="detached")
     assert page.locator(".st-key-ch_list button").get_attribute("data-id") == "dobby"
     search.press_sequentially("xx")
-    page.get_by_text("Nikt nie pasuje do filtrów").wait_for()
-    page.get_by_role("button", name="Wyczyść filtry").click()
+    page.get_by_text("No one matches the filters").wait_for()
+    page.get_by_role("button", name="Clear filters").click()
     page.locator(".st-key-ch_list button").nth(len(PEOPLE) - 1).wait_for()
     assert search.input_value() == ""
 
@@ -565,11 +565,11 @@ def test_filter_and_person_survive_other_page(open_characters):
     _wait_person(page, "luna-lovegood")
     page.get_by_role("button", name="Ravenclaw", exact=True).click()
     page.locator('.st-key-ch_list button[data-id="harry-potter"]').wait_for(state="detached")
-    page.locator(SEL_MENU).get_by_role("link", name="Mapa miejsc").click()
-    page.wait_for_url("**/mapa*")
+    page.locator(SEL_MENU).get_by_role("link", name="Map of Places").click()
+    page.wait_for_url("**/map*")
     wait_ready(page)  # nagłówek przerysowuje się po zmianie adresu
-    page.locator(SEL_MENU).get_by_role("link", name="Postacie").click()
-    page.wait_for_url("**/postacie?dom=hufflepuff")
+    page.locator(SEL_MENU).get_by_role("link", name="Characters").click()
+    page.wait_for_url("**/characters?house=hufflepuff")
     _wait_person(page, "luna-lovegood")
     expected = sum(p["house"] == "ravenclaw" for p in PEOPLE)
     assert page.locator(".st-key-ch_list button").count() == expected
@@ -588,7 +588,7 @@ def test_labels_fit_and_relation_styles_differ(open_characters):
     legend = page.locator(".st-key-ch_graph .legend")
     masks = "all => all.map((e) => getComputedStyle(e.firstElementChild).maskImage)"
     assert len(set(legend.locator(".badge").evaluate_all(masks))) == len(TYPES)
-    assert legend.inner_text().split() == ["przyjaźń", "rodzina", "nauczyciel", "konflikt"]
+    assert legend.inner_text().split() == ["friendship", "family", "teacher", "conflict"]
 
 
 def test_badge_shows_the_relation_type_and_is_clickable(open_characters):
@@ -633,7 +633,7 @@ def test_page_fits_without_vertical_scrolling(open_characters, size):
     # Harry ma ukryte relacje i jedną z najdłuższych kart. Opis relacji też nie może wydłużyć strony.
     page.locator('.st-key-ch_graph .node[data-id="harry-potter"] button').click()
     _wait_person(page, "harry-potter")
-    assert page.locator(".st-key-ch_graph .hidden-count").inner_text().startswith("Ukryto")
+    assert page.locator(".st-key-ch_graph .hidden-count").inner_text().endswith("relationships hidden")
     page.wait_for_function(fits, arg=SEL_SCROLLER, timeout=5000)
     for node in page.locator(".st-key-ch_graph .node button").all():
         node.hover()
@@ -670,25 +670,28 @@ with st.container(key="km_page"):
 
 @pytest.mark.parametrize("width", (1280, 1600))
 def test_volume_badge_in_browser(open_characters, tmp_path, width):
-    """Filtr tomu ustawia Strona główna, więc tu stronę uruchamia mały skrypt z gotowym stanem."""
+    """Filtr tomu ustawia strona Home, więc tu stronę uruchamia mały skrypt z gotowym stanem."""
     script = tmp_path / "app.py"
     script.write_text(STANDALONE.format(view=str(ROOT / "views/characters.py")), encoding="utf-8")
     with serve(script) as url:
         page = open_characters(url=url, width=width)
         badge = page.locator(".st-key-ch_volume")
-        assert badge.locator(".book").inner_text().split() == ["Tom", "3", "Więzień", "Azkabanu"]
+        assert badge.locator(".book").inner_text().split() == ["Book", "3", "Prisoner", "of", "Azkaban"]
+        sizes = badge.locator(".page span").evaluate_all("all => all.map((e) => parseFloat(getComputedStyle(e).fontSize))")
+        assert min(sizes) >= 12.5
         filters = page.locator(".st-key-ch_filters").bounding_box()
         assert badge.bounding_box()["x"] + badge.bounding_box()["width"] + 9 <= filters["x"]  # krzyżyk wystaje o 9 px
         top = page.locator(".st-key-ch_side").bounding_box()["y"]
         assert badge.bounding_box()["y"] + badge.bounding_box()["height"] < top
         expected = sum(3 in p["volumes"] for p in PEOPLE)
         assert page.locator(".st-key-ch_list button").count() == expected
-        button = badge.get_by_role("button", name="Zamknij tom Więzień Azkabanu")
+        button = badge.get_by_role("button", name="Close Prisoner of Azkaban")
         button.hover()
         page.wait_for_timeout(300)
         style = "e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopWidth, s.boxShadow]; }"
         assert button.evaluate(style) == ["rgba(0, 0, 0, 0)", "0px", "none"]  # tło nie zakrywa książki pod kursorem
-        button.click()
+        close = badge.locator(".close").bounding_box()
+        page.mouse.click(close["x"] + close["width"] - 7, close["y"] + 7)  # wystający róg krzyżyka też działa
         badge.wait_for(state="detached")
         page.locator(".st-key-ch_list button").nth(len(PEOPLE) - 1).wait_for()
         assert page.locator(".st-key-ch_side").bounding_box()["y"] == top  # układ nie skacze
