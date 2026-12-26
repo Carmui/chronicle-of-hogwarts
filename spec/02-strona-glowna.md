@@ -81,6 +81,7 @@ Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje
 ## Wyszukiwarka
 
 - Szuka bez rozróżniania wielkości liter i polskich znaków (np. „hermiona” i „Hermióna” znajdą „Hermiona”) w `name` postaci, zaklęć i eliksirów.
+- Przy wybranym tomie nie znajduje zaklęć, których w nim nie użyto (`uses_by_volume[volume-1]` równe 0). Postaci i eliksirów szuka zawsze we wszystkich.
 - Wyniki (najwyżej 8) w liście pod polem, każdy z plakietką typu: „Postać”, „Zaklęcie”, „Eliksir”.
 - Wybór postaci ustawia `character_id` i otwiera Postacie. Wybór zaklęcia lub eliksiru ustawia `spell_id` (eliksir: `potion:<id>`) i otwiera Zaklęcia.
 - Brak wyników: „Nie ma takiej postaci ani zaklęcia”.

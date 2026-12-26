@@ -2,73 +2,105 @@
   "meta": {
     "dataset": "potions",
     "is_sample": false,
-    "updated": "2026-12-23"
+    "updated": "2026-12-26"
   },
   "items": [
     {
       "id": "eliksir-wielosokowy",
       "name": "Eliksir Wielosokowy",
-      "effect": null,
-      "appearance": null,
-      "ingredients": [],
-      "volumes": [],
+      "effect": "Na około godzinę zmienia wypijającego w inną osobę. Potrzebna jest cząstka tej osoby, na przykład włos.",
+      "appearance": "Gęsty i ciemny jak błoto. Po dodaniu cząstki osoby zmienia kolor, u każdego na inny.",
+      "ingredients": [
+        "muchy siatkoskrzydłe",
+        "pijawki",
+        "ślaz",
+        "rdest ptasi",
+        "sproszkowany róg dwurożca",
+        "skórka boomslanga",
+        "cząstka osoby"
+      ],
+      "volumes": [
+        2,
+        4,
+        6,
+        7
+      ],
       "bottle": "cone",
-      "color": null,
+      "color": "#7F7B37",
       "source": "do weryfikacji"
     },
     {
       "id": "felix-felicis",
       "name": "Felix Felicis",
-      "effect": null,
-      "appearance": null,
+      "effect": "Przez kilka godzin wszystko się udaje. W nadmiarze odbiera rozsądek, a na zawodach i egzaminach jest zakazany.",
+      "appearance": "Barwy płynnego złota. Krople wyskakują nad powierzchnię, ale nigdy się nie rozlewają.",
       "ingredients": [],
-      "volumes": [],
+      "volumes": [
+        6
+      ],
       "bottle": "round",
-      "color": null,
+      "color": "#DBA520",
       "source": "do weryfikacji"
     },
     {
       "id": "amortencja",
       "name": "Amortencja",
-      "effect": null,
-      "appearance": null,
+      "effect": "Wywołuje silne zauroczenie, które nie jest prawdziwą miłością. Każdy czuje w niej zapach tego, co lubi najbardziej.",
+      "appearance": "Ma perłowy połysk, a para unosi się nad nią spiralami.",
       "ingredients": [],
-      "volumes": [],
+      "volumes": [
+        6
+      ],
       "bottle": "square",
-      "color": null,
+      "color": "#DB8AA8",
       "source": "do weryfikacji"
     },
     {
       "id": "veritaserum",
       "name": "Veritaserum",
-      "effect": null,
-      "appearance": null,
+      "effect": "Zmusza do mówienia prawdy. Wystarczą trzy krople, a ich użycie kontroluje Ministerstwo Magii.",
+      "appearance": "Przejrzyste i bez zapachu, łatwo je pomylić z wodą.",
       "ingredients": [],
-      "volumes": [],
+      "volumes": [
+        4,
+        5,
+        6
+      ],
       "bottle": "round",
-      "color": null,
+      "color": "#BDD4DD",
       "source": "do weryfikacji"
     },
     {
       "id": "wywar-tojadowy",
       "name": "Wywar Tojadowy",
-      "effect": null,
-      "appearance": null,
-      "ingredients": [],
-      "volumes": [],
+      "effect": "Nie leczy wilkołaka, ale pozwala mu zachować ludzki umysł po przemianie. Trzeba go pić w tygodniu przed pełnią.",
+      "appearance": "Lekko dymi w kielichu. Smakuje okropnie, a cukier odbiera mu działanie.",
+      "ingredients": [
+        "tojad"
+      ],
+      "volumes": [
+        3
+      ],
       "bottle": "cone",
-      "color": null,
+      "color": "#5D80AD",
       "source": "do weryfikacji"
     },
     {
       "id": "wywar-zywej-smierci",
       "name": "Wywar Żywej Śmierci",
-      "effect": null,
-      "appearance": null,
-      "ingredients": [],
-      "volumes": [],
+      "effect": "Usypia tak głęboko, że śpiący wygląda na zmarłego.",
+      "appearance": "W trakcie warzenia ciemny jak sok z czarnej porzeczki, potem liliowy, a na końcu przejrzysty jak woda.",
+      "ingredients": [
+        "sproszkowany korzeń asfodelusa",
+        "piołun",
+        "korzeń waleriany"
+      ],
+      "volumes": [
+        1,
+        6
+      ],
       "bottle": "square",
-      "color": null,
+      "color": "#6D5587",
       "source": "do weryfikacji"
     }
   ]

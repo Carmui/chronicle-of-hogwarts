@@ -111,11 +111,18 @@ CSS = f"""
 # --- Obliczenia ---------------------------------------------------------------
 
 
+def spells_in(spells: list[dict], volume: int | None) -> list[dict]:
+    """Zaklęcia użyte w wybranym tomie. Bez tomu wszystkie."""
+    if volume is None:
+        return spells
+    return [spell for spell in spells if spell["uses_by_volume"] and spell["uses_by_volume"][volume - 1] > 0]
+
+
 def counts(characters: list[dict], spells: list[dict], potions: list[dict], volume: int | None) -> tuple[int, int]:
     """Liczba postaci oraz zaklęć i eliksirów, także w wybranym tomie."""
+    spells = spells_in(spells, volume)
     if volume is not None:
         characters = [person for person in characters if volume in person["volumes"]]
-        spells = [spell for spell in spells if spell["uses_by_volume"] and spell["uses_by_volume"][volume - 1] > 0]
         potions = [potion for potion in potions if volume in potion["volumes"]]
     return len(characters), len(spells) + len(potions)
 
@@ -172,7 +179,8 @@ def top_row(characters: list[dict], spells: list[dict], potions: list[dict]) -> 
                 live=True,
             )
             if query.strip():
-                search_results(search(query, characters, spells, potions))
+                # Strona Zaklęcia pokazuje tylko zaklęcia z wybranego tomu, więc innych nie podpowiadamy.
+                search_results(search(query, characters, spells_in(spells, st.session_state["volume"]), potions))
 
 
 def search_results(results: list[tuple[str, dict]]) -> None:

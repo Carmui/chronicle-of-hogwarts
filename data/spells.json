@@ -2,95 +2,580 @@
   "meta": {
     "dataset": "spells",
     "is_sample": true,
-    "updated": "2026-12-23"
+    "updated": "2026-12-26"
   },
   "items": [
     {
       "id": "accio",
       "name": "Accio",
-      "category": null,
+      "category": "utility",
       "effect_short": "przywołuje przedmioty",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Wskazana rzecz leci prosto do ręki, nawet z drugiego końca zamku. Trzeba tylko wyraźnie pomyśleć, o co chodzi.",
+      "wand_path": "M330 75C270 20 200 20 150 60C110 92 150 128 185 105C215 84 175 50 70 72",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        9,
+        5,
+        3,
+        7
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger",
+        "molly-weasley",
+        "fred-weasley",
+        "george-weasley"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "aguamenti",
+      "name": "Aguamenti",
+      "category": "utility",
+      "effect_short": "tryska wodą",
+      "description": "Z końca różdżki płynie czysta woda. Napełni kielich i ugasi pożar chaty, ale z magicznym ogniem sobie nie poradzi.",
+      "wand_path": "M50 45C85 5 110 5 140 45C170 85 195 85 225 45C255 5 280 5 330 110",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1
+      ],
+      "cast_by": [
+        "harry-potter",
+        "rubeus-hagrid"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "alohomora",
       "name": "Alohomora",
-      "category": null,
+      "category": "utility",
       "effect_short": "otwiera zamki",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Zwykłe drzwi i okna puszczają od jednego stuknięcia. Zamki zabezpieczone magią pozostają zamknięte.",
+      "wand_path": "M190 20C120 20 120 100 190 100C260 100 260 20 190 20L190 130",
+      "uses_by_volume": [
+        3,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "avada-kedavra",
+      "name": "Avada Kedavra",
+      "category": "unforgivable",
+      "effect_short": "zabija",
+      "description": "Towarzyszy mu błysk zielonego światła, a na ciele nie zostaje żaden ślad. Nie ma na nie przeciwzaklęcia.",
+      "wand_path": "M230 18L130 78L240 72L140 135",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        6,
+        3,
+        2,
+        8
+      ],
+      "cast_by": [
+        "lord-voldemort",
+        "bellatrix-lestrange",
+        "peter-pettigrew",
+        "severus-snape"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "avis",
+      "name": "Avis",
+      "category": "transfiguration",
+      "effect_short": "wyczarowuje stado ptaków",
+      "description": "Po huku podobnym do wystrzału z różdżki wylatują małe, świergoczące ptaki. Hermiona potrafi też posłać je do ataku.",
+      "wand_path": "M50 100C80 40 120 40 145 85C170 40 215 40 240 75C265 35 300 30 335 45",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "cast_by": [
+        "garrick-ollivander",
+        "hermione-granger"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "crucio",
+      "name": "Crucio",
+      "category": "unforgivable",
+      "effect_short": "zadaje ból",
+      "description": "Sprawia cierpienie bez jednej rany. Działa w pełni dopiero wtedy, gdy rzucający naprawdę chce krzywdzić.",
+      "wand_path": "M60 30L110 115L150 35L195 115L240 35L285 115L325 40",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        5,
+        3,
+        3,
+        6
+      ],
+      "cast_by": [
+        "lord-voldemort",
+        "bellatrix-lestrange",
+        "draco-malfoy",
+        "harry-potter"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "dretwota",
+      "name": "Drętwota",
+      "category": "defensive",
+      "effect_short": "ogłusza przeciwnika",
+      "description": "Czerwony promień pozbawia trafionego przytomności. Na olbrzymy i smoki jeden czarodziej to za mało, dlatego kilka osób celuje w nie jednocześnie.",
+      "wand_path": "M45 100C95 100 100 30 150 30C200 30 170 110 220 110L335 40",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        5,
+        8,
+        3,
+        9
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger",
+        "ron-weasley",
+        "neville-longbottom"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "duro",
+      "name": "Duro",
+      "category": "transfiguration",
+      "effect_short": "zamienia w kamień",
+      "description": "Miękka tkanina twardnieje i staje się skałą. Podczas bitwy o Hogwart gobelin zmienił się tak w ścianę, na którą wpadli ścigający.",
+      "wand_path": "M110 30L270 30L270 115L110 115L110 62L225 62",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "expecto-patronum",
       "name": "Expecto Patronum",
-      "category": null,
+      "category": "defensive",
       "effect_short": "wyczarowuje patronusa",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Srebrzysty strażnik odgania dementorów i potrafi przenieść wiadomość. Przybiera postać zwierzęcia, innego u każdego czarodzieja, a przywołuje go tylko myśl o naprawdę szczęśliwej chwili. Trudny nawet dla dorosłych.",
+      "wand_path": "M290 112C340 60 280 15 190 15C100 15 60 55 80 95C100 135 200 140 240 100C270 65 220 42 180 45C140 48 125 80 155 92C175 100 195 92 198 75",
+      "uses_by_volume": [
+        0,
+        0,
+        9,
+        2,
+        5,
+        1,
+        7
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger",
+        "ron-weasley",
+        "luna-lovegood",
+        "remus-lupin",
+        "severus-snape"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "expelliarmus",
       "name": "Expelliarmus",
-      "category": null,
+      "category": "defensive",
       "effect_short": "rozbraja przeciwnika",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Wyrywa różdżkę z dłoni, a rzucone z dużą siłą potrafi też odrzucić człowieka. Harry sięga po nie tak często, że staje się jego znakiem rozpoznawczym.",
+      "wand_path": "M60 105C110 10 180 10 190 70C200 125 270 120 325 35",
+      "uses_by_volume": [
+        0,
+        4,
+        3,
+        3,
+        6,
+        2,
+        7
+      ],
+      "cast_by": [
+        "harry-potter",
+        "severus-snape",
+        "draco-malfoy",
+        "remus-lupin",
+        "hermione-granger",
+        "ron-weasley"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "ferula",
+      "name": "Ferula",
+      "category": "transfiguration",
+      "effect_short": "wyczarowuje bandaże i szynę",
+      "description": "Usztywnia złamaną nogę, zanim zajmie się nią uzdrowiciel. Opatrunek pojawia się znikąd i sam się zawiązuje.",
+      "wand_path": "M60 40C60 90 110 90 110 40C110 90 160 90 160 40C160 90 210 90 210 40C210 90 260 90 260 40L320 110",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "remus-lupin"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "finite-incantatem",
+      "name": "Finite Incantatem",
+      "category": "utility",
+      "effect_short": "przerywa działanie zaklęć",
+      "description": "Kończy to, co ktoś inny zaczął: uspokaja tańczące nogi i rozplątuje skutki nieudanego pojedynku. Klątw o dużej mocy nie zdejmie.",
+      "wand_path": "M60 75L300 75C335 75 335 30 300 30C265 30 265 120 300 120",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "cast_by": [
+        "severus-snape",
+        "remus-lupin",
+        "harry-potter"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "impedimento",
+      "name": "Impedimento",
+      "category": "defensive",
+      "effect_short": "zatrzymuje napastnika",
+      "description": "Biegnący przeciwnik zwalnia albo zastyga w pół kroku. Efekt mija po chwili, więc daje czas na ucieczkę, a nie zwycięstwo.",
+      "wand_path": "M50 40L160 40L160 110L230 110L230 40L330 40",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        3,
+        4,
+        2,
+        2
+      ],
+      "cast_by": [
+        "harry-potter",
+        "james-potter"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "imperio",
+      "name": "Imperio",
+      "category": "unforgivable",
+      "effect_short": "odbiera wolę",
+      "description": "Ofiara czuje błogą lekkość i robi, co każe jej cudzy głos. Osoba o silnym charakterze może się oprzeć.",
+      "wand_path": "M190 20C130 20 100 60 130 95C160 125 235 120 250 80C262 45 215 35 195 60C180 80 190 100 190 135",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        5,
+        1,
+        2,
+        6
+      ],
+      "cast_by": [
+        "lord-voldemort",
+        "harry-potter",
+        "draco-malfoy",
+        "lucius-malfoy"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "lumos",
       "name": "Lumos",
-      "category": null,
+      "category": "utility",
       "effect_short": "zapala światło",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Koniec różdżki świeci jak latarka. Gasi go słowo „Nox”.",
+      "wand_path": "M80 110C130 110 190 90 190 25C190 90 250 110 305 110",
+      "uses_by_volume": [
+        0,
+        2,
+        4,
+        3,
+        3,
+        2,
+        5
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "muffliato",
+      "name": "Muffliato",
+      "category": "utility",
+      "effect_short": "chroni przed podsłuchem",
+      "description": "Osoby w pobliżu słyszą tylko niewyraźny szum, więc można spokojnie rozmawiać na lekcji. Harry znalazł je w podręczniku Księcia Półkrwi.",
+      "wand_path": "M60 75C80 30 100 30 115 75C130 120 150 120 165 75C180 30 200 30 215 75C230 120 250 120 265 75C275 48 295 45 325 60",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "obliviate",
       "name": "Obliviate",
-      "category": null,
+      "category": "utility",
       "effect_short": "wymazuje wspomnienia",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Usuwa z pamięci wybrane zdarzenia albo całe lata. Ministerstwo stosuje je wobec mugoli, którzy zobaczyli za dużo.",
+      "wand_path": "M320 40C260 10 220 60 250 85C280 110 310 70 270 50C200 20 130 50 60 100",
+      "uses_by_volume": [
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "cast_by": [
+        "gilderoy-lockhart",
+        "hermione-granger",
+        "kingsley-shacklebolt"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "orchideus",
+      "name": "Orchideus",
+      "category": "transfiguration",
+      "effect_short": "wyczarowuje bukiet kwiatów",
+      "description": "Kwiaty wyrastają wprost z końca różdżki. Ollivander sprawdził tak różdżkę Fleur przed Turniejem Trójmagicznym.",
+      "wand_path": "M190 118C190 80 140 70 140 45C140 15 185 15 190 50C195 15 240 15 240 45C240 70 200 72 192 80",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "garrick-ollivander"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "petrificus-totalus",
+      "name": "Petrificus Totalus",
+      "category": "defensive",
+      "effect_short": "paraliżuje całe ciało",
+      "description": "Ręce przywierają do boków, nogi się łączą i człowiek pada sztywny jak deska. Nadal wszystko widzi i słyszy.",
+      "wand_path": "M120 25L260 25L190 25L190 118",
+      "uses_by_volume": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        3,
+        3
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "harry-potter",
+        "draco-malfoy"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "protego",
       "name": "Protego",
-      "category": null,
+      "category": "defensive",
       "effect_short": "tworzy tarczę",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Niewidzialna osłona zatrzymuje lżejsze uroki, a czasem odbija je w stronę napastnika. Przed Avada Kedavra nie chroni.",
+      "wand_path": "M80 112C80 45 130 20 190 20C250 20 300 45 300 112",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        4,
+        6
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "reparo",
+      "name": "Reparo",
+      "category": "utility",
+      "effect_short": "naprawia zepsute rzeczy",
+      "description": "Odłamki wracają na miejsce i łączą się bez śladu. Złamana różdżka to wyjątek: zwykłe czary jej nie skleją.",
+      "wand_path": "M100 40C150 120 230 120 280 40C230 10 150 10 118 60",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        3
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "harry-potter"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "riddikulus",
+      "name": "Riddikulus",
+      "category": "defensive",
+      "effect_short": "ośmiesza bogina",
+      "description": "Zmienia czyjś największy lęk w coś zabawnego. Najważniejsza jest wyobraźnia, bo bogina pokonuje dopiero śmiech.",
+      "wand_path": "M60 50C80 110 130 110 140 60C148 20 190 20 195 60C200 110 250 110 260 60C266 30 300 25 325 50",
+      "uses_by_volume": [
+        0,
+        0,
+        6,
+        1,
+        2,
+        0,
+        0
+      ],
+      "cast_by": [
+        "remus-lupin",
+        "neville-longbottom",
+        "ron-weasley",
+        "seamus-finnigan",
+        "dean-thomas",
+        "parvati-patil",
+        "harry-potter",
+        "molly-weasley"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "serpensortia",
+      "name": "Serpensortia",
+      "category": "transfiguration",
+      "effect_short": "wyczarowuje węża",
+      "description": "Długi czarny gad wypada z różdżki i rusza na przeciwnika. W Klubie Pojedynków ujawniło, że Harry zna mowę węży.",
+      "wand_path": "M50 90C75 40 105 40 130 80C155 120 185 120 210 80C235 40 265 40 285 70C300 92 325 85 330 60",
+      "uses_by_volume": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "draco-malfoy"
+      ],
+      "source": "do weryfikacji"
+    },
+    {
+      "id": "silencio",
+      "name": "Silencio",
+      "category": "utility",
+      "effect_short": "ucisza",
+      "description": "Odbiera głos ludziom i zwierzętom. Uczniowie ćwiczą je na rechoczących żabach i krukach.",
+      "wand_path": "M280 35C200 10 100 40 100 75C100 110 200 130 280 112",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
       "source": "do weryfikacji"
     },
     {
       "id": "wingardium-leviosa",
       "name": "Wingardium Leviosa",
-      "category": null,
+      "category": "utility",
       "effect_short": "unosi przedmioty",
-      "description": null,
-      "wand_path": null,
-      "uses_by_volume": [],
-      "cast_by": [],
+      "description": "Liczy się zwinny ruch nadgarstka i dokładna wymowa. Na lekcji unosiło piórko, a w Noc Duchów maczugę trolla.",
+      "wand_path": "M60 60C90 120 150 125 190 80C215 50 245 25 270 40C290 55 275 80 285 115",
+      "uses_by_volume": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [
+        "ron-weasley",
+        "hermione-granger",
+        "harry-potter"
+      ],
       "source": "do weryfikacji"
     }
   ]

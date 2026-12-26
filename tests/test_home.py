@@ -171,10 +171,14 @@ def test_volume_filter_changes_numbers(home_app, data_dir):
     """Zaklęcie liczy się przy użyciach > 0, a postać i eliksir przy tomie na liście."""
 
     def spells(raw):
+        for spell in raw["items"]:
+            spell["uses_by_volume"] = [0] * 7
         raw["items"][0]["uses_by_volume"] = [0, 0, 5, 0, 0, 0, 0]
         raw["items"][1]["uses_by_volume"] = [3, 1, 0, 0, 0, 0, 0]
 
     def potions(raw):
+        for potion in raw["items"]:
+            potion["volumes"] = []
         raw["items"][0]["volumes"] = [2, 3]
         raw["items"][1]["volumes"] = [6]
 
@@ -222,6 +226,18 @@ def test_search_results_limit_types_and_empty(home_app):
     assert _results(at) == [] and "Nie ma takiej postaci ani zaklęcia" in _html(at)
     search.input("   ").run()
     assert _results(at) == [] and "Nie ma takiej postaci" not in _html(at)
+
+
+def test_search_skips_spells_outside_the_volume(home_app, data_dir):
+    def spells(raw):
+        next(s for s in raw["items"] if s["id"] == "lumos")["uses_by_volume"] = [0, 2, 0, 0, 0, 0, 0]
+
+    _edit(data_dir, "spells", spells)
+    for volume, results in ((None, ["spell_lumos"]), (2, ["spell_lumos"]), (3, [])):
+        at = home_app(volume=volume)
+        at.text_input(key="ho_search").input("lumos").run()
+        assert _results(at) == results
+        assert ("Nie ma takiej postaci ani zaklęcia" in _html(at)) == (not results)
 
 
 @pytest.mark.parametrize(
