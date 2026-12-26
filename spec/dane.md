@@ -107,7 +107,14 @@ Para osób występuje najwyżej raz, niezależnie od kierunku. `source_id != tar
 | `name` | str | polska nazwa, np. „Londyn” |
 | `lat`, `lon` | float | stopnie dziesiętne, WGS84 |
 | `role` | str | krótko, co tu kręcono, np. „wiadukt kolejowy” |
-| `fact` | str | jedno zdanie o miejscu |
+| `in_film` | str | co się tu działo w filmach, ≤ 220 znaków |
+| `on_site` | str | czym miejsce jest naprawdę, ≤ 240 znaków |
+| `photo` | str lub `null` | plik w `static/places/`, np. `glenfinnan.jpg` |
+| `photo_alt` | str lub `null` | co widać na zdjęciu, ≤ 120 znaków |
+| `photo_author` | str lub `null` | autor tak, jak podaje Wikimedia Commons |
+| `photo_license` | str lub `null` | np. `CC BY-SA 4.0` |
+| `photo_license_url` | str lub `null` | adres treści licencji |
+| `photo_url` | str lub `null` | adres strony pliku w Wikimedia Commons |
 | `films` | list[str] | wartości z `"1"`–`"6"`, `"7.1"`, `"7.2"`; może być pusta, gdy nie ma źródła |
 | `label_side` | `left` \| `right` | po której stronie punktu stoi etykieta |
 | `label_dy` | int | przesunięcie etykiety w pionie, px |
@@ -151,8 +158,9 @@ Sprawdzane reguły:
 5. Klucze domów, numery tomów, typy relacji, kategorie i cechy należą do dozwolonych zbiorów.
 6. Reguły szczególne: 7 liczb w `uses_by_volume`; para relacji raz; 4 domy w `houses`; 7 pytań i 4 różne cechy główne w każdym pytaniu; `secondary != primary`; `color` jako `#RRGGBB`.
 7. `source` niepuste.
+8. Pola `photo*` w `places` są wszystkie wypełnione albo wszystkie `null`, a plik `photo` istnieje (plik sprawdza `tests/test_map.py`).
 
-**Puste pola w danych startowych.** Rekord z `source` równym `"do weryfikacji"` może nie mieć wartości w polach: `characters.volumes`; `relations.strength`, `note`; `spells.category`, `description`, `wand_path`, `uses_by_volume`; `potions.effect`, `appearance`, `color`; `places.fact`. Brak zapisuje się jako `[]` w polach listowych i `null` w pozostałych. To wyjątek tymczasowy:
+**Puste pola w danych startowych.** Rekord z `source` równym `"do weryfikacji"` może nie mieć wartości w polach: `characters.volumes`; `relations.strength`, `note`; `spells.category`, `description`, `wand_path`, `uses_by_volume`; `potions.effect`, `appearance`, `color`; `places.in_film`, `on_site`. Brak zapisuje się jako `[]` w polach listowych i `null` w pozostałych. To wyjątek tymczasowy:
 - właściciel zbioru (02–06) uzupełnia te pola i sprawdza to testem swojej strony;
 - w kroku 7 (integracja) wyjątek znika z `km/data.py` i z tego pliku.
 

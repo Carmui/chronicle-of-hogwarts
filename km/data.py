@@ -182,7 +182,14 @@ _FIELDS: dict[str, dict[str, Check]] = {
         "lat": _number(-90, 90),
         "lon": _number(-180, 180),
         "role": _text(),
-        "fact": _text(),
+        "in_film": _text(220),
+        "on_site": _text(240),
+        "photo": _nullable(_text(pattern=rf"{_SLUG}\.jpg", hint="nazwa-pliku.jpg")),
+        "photo_alt": _nullable(_text(120)),
+        "photo_author": _nullable(_text()),
+        "photo_license": _nullable(_text()),
+        "photo_license_url": _nullable(_text(pattern=r"https://\S+", hint="https://…")),
+        "photo_url": _nullable(_text(pattern=r"https://\S+", hint="https://…")),
         "films": _list(_one_of(FILMS), unique=True),
         "label_side": _one_of(("left", "right")),
         "label_dy": _integer(),
@@ -199,7 +206,7 @@ _DRAFT_FIELDS: dict[str, dict[str, list | None]] = {
     "relations": {"strength": None, "note": None},
     "spells": {"category": None, "description": None, "wand_path": None, "uses_by_volume": []},
     "potions": {"effect": None, "appearance": None, "color": None},
-    "places": {"fact": None},
+    "places": {"in_film": None, "on_site": None},
 }
 
 _META: dict[str, Check] = {
@@ -277,6 +284,9 @@ def _rule_relations(items: list[dict]) -> None:
 def _rule_places(items: list[dict]) -> None:
     orders: dict[int, str] = {}
     for item in items:
+        # Zdjęcia bez autora i licencji nie wolno pokazać.
+        if len({value is None for field, value in item.items() if field.startswith("photo")}) > 1:
+            raise _fail("places", item["id"], "pola photo* muszą być wszystkie wypełnione albo wszystkie puste")
         order = item["route_order"]
         if order is None:
             continue

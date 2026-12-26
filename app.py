@@ -5,7 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from km import ui
-from km.data import DataError, load_places
+from km.data import DataError
 from km.theme import DEFAULT_HOUSE, HOUSES, get_house, inject_css, set_house
 
 APP_NAME = "Kroniki Hogwartu"
@@ -25,13 +25,6 @@ def init_state() -> None:
     state.setdefault("spell_id", "expecto-patronum")
     state.setdefault("place_id", None)
     state.setdefault("quiz", {"answers": {}, "step": 0, "done": False})
-    if "route" not in state:
-        try:
-            places, _ = load_places()
-        except DataError:
-            return  # błąd pokaże strona, która czyta miejsca; tu spróbujemy ponownie
-        stops = [place for place in places if place["route_order"] is not None]
-        state["route"] = [place["id"] for place in sorted(stops, key=lambda place: place["route_order"])]
 
 
 def header(pages: list, current) -> None:

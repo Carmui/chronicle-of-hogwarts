@@ -40,6 +40,11 @@ def _question(number):
     }
 
 
+PHOTO = {
+    "photo": "londyn.jpg", "photo_alt": "Peron.", "photo_author": "Autor", "photo_license": "CC0 1.0",
+    "photo_license_url": "https://a.pl/l", "photo_url": "https://a.pl/p",
+}  # fmt: skip
+
 ITEMS = {
     "volumes": [{"id": 1, "title": "Tytuł", "short_title": "Krótki", "chapters": 17}],
     "houses": [{"id": key, "points": 10} for key in ("gryffindor", "slytherin", "ravenclaw", "hufflepuff")],
@@ -54,9 +59,11 @@ ITEMS = {
         "volumes": [2], "bottle": "cone", "color": "#12ab9F",
     }],
     "places": [
-        {"id": "londyn", "name": "Londyn", "lat": 51.5, "lon": -0.1, "role": "dworzec", "fact": "Fakt.",
+        {"id": "londyn", "name": "Londyn", "lat": 51.5, "lon": -0.1, "role": "dworzec", "in_film": "Scena.",
+         "on_site": "Opis.", **PHOTO,
          "films": ["1", "7.2"], "label_side": "left", "label_dy": -4, "route_order": 1},
-        {"id": "oksford", "name": "Oksford", "lat": 51.7, "lon": -1.2, "role": "schody", "fact": "Fakt.",
+        {"id": "oksford", "name": "Oksford", "lat": 51.7, "lon": -1.2, "role": "schody", "in_film": "Scena.",
+         "on_site": "Opis.", **dict.fromkeys(PHOTO),
          "films": [], "label_side": "right", "label_dy": 0, "route_order": None},
     ],
     "quiz": [_question(number) for number in range(1, 8)],
@@ -138,7 +145,12 @@ def test_every_field_is_required_and_unknown_fields_are_errors(raw, dataset):
         ("places", "films", ["7"]),
         ("places", "label_side", "top"),
         ("places", "label_dy", 1.5),
-        ("places", "fact", None),
+        ("places", "in_film", None),
+        ("places", "in_film", "x" * 221),
+        ("places", "on_site", "x" * 241),
+        ("places", "photo", "../londyn.jpg"),
+        ("places", "photo_url", "javascript:alert(1)"),
+        ("places", "photo_author", None),
         ("quiz", "answers", []),
         ("quiz", "answers", [1, 2, 3, 4]),
     ],
@@ -154,7 +166,7 @@ def test_bad_value_is_reported_with_file_and_record(raw, dataset, field, value):
 
 def test_unverified_record_may_have_unknown_values(raw):
     payload = raw("places")
-    payload["items"][0].update(fact=None, source="do weryfikacji")
+    payload["items"][0].update(in_film=None, source="do weryfikacji")
     validate("places", payload)
     payload["items"][0]["lat"] = None
     with pytest.raises(DataError, match="„lat” musi być liczbą"):
@@ -173,7 +185,8 @@ DRAFT_FIELDS = [
     ("potions", "effect"),
     ("potions", "appearance"),
     ("potions", "color"),
-    ("places", "fact"),
+    ("places", "in_film"),
+    ("places", "on_site"),
 ]
 
 

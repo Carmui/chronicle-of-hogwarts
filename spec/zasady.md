@@ -83,6 +83,8 @@ Kolory wspólne (niezależne od motywu):
 
 Każda para tekst/tło musi mieć kontrast co najmniej 4,5:1 (WCAG). Test `tests/test_theme.py` liczy go dla par: `ink`/`bg`, `ink`/`card`, `ink2`/`bg`, `ink2`/`card`, `on_dark`/`d` i `on_dark`/`dd` każdego domu, `t`/`bg` każdego domu (tytuły), `#FFFFFF`/`t` każdego domu (przyciski główne), `on_c`/`c` każdego domu i `#FFFFFF`/`neutral` (inicjały w kołach postaci).
 
+Wyjątek: tytuł strony Mapa miejsc leży na pergaminie i zachowuje kolor domu. Jako duży tekst potrzebuje kontrastu 3:1, a najniższy zmierzony to 3,57:1.
+
 ## 5. Typografia i kształt
 
 - Tytuły: **Gelasio 700**. Treść: **Inter 400/500/600**. Pliki w `static/fonts/` z polskimi znakami, z dołączonymi licencjami OFL.
@@ -109,7 +111,6 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 | `character_house_filter` | `str` lub `None` | `None` | filtr domu na liście postaci | Postacie, wynik quizu |
 | `spell_id` | `str` | `"expecto-patronum"` | wybrane zaklęcie | Zaklęcia, wyszukiwarka |
 | `place_id` | `str` lub `None` | `None` | wybrane miejsce na mapie | Mapa, mini mapa |
-| `route` | `list[str]` | 9 pierwszych miejsc (`05`) | przystanki trasy | Mapa |
 | `quiz` | `dict` | `{"answers": {}, "step": 0, "done": False}` | stan quizu | Tiara |
 
 - Żaden z tych kluczy nie jest kluczem widżetu. Streamlit kasuje stan widżetu po zmianie strony, więc widżety mają własne klucze z prefiksem strony (np. `ch_search`), a wartość przepisujemy do kluczy wspólnych w callbacku.
@@ -126,7 +127,8 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 ## 9. Prawa autorskie
 
 - Nie używamy herbów, logotypów, kadrów, zdjęć ani wizerunków aktorów, filmowych krojów pisma ani cytatów z książek.
-- Wszystkie grafiki rysujemy od zera w SVG. Portrety postaci zastępują inicjały.
+- Wyjątek od zakazu zdjęć: zdjęcia prawdziwych miejsc na Mapie miejsc, z Wikimedia Commons, na licencji CC0, CC BY, CC BY-SA albo z domeny publicznej. Leżą w `static/places/`, a pod każdym jest podpis z autorem, licencją i linkami.
+- Wszystkie pozostałe grafiki rysujemy od zera w SVG. Portrety postaci zastępują inicjały.
 
 ## 10. Dostępność
 

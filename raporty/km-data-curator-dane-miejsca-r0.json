@@ -1,0 +1,849 @@
+[
+  {
+    "nr": 1,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "londyn",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "Ściana na peron 9¾ to ceglane łuki między peronami 4 i 5. Harry przechodzi przez nią w „Kamieniu Filozoficznym”, a w „Komnacie Tajemnic” rozbija się o nią z Ronem. Wracamy tu w drugiej części „Insygniów Śmierci”.",
+    "zrodlo": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 2,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "londyn",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Dworzec działa od 1852 roku, a półkolistą halę odjazdów dobudowano w 2012. W hali, obok sklepu, stoi wózek bagażowy do połowy wbity w ścianę. Żeby zrobić sobie z nim zdjęcie, nie trzeba biletu na pociąg.",
+    "zrodlo": "https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 3,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "londyn",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "londyn.jpg",
+      "photo_alt": "Peron 7 pod łukowym, przeszklonym dachem, po bokach stoją dwa pociągi",
+      "photo_author": "Mike Peel (www.mikepeel.net)",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:King%27s_Cross_platform_7.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:King%27s_Cross_platform_7.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 4,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "londyn",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1",
+      "2",
+      "7.2"
+    ],
+    "zrodlo": "https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://gretastravels.com/harry-potter-filming-locations-london/",
+    "pewnosc": "niepewny: lista może być niepełna. Jeden z przewodników wspomina scenę z Syriuszem na dawnej kładce w „późniejszych filmach” (zapewne część 5), ale nie podaje tytułu",
+    "zalezy_od": null
+  },
+  {
+    "nr": 5,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "londyn",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/ ; https://gretastravels.com/harry-potter-filming-locations-london/",
+    "zrodlo": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/ ; https://gretastravels.com/harry-potter-filming-locations-london/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "nr": 6,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "oksford",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "Na szczycie tych schodów profesor McGonagall wita pierwszoroczniaków w „Kamieniu Filozoficznym”. W „Komnacie Tajemnic” na dole czeka Filch, który łapie Harry'ego i Rona po locie fordem.",
+    "zrodlo": "https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/ ; https://www.experienceoxfordshire.org/oxford-harry-potter/",
+    "pewnosc": "niepewny: szczegół z Filchem podaje tylko jeden przewodnik, drugi mówi ogólnie o przyjeździe Harry'ego i Rona",
+    "zalezy_od": null
+  },
+  {
+    "nr": 7,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "oksford",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Schody prowadzą do jadalni kolegium Christ Church. Obecne są z 1805 roku, a wachlarzowe sklepienie nad nimi z 1638. Samej jadalni nie filmowano, ale na niej wzorowano Wielką Salę zbudowaną w studiu.",
+    "zrodlo": "https://chch.ox.ac.uk/visit/things-to-see ; https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 8,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "oksford",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "oksford.jpg",
+      "photo_alt": "Kamienne schody z latarniami pod wachlarzowym sklepieniem",
+      "photo_author": "Jonas Magnus Lystad",
+      "photo_license": "CC0 1.0",
+      "photo_license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Christ_Church,_Oxford,_The_Grand_Staircase.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Christ_Church,_Oxford,_The_Grand_Staircase.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 9,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "oksford",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1",
+      "2"
+    ],
+    "zrodlo": "https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 10,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "oksford",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/ ; https://www.experienceoxfordshire.org/oxford-harry-potter/ ; https://chch.ox.ac.uk/visit/things-to-see ; https://en.wikipedia.org/wiki/Christ_Church,_Oxford",
+    "zrodlo": "https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/ ; https://www.experienceoxfordshire.org/oxford-harry-potter/ ; https://chch.ox.ac.uk/visit/things-to-see ; https://en.wikipedia.org/wiki/Christ_Church,_Oxford",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      6,
+      7,
+      9
+    ]
+  },
+  {
+    "nr": 11,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "lacock",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "Quirrell uczy tu obrony przed czarną magią, a Snape eliksirów. W kapitularzu Harry znajduje zwierciadło Ain Eingarp. To „Kamień Filozoficzny”, ale krużganki grają korytarze szkoły także w „Komnacie Tajemnic”.",
+    "zrodlo": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://thirdeyetraveller.com/lacock-harry-potter-locations/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 12,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "lacock",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Opactwo założyła w 1232 roku hrabina Ela z Salisbury, a z czasem stało się domem. W 1835 roku William Fox Talbot sfotografował tu okno wykuszowe. To być może najstarszy zachowany negatyw na świecie.",
+    "zrodlo": "https://en.wikipedia.org/wiki/Lacock_Abbey",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 13,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "lacock",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "lacock.jpg",
+      "photo_alt": "Dziedziniec z trawnikiem otoczony gotyckimi arkadami krużganków",
+      "photo_author": "Daderot",
+      "photo_license": "CC0 1.0",
+      "photo_license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Cloisters_-_Lacock_Abbey_-_Wiltshire,_England_-_DSC00844.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Cloisters_-_Lacock_Abbey_-_Wiltshire,_England_-_DSC00844.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 14,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "lacock",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1",
+      "2"
+    ],
+    "zrodlo": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 15,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "lacock",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://thirdeyetraveller.com/lacock-harry-potter-locations/ ; https://en.wikipedia.org/wiki/Lacock_Abbey",
+    "zrodlo": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://thirdeyetraveller.com/lacock-harry-potter-locations/ ; https://en.wikipedia.org/wiki/Lacock_Abbey",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      11,
+      12,
+      14
+    ]
+  },
+  {
+    "nr": 16,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "gloucester",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "Tędy Percy prowadzi nowych Gryfonów, a Harry i Ron kryją się przed trollem („Kamień Filozoficzny”). W „Komnacie Tajemnic” wisi tu spetryfikowana Pani Norris, w „Księciu Półkrwi” Snape rozmawia z Malfoyem.",
+    "zrodlo": "https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-philosophers-stone-scenes-filmed-in-gloucester-b119 ; https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-chamber-of-secrets-in-gloucester-cathedral-b120 ; https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-half-blood-prince-in-gloucester-cathedral-b126",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 17,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "gloucester",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Krużganki katedry mają jedne z najstarszych sklepień wachlarzowych w Anglii, z XIV wieku. W północnym skrzydle jest umywalnia mnichów, w południowym 20 wnęk do nauki. W samej katedrze leży król Edward II.",
+    "zrodlo": "https://gloucestercathedral.org.uk/cathedral/heritage/architecture ; https://en.wikipedia.org/wiki/Gloucester_Cathedral",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 18,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "gloucester",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "gloucester.jpg",
+      "photo_alt": "Narożnik krużganków z wachlarzowym sklepieniem i ciemnymi płytami w posadzce",
+      "photo_author": "Nilfanion",
+      "photo_license": "CC BY-SA 3.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Cloister,_Gloucester_Cathedral_1.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Cloister,_Gloucester_Cathedral_1.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 19,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "gloucester",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1",
+      "2",
+      "6"
+    ],
+    "zrodlo": "https://www.visitgloucester.co.uk/discover/film/productions ; https://en.wikipedia.org/wiki/Gloucester_Cathedral",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 20,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "gloucester",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-philosophers-stone-scenes-filmed-in-gloucester-b119 ; https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-chamber-of-secrets-in-gloucester-cathedral-b120 ; https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-half-blood-prince-in-gloucester-cathedral-b126 ; https://gloucestercathedral.org.uk/cathedral/heritage/architecture ; https://en.wikipedia.org/wiki/Gloucester_Cathedral ; https://www.visitgloucester.co.uk/discover/film/productions",
+    "zrodlo": "https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-philosophers-stone-scenes-filmed-in-gloucester-b119 ; https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-chamber-of-secrets-in-gloucester-cathedral-b120 ; https://www.visitgloucester.co.uk/discover/blog/read/2021/11/20-years-of-movie-magic-harry-potter-and-the-half-blood-prince-in-gloucester-cathedral-b126 ; https://gloucestercathedral.org.uk/cathedral/heritage/architecture ; https://en.wikipedia.org/wiki/Gloucester_Cathedral ; https://www.visitgloucester.co.uk/discover/film/productions",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      16,
+      17,
+      19
+    ]
+  },
+  {
+    "nr": 21,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "malham-cove",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "W pierwszej części „Insygniów Śmierci” Harry i Hermiona obozują na skałach nad urwiskiem, ukrywając się przed Voldemortem. Ekipa kręciła tu przez kilka dni w listopadzie 2009 roku.",
+    "zrodlo": "https://www.malhamdale.com/television-and-film-locations/ ; https://www.malhamdale.com/Harry-Potter-Malham-Cove/ ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://en.wikipedia.org/wiki/Malham_Cove",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 22,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "malham-cove",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Ściana ma 80 metrów. Pod koniec epoki lodowcowej spadała z niej rzeka, a w grudniu 2015 roku po ulewach wodospad na krótko wrócił. Na szczyt, do spękanej wapiennej płyty, prowadzi około 400 stopni.",
+    "zrodlo": "https://en.wikipedia.org/wiki/Malham_Cove ; https://www.geolsoc.org.uk/GeositesMalhamCove",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 23,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "malham-cove",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "malham-cove.jpg",
+      "photo_alt": "Spękana wapienna płyta na szczycie klifu, za nią zielona dolina",
+      "photo_author": "Alethe",
+      "photo_license": "CC BY-SA 3.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Cove_pavement_view_of_Airedale.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Cove_pavement_view_of_Airedale.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 24,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "malham-cove",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "7.1"
+    ],
+    "zrodlo": "https://en.wikipedia.org/wiki/Malham_Cove ; https://thirdeyetraveller.com/malham-cove-harry-potter-walk/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 25,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "malham-cove",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://www.malhamdale.com/television-and-film-locations/ ; https://www.malhamdale.com/Harry-Potter-Malham-Cove/ ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://en.wikipedia.org/wiki/Malham_Cove ; https://www.geolsoc.org.uk/GeositesMalhamCove ; https://thirdeyetraveller.com/malham-cove-harry-potter-walk/",
+    "zrodlo": "https://www.malhamdale.com/television-and-film-locations/ ; https://www.malhamdale.com/Harry-Potter-Malham-Cove/ ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://en.wikipedia.org/wiki/Malham_Cove ; https://www.geolsoc.org.uk/GeositesMalhamCove ; https://thirdeyetraveller.com/malham-cove-harry-potter-walk/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      21,
+      22,
+      24
+    ]
+  },
+  {
+    "nr": 26,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "goathland",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "To Hogsmeade z „Kamienia Filozoficznego”. Hagrid odbiera stąd pierwszoroczniaków, a w finale żegna Harry'ego i daje mu album ze zdjęciami. Zamek i góry w tle dodano komputerowo.",
+    "zrodlo": "https://thirdeyetraveller.com/goathland-harry-potter-hogsmeade-station/ ; https://strikefans.com/?p=6256",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 27,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "goathland",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Stację otwarto w 1865 roku, a od 1973 działa na zabytkowej linii North Yorkshire Moors Railway. W dawnym magazynie towarowym jest herbaciarnia z zachowanym dźwigiem. Kładkę przeniesiono tu z Howdon-on-Tyne w 1986.",
+    "zrodlo": "https://en.wikipedia.org/wiki/Goathland_railway_station ; https://www.greatrail.com/the-journey-blog/2017/july/behind-the-scenes-at-goathland-station/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 28,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "goathland",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "goathland.jpg",
+      "photo_alt": "Kamienny budynek stacji z czerwonymi detalami, peron i tory",
+      "photo_author": "Bods",
+      "photo_license": "CC BY-SA 2.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Goathland_railway_station_-_34078872975.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Goathland_railway_station_-_34078872975.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 29,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "goathland",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1"
+    ],
+    "zrodlo": "https://www.greatrail.com/the-journey-blog/2017/july/behind-the-scenes-at-goathland-station/ ; https://thirdeyetraveller.com/goathland-harry-potter-hogsmeade-station/ ; https://www.euronews.com/2026/11/02/harry-potter-set-jetting-by-train-five-magical-rail-journeys-in-the-uk",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 30,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "goathland",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://thirdeyetraveller.com/goathland-harry-potter-hogsmeade-station/ ; https://strikefans.com/?p=6256 ; https://en.wikipedia.org/wiki/Goathland_railway_station ; https://www.greatrail.com/the-journey-blog/2017/july/behind-the-scenes-at-goathland-station/ ; https://www.euronews.com/2026/11/02/harry-potter-set-jetting-by-train-five-magical-rail-journeys-in-the-uk",
+    "zrodlo": "https://thirdeyetraveller.com/goathland-harry-potter-hogsmeade-station/ ; https://strikefans.com/?p=6256 ; https://en.wikipedia.org/wiki/Goathland_railway_station ; https://www.greatrail.com/the-journey-blog/2017/july/behind-the-scenes-at-goathland-station/ ; https://www.euronews.com/2026/11/02/harry-potter-set-jetting-by-train-five-magical-rail-journeys-in-the-uk",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      26,
+      27,
+      29
+    ]
+  },
+  {
+    "nr": 31,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "durham",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "W „Kamieniu Filozoficznym” Harry wypuszcza Hedwigę na zaśnieżonym dziedzińcu, a w „Komnacie Tajemnic” Ron wymiotuje tu ślimakami. Klasę profesor McGonagall urządzono obok, w kapitularzu.",
+    "zrodlo": "https://www.durhamcathedral.co.uk/news/durham-cathedral-marks-20-years-as-a-harry-potter-filming-location ; https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapter-house ; https://thirdeyetraveller.com/durham-cathedral-harry-potter/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 32,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "durham",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Mnisi spacerowali tędy i uczyli się od końca XII wieku. Sama katedra, zaczęta w 1093 roku, kryje grób świętego Cuthberta i od 1986 roku jest na liście UNESCO. Za wejście do krużganków się nie płaci.",
+    "zrodlo": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/cloisters ; https://en.wikipedia.org/wiki/Durham_Cathedral",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 33,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "durham",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "durham.jpg",
+      "photo_alt": "Pusty krużganek z ostrołukowymi oknami i drewnianym stropem",
+      "photo_author": "Bahnfrend",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Durham_Cathedral,_2006_(05).jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Durham_Cathedral,_2006_(05).jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 34,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "durham",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1",
+      "2"
+    ],
+    "zrodlo": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/cloisters",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 35,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "durham",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://www.durhamcathedral.co.uk/news/durham-cathedral-marks-20-years-as-a-harry-potter-filming-location ; https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapter-house ; https://thirdeyetraveller.com/durham-cathedral-harry-potter/ ; https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/cloisters ; https://en.wikipedia.org/wiki/Durham_Cathedral",
+    "zrodlo": "https://www.durhamcathedral.co.uk/news/durham-cathedral-marks-20-years-as-a-harry-potter-filming-location ; https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapter-house ; https://thirdeyetraveller.com/durham-cathedral-harry-potter/ ; https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/cloisters ; https://en.wikipedia.org/wiki/Durham_Cathedral",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      31,
+      32,
+      34
+    ]
+  },
+  {
+    "nr": 36,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "alnwick",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "Zewnętrzny dziedziniec to miejsce pierwszej lekcji na miotłach w „Kamieniu Filozoficznym”, z pechowym lotem Neville'a. Na wewnętrznym w „Komnacie Tajemnic” rozbija się latający ford Weasleyów.",
+    "zrodlo": "https://www.alnwickcastle.com/explore/on-screen/harry-potter ; https://www.alnwickcastle.com/harry-potter-filming-locations",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 37,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "alnwick",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "Zamek od 1309 roku należy do rodu Percych, który nadal tu mieszka. W Anglii większy zamieszkany zamek to tylko Windsor. Tam, gdzie Harry uczył się latać, zwiedzający ćwiczą dziś jazdę na miotle.",
+    "zrodlo": "https://alnwickcastle.com/blog/discover-the-percy-family ; https://www.alnwickcastle.com/explore/the-history/the-history-of-the-castle ; https://en.wikipedia.org/wiki/Alnwick_Castle ; https://www.alnwickcastle.com/explore/whats-here/broomstick-training",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 38,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "alnwick",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "alnwick.jpg",
+      "photo_alt": "Kamienne wieże zamku nad trawnikiem",
+      "photo_author": "Ian Capper",
+      "photo_license": "CC BY-SA 2.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Keep,_Alnwick_Castle_-_geograph.org.uk_-_6298546.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Keep,_Alnwick_Castle_-_geograph.org.uk_-_6298546.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 39,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "alnwick",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "1",
+      "2"
+    ],
+    "zrodlo": "https://www.alnwickcastle.com/harry-potter-filming-locations",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 40,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "alnwick",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://www.alnwickcastle.com/explore/on-screen/harry-potter ; https://www.alnwickcastle.com/harry-potter-filming-locations ; https://alnwickcastle.com/blog/discover-the-percy-family ; https://www.alnwickcastle.com/explore/the-history/the-history-of-the-castle ; https://en.wikipedia.org/wiki/Alnwick_Castle ; https://www.alnwickcastle.com/explore/whats-here/broomstick-training",
+    "zrodlo": "https://www.alnwickcastle.com/explore/on-screen/harry-potter ; https://www.alnwickcastle.com/harry-potter-filming-locations ; https://alnwickcastle.com/blog/discover-the-percy-family ; https://www.alnwickcastle.com/explore/the-history/the-history-of-the-castle ; https://en.wikipedia.org/wiki/Alnwick_Castle ; https://www.alnwickcastle.com/explore/whats-here/broomstick-training",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      36,
+      37,
+      39
+    ]
+  },
+  {
+    "nr": 41,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "glenfinnan",
+    "pole": "in_film",
+    "bylo": null,
+    "ma_byc": "W „Komnacie Tajemnic” Harry i Ron doganiają tu Ekspres Hogwart latającym fordem. W „Więźniu Azkabanu” pociąg staje w ulewie i wsiadają dementorzy, a w „Czarze Ognia” przejeżdża tędy ostatni raz.",
+    "zrodlo": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html",
+    "pewnosc": "niepewny: „ostatni raz” zależy od listy filmów (patrz `films` tego miejsca), a sceny z części 3 i 4 opierają się na stronach fanowskich",
+    "zalezy_od": null
+  },
+  {
+    "nr": 42,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "glenfinnan",
+    "pole": "on_site",
+    "bylo": null,
+    "ma_byc": "21 łuków z betonu bez zbrojenia, 30 metrów wysokości, pociągi od 1901 roku. Od wiosny do jesieni jeździ tędy parowóz Jacobite. Widać go z punktu widokowego, na który idzie się od centrum dla zwiedzających.",
+    "zrodlo": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 43,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "glenfinnan",
+    "pole": "photo*",
+    "bylo": null,
+    "ma_byc": {
+      "photo": "glenfinnan.jpg",
+      "photo_alt": "Parowóz ciągnie wagony po wysokim, łukowym wiadukcie wśród jesiennych wzgórz",
+      "photo_author": "Eric Kilby",
+      "photo_license": "CC BY-SA 4.0",
+      "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Glenfinnan_Viaduct_-_Jacobite_Express.jpg"
+    },
+    "zrodlo": "https://commons.wikimedia.org/wiki/File:Glenfinnan_Viaduct_-_Jacobite_Express.jpg",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 44,
+    "typ": "poprawka",
+    "plik": "places.json",
+    "id": "glenfinnan",
+    "pole": "films",
+    "bylo": [],
+    "ma_byc": [
+      "2",
+      "3",
+      "4"
+    ],
+    "zrodlo": "https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026",
+    "pewnosc": "niepewny: Wikipedia i Countryfile piszą o czterech filmach bez tytułów, a czwartego (część 1 albo 6) żadna otwarta strona nie potwierdza wiarygodnie",
+    "zalezy_od": null
+  },
+  {
+    "nr": 45,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "glenfinnan",
+    "pole": "source",
+    "bylo": "do weryfikacji",
+    "ma_byc": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/ ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026",
+    "zrodlo": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/ ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": [
+      41,
+      42,
+      44
+    ]
+  },
+  {
+    "nr": 46,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "londyn",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "dworzec King's Cross",
+      "lat": 51.532,
+      "lon": -0.124
+    },
+    "ma_byc": {
+      "role": "dworzec King's Cross",
+      "lat": 51.532,
+      "lon": -0.124
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 47,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "oksford",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "wielkie schody",
+      "lat": 51.75,
+      "lon": -1.256
+    },
+    "ma_byc": {
+      "role": "wielkie schody",
+      "lat": 51.75,
+      "lon": -1.256
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Christ_Church,_Oxford",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 48,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "lacock",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "sale lekcyjne",
+      "lat": 51.4147,
+      "lon": -2.117
+    },
+    "ma_byc": {
+      "role": "sale lekcyjne",
+      "lat": 51.4147,
+      "lon": -2.117
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Lacock_Abbey",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 49,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "gloucester",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "szkolne korytarze",
+      "lat": 51.8675,
+      "lon": -2.2466
+    },
+    "ma_byc": {
+      "role": "szkolne korytarze",
+      "lat": 51.8675,
+      "lon": -2.2466
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Gloucester_Cathedral",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 50,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "malham-cove",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "wapienny klif",
+      "lat": 54.073,
+      "lon": -2.158
+    },
+    "ma_byc": {
+      "role": "wapienny klif",
+      "lat": 54.073,
+      "lon": -2.158
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Malham_Cove",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 51,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "goathland",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "stacja w wiosce",
+      "lat": 54.4008,
+      "lon": -0.712
+    },
+    "ma_byc": {
+      "role": "stacja w wiosce",
+      "lat": 54.4008,
+      "lon": -0.712
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Goathland_railway_station",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 52,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "durham",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "krużganki szkoły",
+      "lat": 54.7734,
+      "lon": -1.5762
+    },
+    "ma_byc": {
+      "role": "krużganki szkoły",
+      "lat": 54.7734,
+      "lon": -1.5762
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Durham_Cathedral",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 53,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "alnwick",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "lekcje latania",
+      "lat": 55.4156,
+      "lon": -1.706
+    },
+    "ma_byc": {
+      "role": "lekcje latania",
+      "lat": 55.4156,
+      "lon": -1.706
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Alnwick_Castle",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  },
+  {
+    "nr": 54,
+    "typ": "zrodlo",
+    "plik": "places.json",
+    "id": "glenfinnan",
+    "pole": "role, lat, lon",
+    "bylo": {
+      "role": "wiadukt kolejowy",
+      "lat": 56.8762,
+      "lon": -5.4316
+    },
+    "ma_byc": {
+      "role": "wiadukt kolejowy",
+      "lat": 56.8762,
+      "lon": -5.4316
+    },
+    "zrodlo": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct",
+    "pewnosc": "potwierdzony",
+    "zalezy_od": null
+  }
+]

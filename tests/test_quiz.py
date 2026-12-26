@@ -424,6 +424,8 @@ def test_leaving_and_returning_in_browser(open_quiz):
     _wait_question(page, 2)
     page.locator(SEL_MENU).get_by_role("link", name="Mapa miejsc").click()
     page.wait_for_url("**/mapa*")
+    page.get_by_role("heading", name="Londyn").wait_for()
+    wait_ready(page)  # nagłówek przerysowuje się po zmianie adresu
     page.locator(SEL_MENU).get_by_role("link", name="Tiara Przydziału").click()
     page.get_by_role("button", name="Wróć do pytania 2").click()
     _wait_question(page, 2)

@@ -61,9 +61,6 @@ def test_default_state():
     assert state["quiz"] == {"answers": {}, "step": 0, "done": False}
     for key in ("volume", "character_house_filter", "place_id"):
         assert state[key] is None
-    places = json.loads((ROOT / "data/places.json").read_text(encoding="utf-8"))["items"]
-    order = {place["id"]: place["route_order"] for place in places if place["route_order"] is not None}
-    assert state["route"] == sorted(order, key=order.get)
 
 
 @pytest.mark.parametrize(("value", "house"), [("ravenclaw", "ravenclaw"), ("xyz", "gryffindor"), ("", "gryffindor")])

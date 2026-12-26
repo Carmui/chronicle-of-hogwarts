@@ -4,51 +4,44 @@ Wymaga ukończonego `01` (`km/geo.py` i `data/geo/uk_ie.json` już są).
 
 ## Pliki
 
-`views/map.py`, `km/components/parchment_map.py`, `data/places.json`, `tests/test_map.py`.
+`views/map.py`, `km/components/parchment_map.py`, `data/places.json`, `static/places/`, `tests/test_map.py`.
 
 ## Cel
 
-Oglądasz prawdziwe plany filmowe w Wielkiej Brytanii i Irlandii i układasz z nich własną trasę, którą możesz pobrać.
+Oglądasz prawdziwe plany filmowe w Wielkiej Brytanii i Irlandii połączone trasą zwiedzania. Po kliknięciu miejsca widzisz jego zdjęcie i czytasz, co tu kręcono i czym to miejsce jest naprawdę.
 
-## Układ (1600 px)
+## Układ
 
-- **Lewa część, ok. 1080 px, od nagłówka do dołu okna:** mapa w stylu pergaminu. Woda: gradient `#E3D3AC` → `#EFE3C6`. Ląd `#FBF5E3`, linia brzegowa 1,2 px `#A58E5C`. Mapa wypełnia wysokość i jest wyśrodkowana w poziomie.
-  - Na mapie, w lewym górnym rogu: H1 „Mapa miejsc”, opis „Plany filmowe i trasa, którą możesz przejechać”, przełącznik-pigułki „Plany filmowe” / „Świat książek”.
-  - W lewym dolnym rogu: „Część filmu” i pigułki „Wszystkie”, „1”…„6”, „7.1”, „7.2”.
-- **Prawa część, 520 px:** ciemna karta wybranego miejsca, pod nią „Twoja trasa”, na dole przycisk „Pobierz trasę”.
+Układ zaakceptował właściciel na makiecie, wariant A: `raporty/zrzuty/propozycja-05/` (`A-slady-1920.png`, `A-slady-1280.png`, `A-poza-trasa-1920.png`). Prawą część zastąpił potem panel ze zdjęciem: `raporty/zrzuty/propozycja-05-opis/` (`opis-1920.png`, `opis-1280.png`). Makiety rozstrzygają o wyglądzie i proporcjach, ich teksty to wypełniacz.
 
-Przy 1280 px prawa część ma 420 px. Poniżej 900 px przechodzi pod mapę.
+- **Lewa część, od nagłówka do dołu okna i do lewej krawędzi:** mapa w stylu pergaminu. Woda: gradient `#E3D3AC` → `#EFE3C6`, przy prawej krawędzi lekki cień wewnętrzny. Ląd `#FBF5E3`, linia brzegowa 1,2 px `#A58E5C`. Mapa wypełnia wysokość. Od 1536 px stoi mniej więcej pośrodku, poniżej jest dosunięta do prawej, żeby tytuł i filtr nie zasłaniały lądu.
+  - Na mapie, w lewym górnym rogu, w tym samym miejscu co na innych stronach: H1 „Mapa miejsc” w jednym wierszu, opis „Plany filmowe i trasa, która je łączy”.
+  - W lewym dolnym rogu: „Część filmu” i pigułki „Wszystkie”, „1”…„6”, „7.1”, „7.2”. Pigułki powstają z danych: część, której nie ma w `films` żadnego miejsca, nie ma pigułki, a gdy wszystkie `films` są puste, całego filtra (z podpisem) nie ma.
+- **Prawa część, 520 px, poniżej 1536 px 420 px:** ciemny panel wybranego miejsca od nagłówka do dołu okna i do prawej krawędzi, gradient `d` → `dd`, jak panel mini mapy na Stronie głównej.
+- Od 1280×880 px strona mieści się w oknie bez przewijania (`zasady.md` §6), z każdym miejscem.
+- Poniżej 900 px prawa część przechodzi pod mapę.
+
+Filtr tomu (`volume`) nie dotyczy tej strony: miejsca mają części filmu, nie tomy.
 
 ## Mapa (komponent v2, SVG)
 
 - Obrys z `load_geo()`, punkty przez `km.geo.project()`. Python liczy współrzędne, JS tylko rysuje.
-- Miejsce **na trasie**: koło 26 px w kolorze `dd` z numerem przystanku (biały, 600, 14 px).
-- Miejsce **poza trasą**: puste koło 26 px, obrys 2,5 px `dd`, tło `card`.
+- Miejsce: koło 26 px w kolorze `dd` z numerem przystanku (biały, 600, 14 px). Miejsce bez `route_order` nie ma numeru ani śladów: puste koło, obrys 2,5 px `dd`, tło `card`.
 - Miejsce **wybrane**: dodatkowo poświata (koło 56 px w kolorze `t`, przezroczystość 25%) pod punktem.
-- Trasa: kreskowana linia 3 px w kolorze `t` (wzór `10 8`) łącząca przystanki w kolejności.
-- Etykiety: Inter 600, 16 px, `ink`, z jasną obwódką tekstu (`paint-order: stroke`, 4 px, kolor lądu), po stronie `label_side`, przesunięte o `label_dy`.
+- Trasa jest stała: miejsca w kolejności `route_order`. Rysują ją ślady stóp w kolorze `t`, skierowane w stronę następnego. Ślad to dwie elipsy (podeszwa i pięta, razem ok. 11 px), na przemian po lewej i prawej stronie linii (ok. 4 px od niej), co ok. 15 px. Nie wchodzą na koła punktów. Między bliskimi punktami jest co najmniej jeden ślad. Bez animacji.
+- Trasa ma tekstową alternatywę: kolejność przystanków w `aria-label` albo ukrytym tekście.
+- Etykiety: Inter 600, 16 px, `ink`, z jasną obwódką tekstu (`paint-order: stroke`, 4 px, kolor lądu), po stronie `label_side`, przesunięte o `label_dy`. Przy wybranym miejscu etykieta odsuwa się za poświatę.
 - Filtr części filmu przygasza do 30% miejsca, których `films` nie zawiera wybranej części. Trasa się nie zmienia.
 - Kliknięcie punktu albo etykiety ustawia `place_id`. Punkty to `<button aria-label="<name>, <role>">`.
 
-## Karta miejsca
+## Panel miejsca
 
-- Tło gradient `d` → `dd`, promień 20 px, padding 28 px.
-- Nazwa (Gelasio 700, 27 px, `on_dark`), `fact` (16 px, `on_dark`).
-- Przycisk jasny (tło `card`, tekst `ink`): „Dodaj do trasy” albo „Usuń z trasy”.
-- Bez wybranego miejsca: „Kliknij miejsce na mapie, żeby zobaczyć szczegóły”.
-
-## Trasa
-
-- H2 „Twoja trasa”, pod nim „N przystanków, X km w linii prostej” (zawsze z „w linii prostej”; poprawna odmiana: 1 przystanek, 2–4 przystanki, 5+ przystanków).
-- Lista: pionowa kreskowana linia w kolorze `t` z kółkami 18 px, nazwa (600), po prawej „start” dla pierwszego i „+N km” dla kolejnych.
-- Przy każdym wierszu przyciski ikon „w górę” / „w dół” (`aria-label="Przesuń <name> w górę"`) i „usuń”. Pierwszy nie ma „w górę”, ostatni nie ma „w dół”.
-- Odległości z `km.geo.route_km()`.
-- Pusta trasa: „Kliknij miejsce na mapie, żeby zacząć trasę”.
-- „Pobierz trasę” (`st.download_button`, przycisk główny w kolorze `dd`): plik `trasa.csv`, **UTF-8 z BOM**, separator `;`, nagłówki `nr;nazwa;szerokosc;dlugosc;km_od_poprzedniego`, pierwszy wiersz ma pustą odległość. Gdy trasa jest pusta, przycisk jest nieaktywny.
-
-## „Świat książek”
-
-W pierwszej wersji zamiast punktów nad mapą pojawia się karta: „Mapa świata książek jest w przygotowaniu.” Nie wymyślamy położenia miejsc fikcyjnych.
+- Zdjęcie jak odbitka: ramka 9 px w kolorze `card`, promień 4 px, lekki cień, kadr 3:2 (poniżej 1536 px 16:10), `alt` z `photo_alt`.
+- Pod zdjęciem podpis 12,5 px: „Fot. <autor>, Wikimedia Commons, <licencja>”. Autor jest linkiem do strony pliku, a licencja do jej treści; linki otwierają się w nowej karcie.
+- `role` (500, 15 px), nazwa (H2, Gelasio 700, 30 px).
+- H3 „W filmie” i `in_film`, H3 „Na miejscu” i `on_site` (H3 19 px, tekst 16 px). Wszystko w kolorze `on_dark`.
+- Bez wybranego miejsca (`place_id` puste albo nieznane) otwarty jest pierwszy przystanek trasy.
+- Miejsce bez zdjęcia zaczyna się od `role`, bez pustej ramki. Pusty tekst znika razem ze swoim H3.
 
 ## Dane
 
@@ -66,14 +59,24 @@ W pierwszej wersji zamiast punktów nad mapą pojawia się karta: „Mapa świat
 | `alnwick` | Alnwick | 55.4156 | -1.7060 | lekcje latania | 8 |
 | `glenfinnan` | Glenfinnan | 56.8762 | -5.4316 | wiadukt kolejowy | 9 |
 
+Dla każdego miejsca:
+- `in_film`: co się tu działo w filmach, z tytułami części, 1–3 zdania, ≤ 220 znaków.
+- `on_site`: czym to miejsce jest naprawdę i co warto na miejscu zobaczyć, 2–3 zdania, ≤ 240 znaków. Nie powtarza `role` ani `in_film`.
+- Zdjęcie prawdziwego miejsca z Wikimedia Commons, najlepiej tej części, którą widać w filmie, poziome, bez ludzi na pierwszym planie. Licencja: CC0, domena publiczna, CC BY albo CC BY-SA. Plik `static/places/<id>.jpg`, szerokość 960 px, do 300 KB.
+
+`label_side` i `label_dy` dobierz do dużej mapy; punktem wyjścia jest makieta. Z tych pól korzysta też mini mapa na Stronie głównej (sama omija kolizje), więc testy `tests/test_home.py` muszą nadal przechodzić.
+
+Właściciel zatwierdza teksty i zdjęcia, zanim trafią do `data/` i `static/`.
+
 Pole `films` uzupełniaj tylko ze źródeł (z linkiem w `source`). Bez źródła zostaw pustą listę: takie miejsce nie jest przygaszane przy filtrze „Wszystkie”, a przy innym filtrze tak.
 
 ## Kryteria odbioru
 
-- [ ] Trasa domyślna ma 9 przystanków i 972 km w linii prostej (odcinki 82, 70, 51, 245, 101, 69, 72, 282) – test.
-- [ ] Usunięcie przystanku przelicza numery, linię na mapie i sumę.
-- [ ] Zmiana kolejności działa i przelicza odległości.
-- [ ] Trasa przetrwa przejście na inną stronę i powrót.
-- [ ] `place_id` ustawione na stronie głównej otwiera kartę tego miejsca.
-- [ ] Etykiety nie nachodzą na siebie przy 1280 i 1600 px (test geometryczny prostokątów etykiet przy szacunkowej szerokości tekstu + zrzuty).
-- [ ] CSV otwiera się poprawnie z polskimi znakami (test: pierwsze 3 bajty to BOM, dekodowanie UTF-8, separator `;`).
+- [ ] Numery i ślady idą w kolejności `route_order` (test).
+- [ ] Każde miejsce ma zdjęcie, podpis z autorem i licencją oraz oba teksty (test).
+- [ ] Strona nie pobiera niczego z internetu, także zdjęć (test).
+- [ ] `place_id` ustawione na stronie głównej otwiera panel tego miejsca.
+- [ ] Przy 1280×880, 1600×900 i 1920×911 strona nie przewija się w pionie ani w poziomie: z każdym miejscem (test).
+- [ ] Filtr części filmu działa na danych testowych i znika, gdy wszystkie `films` są puste (test).
+- [ ] Układ zgadza się z makietą przy 1280 i 1920 px.
+- [ ] Etykiety nie nachodzą na siebie ani na punkty przy 1280, 1600 i 1920 px (test geometryczny prostokątów etykiet przy szacunkowej szerokości tekstu + zrzuty).
