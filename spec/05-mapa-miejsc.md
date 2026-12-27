@@ -37,15 +37,15 @@ Filtr tomu (`volume`) nie dotyczy tej strony: miejsca mają części filmu, nie 
 ## Panel miejsca
 
 - Zdjęcie jak odbitka: ramka 9 px w kolorze `card`, promień 4 px, lekki cień, kadr 3:2 (poniżej 1536 px 16:10), `alt` z `photo_alt`.
-- Pod zdjęciem podpis 12,5 px: „Fot. <autor>, Wikimedia Commons, <licencja>”. Autor jest linkiem do strony pliku, a licencja do jej treści; linki otwierają się w nowej karcie.
+- Pod zdjęciem podpis 12,5 px: „Photo: <autor>, Wikimedia Commons, <licencja>”. Autor jest linkiem do strony pliku, a licencja do jej treści; linki otwierają się w nowej karcie.
 - `role` (500, 15 px), nazwa (H2, Gelasio 700, 30 px).
 - H3 „W filmie” i `in_film`, H3 „Na miejscu” i `on_site` (H3 19 px, tekst 16 px). Wszystko w kolorze `on_dark`.
 - Bez wybranego miejsca (`place_id` puste albo nieznane) otwarty jest pierwszy przystanek trasy.
-- Miejsce bez zdjęcia zaczyna się od `role`, bez pustej ramki. Pusty tekst znika razem ze swoim H3.
+- Miejsce bez zdjęcia zaczyna się od `role`, bez pustej ramki.
 
 ## Dane
 
-`places.json`, wszystkie `"to be verified"`:
+`places.json` (źródła każdego miejsca są w polu `source`):
 
 | id | Nazwa | lat | lon | role | route_order |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ Dla każdego miejsca:
 
 Właściciel zatwierdza teksty i zdjęcia, zanim trafią do `data/` i `static/`.
 
-Pole `films` uzupełniaj tylko ze źródeł (z linkiem w `source`). Bez źródła zostaw pustą listę: takie miejsce nie jest przygaszane przy filtrze „Wszystkie”, a przy innym filtrze tak.
+Pole `films` uzupełniaj tylko ze źródeł (z linkiem w `source`). Liczą się wszystkie plany w danym mieście albo wsi, nie tylko ten z `role` (np. mosty w Londynie), a `in_film` mówi, co tam kręcono. Plany w okolicy (np. Blenheim pod Oksfordem) się nie liczą. Bez źródła zostaw pustą listę: takie miejsce nie jest przygaszane przy filtrze „Wszystkie”, a przy innym filtrze tak.
 
 ## Kryteria odbioru
 

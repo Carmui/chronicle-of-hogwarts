@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "quiz",
     "is_sample": false,
-    "updated": "2026-12-26"
+    "updated": "2026-12-27"
   },
   "items": [
     {
@@ -104,7 +104,7 @@
       "answers": [
         {
           "id": "desk",
-          "text": "Yourself at the Head's desk, feet up on top.",
+          "text": "Yourself at the Head's desk, with your feet up.",
           "primary": "ambition",
           "secondary": "loyalty"
         },
@@ -131,7 +131,7 @@
     },
     {
       "id": "letter",
-      "text": "An owl brings a letter you sent twenty years from now. It holds one sentence.",
+      "text": "An owl brings a letter you will write twenty years from now. It holds one sentence.",
       "answers": [
         {
           "id": "question",
@@ -193,7 +193,7 @@
     },
     {
       "id": "hat",
-      "text": "The Hat has been silent for a minute now. What is it thinking about?",
+      "text": "The Hat has been silent for a minute now. What is on its mind?",
       "answers": [
         {
           "id": "legs",
@@ -209,7 +209,7 @@
         },
         {
           "id": "thought",
-          "text": "The question you are asking it in your mind.",
+          "text": "The question you are silently asking it.",
           "primary": "wisdom",
           "secondary": "loyalty"
         },

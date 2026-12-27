@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 
 from km.components.potion_shelf import SHAPES, bottle_svg, shelf_html
 from km.components.spellbook import SOURCE_URL, chart_html, potion_html, spell_html
-from km.data import CATEGORIES
+from km.data import CATEGORIES, spells_in
 from km.theme import HOUSES, SEL_MENU, SEL_SCROLLER
 from km.ui import sort_key_pl
 from tools.screenshot import open_page, scroll_width, serve, wait_ready
@@ -48,9 +48,13 @@ def test_required_spells_and_all_fields_filled():
     assert len(SPELLS) >= 20 and required <= set(IDS)
     assert {spell["category"] for spell in SPELLS} == set(CATEGORIES)
     assert all(spell["description"] and spell["wand_path"] for spell in SPELLS)
-    # Finite Incantatem nie ma w źródle liczb, więc zostaje bez danych.
-    assert [spell["id"] for spell in SPELLS if not any(spell["uses_by_volume"])] == ["finite-incantatem"]
-    assert BY_ID["finite-incantatem"]["uses_by_volume"] == []
+    assert BY_ID["finite-incantatem"]["uses_by_volume"] == []  # źródło nie podaje liczb
+    assert all(any(spell["uses_by_volume"]) for spell in SPELLS if spell["uses_by_volume"])
+
+
+def test_spells_in_a_volume():
+    spells = [{"uses_by_volume": uses} for uses in ([], [0] * 7, [0, 2, 0, 0, 0, 0, 0])]
+    assert spells_in(spells, None) == spells and spells_in(spells, 2) == spells[2:] and spells_in(spells, 1) == []
 
 
 def test_casters_appear_in_a_volume_with_the_spell():
@@ -97,11 +101,9 @@ def test_spell_pages_turn_cyclically_and_escape_text():
 
 
 def test_missing_values_have_a_text():
-    empty = {"category": None, "description": None, "wand_path": None, "uses_by_volume": [], "cast_by": []}
-    html = spell_html({**SPELLS[0], **empty}, META, PEOPLE, SPELLS)
-    assert html.count("No data") == 4 and "None" not in html and 'class="chart"' not in html and SOURCE_URL not in html
-    potion = {**POTIONS[0], "ingredients": [], "effect": None, "appearance": None, "color": None}
-    assert potion_html(potion).count("No data") == 3 and "None" not in potion_html(potion)
+    html = spell_html({**SPELLS[0], "uses_by_volume": [], "cast_by": []}, META, PEOPLE, SPELLS)
+    assert html.count("No data") == 2 and 'class="chart"' not in html and SOURCE_URL not in html
+    assert potion_html({**POTIONS[0], "ingredients": []}).count("No data") == 1
 
 
 def test_chart_caption_names_the_source():
@@ -110,6 +112,8 @@ def test_chart_caption_names_the_source():
     assert SOURCE_URL in html and "Skyler Johnson" in html and "Sample data" not in html
     sample = spell_html(spell, {"is_sample": True}, PEOPLE, SPELLS)
     assert "Sample data" in sample and SOURCE_URL not in sample
+    other, both = ({**spell, "source": source} for source in ("https://example.org/", f"https://example.org/ ; {SOURCE_URL}"))
+    assert "Skyler Johnson" not in spell_html(other, META, PEOPLE, SPELLS) and SOURCE_URL in spell_html(both, META, PEOPLE, SPELLS)
 
 
 def test_shelves_follow_the_number_of_potions():
@@ -518,6 +522,24 @@ def test_wand_and_chart_drawing(open_spells):
     uses = BY_ID["wingardium-leviosa"]["uses_by_volume"]
     stems = page.locator(".st-key-sp_book .stem").evaluate_all("all => all.map((e) => e.offsetHeight)")
     assert stems[1] / stems[0] == pytest.approx(uses[4] / uses[0], abs=0.02)
+
+
+@pytest.mark.parametrize("size", ((1280, 880), (1366, 880), (1440, 880), (1535, 880), (1536, 880)))
+def test_chart_shows_differences_with_many_casters(open_spells, size):
+    """Expecto Patronum ma najwięcej rzucających, więc na wykres zostaje najmniej miejsca."""
+    page = open_spells(size=size)
+    stems = page.locator(".st-key-sp_book .stem").evaluate_all("all => all.map((e) => e.offsetHeight)")
+    uses = [value for value in BY_ID["expecto-patronum"]["uses_by_volume"] if value]
+    ranked = [height for _, height in sorted(zip(uses, stems, strict=True))]
+    assert ranked == sorted(set(ranked)) and ranked[-1] >= 4 * ranked[0], stems
+
+
+def test_potion_volumes_stay_in_one_row(open_spells):
+    page = open_spells(size=(1536, 880))
+    _potion(page, POTIONS[0]["id"]).click()
+    _wait_potion(page, POTIONS[0])
+    tops = page.locator('.st-key-sp_book [aria-label^="Book "]').evaluate_all("all => all.map((e) => e.offsetTop)")
+    assert len(tops) == 7 and len(set(tops)) == 1
 
 
 @pytest.mark.parametrize("size", ((1280, 880), (1920, 911)))

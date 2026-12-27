@@ -8,7 +8,7 @@ from html import escape
 import streamlit as st
 
 from km.theme import HOUSES
-from km.ui import volume_squares
+from km.ui import source_url, volume_squares
 
 ROWS = (
     ("alias", "Also known as"),
@@ -66,15 +66,16 @@ _CSS = """
 .st-key-ch_card .ch-card h3 { margin: auto 0 8px; padding-top: 14px; font: 600 15px/1.3 Inter, sans-serif; color: var(--km-on-dark); }
 .st-key-ch_card .ch-card .ch-source { margin-top: 10px; font-size: 12.5px; line-height: 1.4; }
 .st-key-ch_card .ch-source a { color: var(--km-on-dark); text-decoration: underline; }
-.st-key-ch_card .ch-source a:focus-visible { outline: 2px solid var(--km-on-dark); outline-offset: 2px; }
+.st-key-ch_card .ch-source a:focus-visible { outline-color: var(--km-on-dark) !important; }
 """
 
 
 def _source_html(source: str) -> str:
     """Podpis z odnośnikiem do strony tej osoby w wiki. Rekord z innym źródłem go nie ma."""
-    if not source.startswith(WIKI):
+    url = source_url(source, WIKI)
+    if not url:
         return ""
-    return f'<p class="ch-source">Source: <a href="{escape(source)}" target="_blank" rel="noopener">Harry Potter Wiki (Fandom)</a></p>'
+    return f'<p class="ch-source">Source: <a href="{escape(url)}" target="_blank" rel="noopener">Harry Potter Wiki (Fandom)</a></p>'
 
 
 def card_html(character: Mapping) -> str:

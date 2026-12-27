@@ -82,6 +82,11 @@ def icon(name: str, size: int = 24, color: str = "currentColor") -> str:
     )
 
 
+def source_url(source: str, prefix: str) -> str | None:
+    """Pierwszy adres z pola `source`, który zaczyna się od `prefix`. Kilka źródeł rozdziela ` ; `."""
+    return next((part for part in source.split(" ; ") if part.startswith(prefix)), None)
+
+
 def volume_squares(volumes: Collection[int]) -> str:
     """HTML siedmiu kwadratów „Appears in books” do `st.html` albo do komponentu v2.
 
@@ -97,7 +102,7 @@ def volume_squares(volumes: Collection[int]) -> str:
             "background:var(--km-card);border:1px solid var(--km-line);color:var(--km-ink);"
             f'font:600 15px Inter,sans-serif;opacity:{1 if present else 0.3}">{number}</span>'
         )
-    return f'<div style="display:flex;flex-wrap:wrap;gap:8px">{"".join(squares)}</div>'
+    return f'<div style="display:flex;flex-wrap:wrap;gap:6px">{"".join(squares)}</div>'
 
 
 # --- Elementy stron ---------------------------------------------------------

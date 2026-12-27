@@ -50,7 +50,7 @@ Zachowanie:
 - Wybrana książka otwiera się na półce i ma `aria-pressed="true"`. Ma szerokość 240–316 px i wysokość grzbietów. Na lewej stronie: „Tom” i duży numer, na prawej: `short_title` i liczba rozdziałów. Krzyżyk w kolorze `t` na prawym górnym rogu pokazuje, że kliknięcie zamyka książkę. Oprawa ma kolor grzbietu. Pozostałe tomy się zwężają, a ich proporcje zostają.
 - Otwieranie i zamykanie trwa 300 ms, bez animacji przy `prefers-reduced-motion`.
 - Kliknięcie w dowolne miejsce otwartej książki zdejmuje filtr. Kliknięcie innego grzbietu zamyka ją i otwiera nową.
-- Gdy filtr jest aktywny, podpowiedź nad półką zmienia się w zdanie „Postacie i zaklęcia są teraz tylko z tomu <short_title>.”. Półka się przy tym nie przesuwa.
+- Gdy filtr jest aktywny, podpowiedź nad półką zmienia się w zdanie „Showing only characters, spells and potions from <short_title>.”. Półka się przy tym nie przesuwa (poniżej 900 px wysokość wiersza zależy od tekstu).
 - Każda książka to `<button aria-label="<short_title>, <N> rozdziałów">`. Strzałki lewo/prawo przenoszą fokus między książkami, Enter/Spacja wybiera.
 
 Komponent v2 zwraca kliknięcie przez `setTriggerValue('picked', id)`. JS rysuje całość od nowa przy każdym przebiegu (najpierw czyści kontener).

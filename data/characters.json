@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "characters",
     "is_sample": false,
-    "updated": "2026-12-26"
+    "updated": "2026-12-27"
   },
   "items": [
     {
@@ -898,7 +898,7 @@
       "alias": null,
       "born": "17 October",
       "died": null,
-      "ancestry": "a goblin among the ancestors",
+      "ancestry": "part goblin",
       "occupation": "Charms teacher, Head of Ravenclaw, former duelling champion",
       "quidditch": null,
       "groups": null,
@@ -2468,7 +2468,7 @@
       "born": null,
       "died": null,
       "ancestry": null,
-      "occupation": "works in the Regulation and Control of Magical Creatures",
+      "occupation": "Ministry official dealing with magical creatures",
       "quidditch": null,
       "groups": null,
       "patronus": null,

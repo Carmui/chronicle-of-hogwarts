@@ -149,7 +149,7 @@ def test_missing_photo_leaves_no_empty_parts(map_app, data_dir):
     path.write_text(json.dumps(raw), encoding="utf-8")
     html = _html(map_app(place_id="durham"))
     assert "<h2>Durham</h2>" in html and "In the film" in html
-    assert "<img" not in html and "Fot." not in html and "On site" in html and "None" not in html
+    assert "<img" not in html and "Photo:" not in html and "On site" in html and "None" not in html
 
 
 def test_place_survives_another_page(map_app):

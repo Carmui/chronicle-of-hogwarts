@@ -32,7 +32,7 @@ def bottle_svg(potion: Mapping) -> str:
         f'<clipPath id="{clip}"><path d="{glass}"/></clipPath>'
         f'<rect x="41" y="1" width="22" height="22" rx="3" fill="{CORK}"/>'
         f'<path d="{glass}" fill="{COMMON["card"]}" fill-opacity=".78"/>'
-        f'<g clip-path="url(#{clip})"><rect y="{LEVEL}" width="104" height="60" fill="{potion["color"] or COMMON["line"]}"/>'
+        f'<g clip-path="url(#{clip})"><rect y="{LEVEL}" width="104" height="60" fill="{potion["color"]}"/>'
         f'<rect y="{LEVEL}" width="104" height="4" fill="#FFFFFF" fill-opacity=".35"/></g>'
         '<g fill="#FFFFFF" fill-opacity=".5"><circle cx="47" cy="86" r="3.5"/><circle cx="62" cy="99" r="5.5"/></g>'
         f'<path d="{shine}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>'

@@ -433,6 +433,16 @@ def test_back_restores_and_changes_the_answer(open_quiz):
     page.locator('.st-key-qu_radar [aria-label*="Courage 0%"][aria-label*="Ambition 100%"]').wait_for()
 
 
+def test_radar_labels_are_not_clipped(open_quiz):
+    page = open_quiz()
+    _begin(page)
+    outside = """(chart) => { const box = chart.querySelector('svg.main-svg').getBoundingClientRect();
+      return [...chart.querySelectorAll('.angularaxistick text')].map((e) => [e.textContent, e.getBoundingClientRect()])
+        .map(([name, r]) => [name, r.left >= box.left && r.right <= box.right]); }"""
+    page.locator(".st-key-qu_radar .angularaxistick text").nth(3).wait_for()
+    assert page.locator(".st-key-qu_radar").evaluate(outside) == [[label, True] for label in TRAIT_LABELS.values()]
+
+
 def test_leaving_and_returning_in_browser(open_quiz):
     page = open_quiz()
     _begin(page)

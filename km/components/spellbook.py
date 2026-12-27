@@ -8,7 +8,7 @@ from html import escape
 import streamlit as st
 
 from km.components.potion_shelf import bottle_svg
-from km.ui import COMPONENT_CSS, sample_text, volume_squares
+from km.ui import COMPONENT_CSS, sample_text, source_url, volume_squares
 
 KINDS = {
     "defensive": "Defensive spell",
@@ -17,18 +17,14 @@ KINDS = {
     "transfiguration": "Transfiguration",
     "unforgivable": "Unforgivable Curse",
 }
-NO_DATA = "No data"
-# Podpis z odnośnikiem stoi pod wykresem, gdy liczby pochodzą ze źródła, a nie są przykładowe.
+NO_DATA = "<p>No data</p>"
+# Podpis z odnośnikiem stoi pod wykresem, gdy rekord ma to źródło, a liczby nie są przykładowe.
 SOURCE_URL = "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
 SOURCE_HTML = (
     f'<p class="km-sample">Counts: Skyler Johnson, <a href="{SOURCE_URL}" target="_blank" rel="noopener">'
     "“The Spells of Harry Potter”</a>, Tableau Public (2016), with our corrections</p>"
 )
 STAR = "M0 -8Q1.2 -1.2 8 0Q1.2 1.2 0 8Q-1.2 1.2 -8 0Q-1.2 -1.2 0 -8Z"
-
-
-def _paragraph(text: str | None) -> str:
-    return f"<p>{escape(text or NO_DATA)}</p>"
 
 
 def chart_html(uses: Sequence[int], note: str) -> str:
@@ -47,16 +43,15 @@ def chart_html(uses: Sequence[int], note: str) -> str:
     return f'<div class="chart" role="img" aria-label="Number of mentions, {text}">{"".join(columns)}</div>{sample}'
 
 
-def _mentions_html(uses: Sequence[int], meta: Mapping) -> str:
+def _mentions_html(spell: Mapping, meta: Mapping) -> str:
     """Wykres z podpisem. Pusta lista to brak danych, a nie same zera."""
-    if not uses:
-        return _paragraph(None)
-    return chart_html(uses, sample_text(meta)) + ("" if meta.get("is_sample") else SOURCE_HTML)
+    if not spell["uses_by_volume"]:
+        return NO_DATA
+    sourced = not meta.get("is_sample") and source_url(spell["source"], SOURCE_URL)
+    return chart_html(spell["uses_by_volume"], sample_text(meta)) + (SOURCE_HTML if sourced else "")
 
 
-def _wand_html(path: str | None) -> str:
-    if not path:
-        return _paragraph(None)
+def _wand_html(path: str) -> str:
     # Położenie kół, gwiazdki i podpisu liczy skrypt ze ścieżki.
     return (
         '<div class="wand"><div class="field"><svg viewBox="0 0 380 150" aria-hidden="true">'
@@ -89,11 +84,11 @@ def spell_html(spell: Mapping, meta: Mapping, people: Mapping[str, Mapping], fou
         for person_id in spell["cast_by"]
     )
     return (
-        f'<div class="page left"><p class="kind">{KINDS.get(spell["category"], "Spell")}</p><h2>{escape(spell["name"])}</h2>'
-        f'{_paragraph(spell["description"])}<h3>Wand movement</h3>{_wand_html(spell["wand_path"])}{left_turn}</div>'
+        f'<div class="page left"><p class="kind">{KINDS[spell["category"]]}</p><h2>{escape(spell["name"])}</h2>'
+        f'<p>{escape(spell["description"])}</p><h3>Wand movement</h3>{_wand_html(spell["wand_path"])}{left_turn}</div>'
         f'<div class="page right"><h3>Mentions in each book</h3>'
-        f'{_mentions_html(spell["uses_by_volume"], meta)}'
-        f'<h3>Who casts it</h3>{f"<div class=people>{cast_by}</div>" if cast_by else _paragraph(None)}{right_turn}</div>'
+        f'{_mentions_html(spell, meta)}'
+        f'<h3>Who casts it</h3>{f"<div class=people>{cast_by}</div>" if cast_by else NO_DATA}{right_turn}</div>'
     )
 
 
@@ -102,9 +97,9 @@ def potion_html(potion: Mapping, potions: Sequence[Mapping] = ()) -> str:
     left_turn, right_turn = _turn_html(potions, potion, ("Previous potion", "Next potion"))
     ingredients = "".join(f"<li>{escape(item)}</li>" for item in potion["ingredients"])
     return (
-        f'<div class="page left"><p class="kind">Potion</p><h2>{escape(potion["name"])}</h2>{_paragraph(potion["effect"])}'
-        f'<h3>Appearance</h3>{_paragraph(potion["appearance"])}{bottle_svg(potion)}{left_turn}</div>'
-        f'<div class="page right"><h3>Ingredients</h3>{f"<ul>{ingredients}</ul>" if ingredients else _paragraph(None)}'
+        f'<div class="page left"><p class="kind">Potion</p><h2>{escape(potion["name"])}</h2><p>{escape(potion["effect"])}</p>'
+        f'<h3>Appearance</h3><p>{escape(potion["appearance"])}</p>{bottle_svg(potion)}{left_turn}</div>'
+        f'<div class="page right"><h3>Ingredients</h3>{f"<ul>{ingredients}</ul>" if ingredients else NO_DATA}'
         f'<h3>Appears in books</h3>{volume_squares(potion["volumes"])}{right_turn}</div>'
     )
 
@@ -154,7 +149,7 @@ p + h3, ul + h3, .km-sample + h3 { margin-top: 10px; }
 .value { font-size: 15px; font-weight: 600; line-height: 1.3; }
 .star { flex: none; width: 16px; height: 16px; margin-bottom: -8px; fill: var(--km-t); }
 /* 44 px to miejsce na gwiazdkę i liczbę nad najwyższą łodygą. */
-.stem { flex: none; width: 2px; height: calc((100% - 44px) * var(--share)); min-height: 10px; background: var(--km-t); }
+.stem { flex: none; width: 2px; height: calc((100% - 44px) * var(--share)); min-height: 6px; background: var(--km-t); }
 .dot { width: 8px; height: 8px; margin: 4px 0 -4px; border-radius: 50%; background: #A09A8E; }
 .number { position: absolute; bottom: 0; font-size: 14px; line-height: 20px; color: var(--km-ink2); }
 
@@ -176,6 +171,11 @@ h3 + div { margin-top: 6px; }
 [aria-label^="Book "] { opacity: 1 !important; color: var(--km-ink2) !important; }
 [aria-label$=": appears"] { background: var(--km-t) !important; border-color: var(--km-t) !important; color: #FFFFFF !important; }
 
+/* Niska kartka: ciaśniejsze pigułki zostawiają miejsce na wykres także przy 14 osobach. */
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+  .people { gap: 5px; }
+  .person { min-height: 28px; padding: 2px 9px; font-size: 14px; line-height: 1.5; }
+}
 @media (min-width: 1536px) {
   .page { padding-top: 28px; padding-bottom: 16px; }
   p + h3, ul + h3, .km-sample + h3 { margin-top: 16px; }

@@ -18,7 +18,7 @@ from km.ui import COMPONENT_CSS, icon, plural, sort_key_pl
 MAX_NEIGHBOURS = 12
 # Znaczek na linii → podpis i ikona. Kolejność obowiązuje w legendzie.
 TYPES = {
-    "friend": ("friendship", "heart"),
+    "friend": ("friend or ally", "heart"),
     "family": ("family", "home"),
     "teacher": ("teacher", "book"),
     "conflict": ("conflict", "close"),
@@ -75,7 +75,7 @@ def neighbours(
             other = ends[1] if ends[0] == character_id else ends[0]
             found.append(Neighbour(characters[other], relation))
     by_name = lambda n: (sort_key_pl(n.person["name"]), n.person["id"])  # noqa: E731
-    strongest = sorted(found, key=lambda n: (-(n.relation["strength"] or 0), by_name(n)))
+    strongest = sorted(found, key=lambda n: (-n.relation["strength"], by_name(n)))
     shown = strongest[:MAX_NEIGHBOURS]
     shown.sort(key=lambda n: (TYPE_ORDER.index(n.relation["type"]), by_name(n)))
     return shown, len(found) - len(shown)
@@ -320,7 +320,7 @@ const buildStage = (stage, data, drawing) => {
     const button = make('button', '', item.letter);
     button.type = 'button';
     button.setAttribute('aria-label', `${item.name}, ${item.type_label}`);
-    if (item.note) button.setAttribute('aria-describedby', `note-${i}`);
+    button.setAttribute('aria-describedby', `note-${i}`);
     paint(button, item);
     place(button, x, y);
     const label = make('span', 'label', item.label);
@@ -455,8 +455,8 @@ def relation_graph(
             "on_color": on_color,
             "badges": BADGES[relation["type"]],
             "type_label": neighbour.type_label,
-            "line": 1 + (relation["strength"] or 1) * 0.5,
-            "note": relation["note"] or "",
+            "line": 1 + relation["strength"] * 0.5,
+            "note": relation["note"],
         }
 
     def picked() -> None:

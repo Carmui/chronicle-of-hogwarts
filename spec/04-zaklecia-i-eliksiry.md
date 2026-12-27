@@ -37,7 +37,7 @@ Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (
 **Prawa strona, zaklęcie:**
 - H3 „Wzmianki w kolejnych tomach” („Mentions in each book”): ile razy nazwa zaklęcia pada w tekście książki.
 - Wykres „łodyg”: oś pozioma od zera, 7 pozycji 1–7. Dla wartości > 0: pionowa łodyga 2 px w kolorze `t` i czteroramienna gwiazdka 16 px na szczycie, wartość nad gwiazdką (600, 15 px). Dla 0: mała szara kropka na osi i wartość „0”. Wysokość proporcjonalna do maksimum w danym zaklęciu; gdy wszystkie wartości to 0, oś stoi pusta z kropkami.
-- Pod wykresem podpis źródła z odnośnikiem do Tableau, a przy `is_sample: true` „Dane przykładowe”. Zaklęcie bez liczb (`uses_by_volume: []`) ma „Brak danych” zamiast wykresu.
+- Pod wykresem podpis źródła z odnośnikiem do Tableau (tylko gdy `source` rekordu zawiera ten adres), a przy `is_sample: true` „Dane przykładowe”. Zaklęcie bez liczb (`uses_by_volume: []`) ma „Brak danych” zamiast wykresu.
 - H3 „Kto je rzuca”: pigułki z `short_name` postaci. Kliknięcie ustawia `character_id` i otwiera Postacie. Pusta lista: „Brak danych”.
 
 **Eliksir w księdze:**

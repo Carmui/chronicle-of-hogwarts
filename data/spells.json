@@ -220,7 +220,7 @@
       "name": "Confringo",
       "category": "offensive",
       "effect_short": "makes the target explode",
-      "description": "Whatever it hits goes up in flames and pieces. It can bounce around a small room, so it is dangerous for the caster too.",
+      "description": "Whatever it hits bursts into flames and flies apart. It can bounce around a small room, so it is dangerous for the caster too.",
       "wand_path": "M60 75L170 75L140 30L215 65L250 20L245 75L320 110",
       "uses_by_volume": [
         0,
@@ -414,7 +414,7 @@
       "id": "dissendium",
       "name": "Dissendium",
       "category": "utility",
-      "effect_short": "opens the one-eyed witch",
+      "effect_short": "opens a secret passage",
       "description": "The password to a statue at Hogwarts. Tap the witch's hump, say the word and a secret passage opens.",
       "wand_path": "M250 30C200 10 140 40 150 80C160 120 230 125 245 90L330 90",
       "uses_by_volume": [
@@ -478,7 +478,7 @@
       "name": "Engorgio",
       "category": "transfiguration",
       "effect_short": "enlarges",
-      "description": "In a lesson it blew a spider up to more than the size of a tarantula. Cast with a borrowed wand, it hardly made one shiver.",
+      "description": "In a lesson it made a spider swell until it was bigger than a tarantula. Cast with a borrowed wand, it barely made another one shiver.",
       "wand_path": "M50 125L170 90C160 60 215 50 225 80C235 120 150 130 135 85C125 30 230 5 285 45C320 75 310 110 290 130",
       "uses_by_volume": [
         0,
@@ -942,7 +942,7 @@
       "name": "Legilimens",
       "category": "utility",
       "effect_short": "reads another's mind",
-      "description": "Memories flash past the victim as if on a reel. Snape cast it on Harry in lessons that were meant to teach him to resist.",
+      "description": "The victim's memories flash past like scenes from a film. Snape cast it on Harry in lessons that were meant to teach him to resist.",
       "wand_path": "M70 75C110 25 200 25 230 75C250 110 190 125 175 90C165 60 210 50 240 60L325 90",
       "uses_by_volume": [
         0,
@@ -1050,7 +1050,7 @@
       "name": "Meteolojinx Recanto",
       "category": "utility",
       "effect_short": "stops conjured weather",
-      "description": "Mr Weasley's advice for an office at the Ministry in which it would not stop raining.",
+      "description": "Mr Weasley's advice for a Ministry office where it would not stop raining.",
       "wand_path": "M80 50C80 20 130 15 145 40C165 10 225 15 230 45C275 40 285 85 245 90L110 90L90 130",
       "uses_by_volume": [
         0,
@@ -1636,7 +1636,7 @@
       "name": "Salvio Hexia",
       "category": "defensive",
       "effect_short": "protects against hexes",
-      "description": "Another layer of protection around the tent. On its own it is not enough, so Hermione cast several charms in a row.",
+      "description": "Not enough to protect a tent on its own, so Hermione cast it together with several other charms.",
       "wand_path": "M130 25L250 25L310 75L250 125L130 125L70 75L170 75",
       "uses_by_volume": [
         0,
@@ -1855,7 +1855,7 @@
       "name": "Wingardium Leviosa",
       "category": "utility",
       "effect_short": "makes objects fly",
-      "description": "It takes a nimble flick of the wrist and exact pronunciation. In class it lifted a feather, and on Halloween a troll's club.",
+      "description": "It takes a nimble flick of the wrist and exact pronunciation. In class it lifted a feather, and at Hallowe'en a troll's club.",
       "wand_path": "M60 60C90 120 150 125 190 80C215 50 245 25 270 40C290 55 275 80 285 115",
       "uses_by_volume": [
         3,

@@ -32,13 +32,13 @@ nav = st.navigation(pages, position="hidden")
 
 with st.container(key="km_header", horizontal=True, vertical_alignment="center"):
     for p in pages:
-        st.page_link(p, query_params={"dom": st.session_state.house})
+        st.page_link(p, query_params={"house": st.session_state.house})
     for h in HOUSES:
         st.button(HOUSES[h].name, key=f"km_house_{h}", on_click=set_house, args=(h,))
 nav.run()
 ```
 
-- `set_house(h)` ustawia `st.session_state.house` i `st.query_params["dom"]`. Nieznany klucz domu jest ignorowany.
+- `set_house(h)` ustawia `st.session_state.house` i `st.query_params["house"]`. Nieznany klucz domu jest ignorowany.
 - Odczyt `?house=` przy wejściu odbywa się w `app.py`, przed narysowaniem nagłówka.
 - Styl nagłówka idzie przez `.st-key-km_header`. Wbudowany pasek Streamlita (`stHeader`) i jego marginesy (`stMainBlockContainer`) ukrywamy i zdejmujemy selektorami ze stałych w `km/theme.py`.
 - Ikony w przyciskach wstawiamy przez CSS `mask-image` z `static/icons/`. Tekst przycisku (nazwa domu) jest ukryty wizualnie, ale dostępny dla czytników ekranu.
@@ -74,7 +74,7 @@ Czyste funkcje bez Streamlita, w tym samym pliku:
 - `km/data.py` według `dane.md`: funkcje `load_*`, czyste walidatory, `DataError`.
 - Katalog danych jest konfigurowalny: zmienna środowiskowa `KM_DATA_DIR`, domyślnie `data/`. Strony wołają `load_*()` bez argumentów, więc ta sama strona działa na danych prawdziwych i testowych.
 - `tests/conftest.py` daje fixture `data_dir`: kopiuje `data/` do katalogu tymczasowego, ustawia na niego `KM_DATA_DIR`, czyści `st.cache_data` przed testem i po nim, i zwraca ścieżkę. Test może podmienić w kopii dowolny plik (np. wygenerować 300 postaci) bez dotykania `data/`.
-- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 9 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Pola, których nie znasz, wypełnij `null` albo pustą listą, a `source` ustaw na `"to be verified"` (w `quiz` i `houses` na `"opracowanie własne"`).
+- Zalążki plików JSON: `volumes` (7) i `houses` (4) w komplecie; `characters` z postaciami potrzebnymi do relacji Hermiony z `03`; `relations` z jej 10 relacjami; `spells` z 8 zaklęciami z `04`; `potions` z 6 eliksirami z `04`; `places` z 9 miejscami z `05`; `quiz` z 7 pytaniami z kompletną strukturą, przy czym 6 z nich ma tekst zastępczy „Pytanie do napisania (N)”. Puste mogą być tylko pola, które dopuszcza `dane.md`, a `source` ustaw na `"to be verified"` (w `quiz` i `houses` na `"own work"`).
 
 ## Mapa: `km/geo.py` i `tools/build_geo.py`
 

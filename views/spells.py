@@ -5,7 +5,7 @@ import streamlit as st
 from km.components.pick_list import PickRow, pick_list
 from km.components.potion_shelf import potion_shelf
 from km.components.spellbook import potion_html, spell_html, spellbook
-from km.data import load_characters, load_potions, load_spells
+from km.data import load_characters, load_potions, load_spells, spells_in
 from km.ui import Pill, empty_state, filter_pills, page_header, sort_key_pl, volume_book
 
 POTION = "potion:"  # przedrostek eliksiru w `spell_id`
@@ -63,12 +63,7 @@ CSS = """
 
 def matching(spells: list[dict], category: str | None, volume: int | None) -> list[dict]:
     """Zaklęcia, które spełniają oba filtry, alfabetycznie."""
-    found = [
-        spell
-        for spell in spells
-        if (category is None or spell["category"] == category)
-        and (volume is None or (spell["uses_by_volume"] and spell["uses_by_volume"][volume - 1] > 0))
-    ]
+    found = [spell for spell in spells_in(spells, volume) if category is None or spell["category"] == category]
     return sorted(found, key=lambda spell: sort_key_pl(spell["name"]))
 
 

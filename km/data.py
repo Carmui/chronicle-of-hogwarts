@@ -413,6 +413,13 @@ def load_spells() -> tuple[list[dict], dict]:
     return _load_current("spells")
 
 
+def spells_in(spells: list[dict], volume: int | None) -> list[dict]:
+    """Zaklęcia, których nazwa pada w tomie. Bez tomu wszystkie, a bez liczb w źródle żadne."""
+    if volume is None:
+        return spells
+    return [spell for spell in spells if spell["uses_by_volume"] and spell["uses_by_volume"][volume - 1] > 0]
+
+
 def load_potions() -> tuple[list[dict], dict]:
     """Eliksiry."""
     return _load_current("potions")

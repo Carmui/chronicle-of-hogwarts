@@ -11,8 +11,8 @@
       "lat": 51.532,
       "lon": -0.124,
       "role": "King's Cross station",
-      "in_film": "Harry runs through the wall to Platform 9¾ in the Philosopher's Stone and hits it with Ron in the Chamber of Secrets. Later Sirius shows him a photo of the first Order here, and the series ends on the platform.",
-      "on_site": "The station opened in 1852, and its semicircular departures hall was added in 2012. In the hall, by the shop, a luggage trolley is stuck halfway into the wall. You need no train ticket to take a photo with it.",
+      "in_film": "King's Cross has Platform 9¾. The Knight Bus crosses Lambeth Bridge in Prisoner of Azkaban, Death Eaters wreck the Millennium Bridge in Half-Blood Prince, and the trio flee to Piccadilly Circus in Deathly Hallows Part 1.",
+      "on_site": "The station opened in 1852, and its semicircular departures hall was added in 2012. In the hall, by the shop, a luggage trolley is stuck halfway into the wall. You don't need a train ticket to take a photo with it.",
       "photo": "london.jpg",
       "photo_alt": "Platform 7 under an arched glass roof, with a train on either side",
       "photo_author": "Mike Peel (www.mikepeel.net)",
@@ -22,21 +22,24 @@
       "films": [
         "1",
         "2",
+        "3",
         "5",
+        "6",
+        "7.1",
         "7.2"
       ],
       "label_side": "right",
       "label_dy": 0,
       "route_order": 1,
-      "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/ ; https://gretastravels.com/harry-potter-filming-locations-london/ ; https://www.movie-locations.com/movies/h/Harry-Potter-5.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)"
+      "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/ ; https://gretastravels.com/harry-potter-filming-locations-london/ ; https://www.movie-locations.com/movies/h/Harry-Potter-5.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film) ; https://www.movie-locations.com/movies/h/Harry-Potter-3.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film) ; https://www.movie-locations.com/movies/h/Harry-Potter-6.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film) ; https://www.movie-locations.com/movies/h/Harry-Potter-7.php ; https://www.movie-locations.com/movies/h/Harry-Potter-8.php"
     },
     {
       "id": "oxford",
       "name": "Oxford",
       "lat": 51.75,
       "lon": -1.256,
-      "role": "the grand staircase",
-      "in_film": "At the top of these stairs Professor McGonagall greets the first-years in the Philosopher's Stone. In the Chamber of Secrets Filch waits below to catch Harry and Ron after their flight in the Ford.",
+      "role": "grand staircase",
+      "in_film": "On these stairs Professor McGonagall greets the first-years in Philosopher's Stone, and Filch waits for Harry and Ron in Chamber of Secrets. In Goblet of Fire Moody turns Malfoy into a ferret at New College nearby.",
       "on_site": "The stairs lead to the dining hall of Christ Church college. They date from 1805, the fan vault above from 1638. The hall itself was not filmed, but the Great Hall built in the studio was modelled on it.",
       "photo": "oxford.jpg",
       "photo_alt": "Stone stairs with lanterns under a fan-vaulted ceiling",
@@ -46,12 +49,13 @@
       "photo_url": "https://commons.wikimedia.org/wiki/File:Christ_Church,_Oxford,_The_Grand_Staircase.jpg",
       "films": [
         "1",
-        "2"
+        "2",
+        "4"
       ],
       "label_side": "right",
       "label_dy": -19,
       "route_order": 2,
-      "source": "https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/ ; https://www.experienceoxfordshire.org/oxford-harry-potter/ ; https://chch.ox.ac.uk/visit/things-to-see ; https://en.wikipedia.org/wiki/Christ_Church,_Oxford"
+      "source": "https://thirdeyetraveller.com/harry-potter-christ-church-oxford/ ; https://insidersoxford.com/oxford-harry-potter/ ; https://www.experienceoxfordshire.org/oxford-harry-potter/ ; https://chch.ox.ac.uk/visit/things-to-see ; https://en.wikipedia.org/wiki/Christ_Church,_Oxford ; https://www.movie-locations.com/movies/h/Harry-Potter-4.php ; https://en.wikipedia.org/wiki/New_College,_Oxford ; https://visit.bodleian.ox.ac.uk/node/616486"
     },
     {
       "id": "lacock",
@@ -59,7 +63,7 @@
       "lat": 51.4147,
       "lon": -2.117,
       "role": "classrooms",
-      "in_film": "Quirrell teaches Defence Against the Dark Arts here and Snape teaches Potions. In the chapter house Harry finds the Mirror of Erised. The cloisters play school corridors in both of the first two films.",
+      "in_film": "Quirrell and Snape teach in the abbey, and Harry finds the Mirror of Erised in its chapter house. Its cloisters are school corridors in the first two films. In Half-Blood Prince Slughorn hides in a house in the village.",
       "on_site": "Ela, Countess of Salisbury, founded the abbey in 1232, and in time it became a home. In 1835 William Fox Talbot photographed an oriel window here. It may be the oldest surviving negative in the world.",
       "photo": "lacock.jpg",
       "photo_alt": "A courtyard with a lawn, surrounded by the Gothic arches of the cloisters",
@@ -69,12 +73,13 @@
       "photo_url": "https://commons.wikimedia.org/wiki/File:Cloisters_-_Lacock_Abbey_-_Wiltshire,_England_-_DSC00844.jpg",
       "films": [
         "1",
-        "2"
+        "2",
+        "6"
       ],
       "label_side": "right",
       "label_dy": 15,
       "route_order": 3,
-      "source": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://thirdeyetraveller.com/lacock-harry-potter-locations/ ; https://en.wikipedia.org/wiki/Lacock_Abbey"
+      "source": "https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations ; https://www.countryfile.com/go-outdoors/where-is-harry-potter-filmed ; https://thirdeyetraveller.com/lacock-harry-potter-locations/ ; https://en.wikipedia.org/wiki/Lacock_Abbey ; https://www.movie-locations.com/movies/h/Harry-Potter-6.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film) ; https://en.wikipedia.org/wiki/Lacock"
     },
     {
       "id": "gloucester",
@@ -82,7 +87,7 @@
       "lat": 51.8675,
       "lon": -2.2466,
       "role": "school corridors",
-      "in_film": "Percy leads the new Gryffindors here, and Harry and Ron hide from the troll (Philosopher's Stone). Mrs Norris hangs here petrified in the Chamber of Secrets, and Snape talks to Malfoy in the Half-Blood Prince.",
+      "in_film": "Percy leads the new Gryffindors here, and Harry and Ron hide from the troll (Philosopher's Stone). Mrs Norris hangs here petrified in Chamber of Secrets, and Snape talks to Malfoy in Half-Blood Prince.",
       "on_site": "The cathedral cloisters have some of the oldest fan vaulting in England, from the 14th century. The north walk has the monks' washing place, the south one 20 study carrels. King Edward II is buried in the cathedral.",
       "photo": "gloucester.jpg",
       "photo_alt": "A corner of the cloisters with fan vaulting and dark slabs in the floor",
@@ -128,7 +133,7 @@
       "lat": 54.4008,
       "lon": -0.712,
       "role": "village station",
-      "in_film": "This is Hogsmeade in the Philosopher's Stone. Hagrid meets the first-years here, and at the end he says goodbye to Harry and gives him a photo album. The castle and mountains behind were added by computer.",
+      "in_film": "This is Hogsmeade in Philosopher's Stone. Hagrid meets the first-years here, and at the end he says goodbye to Harry and gives him a photo album. The castle and mountains behind were added by computer.",
       "on_site": "The station opened in 1865 and since 1973 has been part of the heritage North Yorkshire Moors Railway. The old goods shed is now a tea room with its crane still in place. The footbridge came from Howdon-on-Tyne in 1986.",
       "photo": "goathland.jpg",
       "photo_alt": "A stone station building with red details, a platform and tracks",
@@ -150,7 +155,7 @@
       "lat": 54.7734,
       "lon": -1.5762,
       "role": "school cloisters",
-      "in_film": "In the Philosopher's Stone Harry lets Hedwig fly from the snowy courtyard, and in the Chamber of Secrets Ron is sick with slugs here. Professor McGonagall's classroom was set up next door, in the chapter house.",
+      "in_film": "In Philosopher's Stone Harry lets Hedwig fly from the snowy courtyard, and in Chamber of Secrets Ron is sick with slugs here. Professor McGonagall's classroom was set up next door, in the chapter house.",
       "on_site": "Monks walked and studied here from the end of the 12th century. The cathedral itself, begun in 1093, holds the tomb of St Cuthbert and has been a UNESCO site since 1986. Entry to the cloisters is free.",
       "photo": "durham.jpg",
       "photo_alt": "An empty cloister with pointed-arch windows and a wooden ceiling",
@@ -173,8 +178,8 @@
       "lat": 55.4156,
       "lon": -1.706,
       "role": "flying lessons",
-      "in_film": "The outer courtyard is where the first broom lesson takes place in the Philosopher's Stone, with Neville's unlucky flight. In the inner one the Weasleys' flying Ford crash-lands in the Chamber of Secrets.",
-      "on_site": "The castle has belonged since 1309 to the Percy family, who still live here. In England only Windsor is a larger inhabited castle. Where Harry learned to fly, visitors now practise riding broomsticks.",
+      "in_film": "The outer courtyard is where the first broom lesson takes place in Philosopher's Stone, with Neville's unlucky flight. In the inner one the Weasleys' flying Ford crash-lands in Chamber of Secrets.",
+      "on_site": "The castle has belonged since 1309 to the Percy family, who still live here. Only Windsor is a larger inhabited castle in England. Where Harry learned to fly, visitors now practise riding broomsticks.",
       "photo": "alnwick.jpg",
       "photo_alt": "Stone castle towers above a lawn",
       "photo_author": "Ian Capper",
@@ -196,8 +201,8 @@
       "lat": 56.8762,
       "lon": -5.4316,
       "role": "railway viaduct",
-      "in_film": "In the Chamber of Secrets Harry and Ron catch up with the Hogwarts Express in the flying Ford. In the Prisoner of Azkaban the train stops in the rain and Dementors board. It crosses again in the next two films.",
-      "on_site": "21 arches of unreinforced concrete, 30 metres high, with trains since 1901. The Jacobite steam train runs here from spring to autumn. You can see it from a viewpoint reached on foot from the visitor centre.",
+      "in_film": "In Chamber of Secrets the flying Ford catches up with the Hogwarts Express. In Prisoner of Azkaban Dementors board it here. It crosses again in the next two films, and the crew came back for Half-Blood Prince.",
+      "on_site": "Its 21 arches of unreinforced concrete stand 30 metres high and have carried trains since 1901. The Jacobite steam train runs here from spring to autumn. You can see it from a viewpoint reached on foot from the visitor centre.",
       "photo": "glenfinnan.jpg",
       "photo_alt": "A steam train pulls its carriages over a high arched viaduct among autumn hills",
       "photo_author": "Eric Kilby",
@@ -208,12 +213,13 @@
         "2",
         "3",
         "4",
-        "5"
+        "5",
+        "6"
       ],
       "label_side": "left",
       "label_dy": 0,
       "route_order": 9,
-      "source": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/ ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026 ; https://www.movie-locations.com/movies/h/Harry-Potter-4.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film) ; https://web.archive.org/web/20061004023820/http://www.comingsoon.net/news/movienews.php?id=14739"
+      "source": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/ ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026 ; https://www.movie-locations.com/movies/h/Harry-Potter-4.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film) ; https://web.archive.org/web/20061004023820/http://www.comingsoon.net/news/movienews.php?id=14739 ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film) ; https://hpana.com/news/20218"
     }
   ]
 }

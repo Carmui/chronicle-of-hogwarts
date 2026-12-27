@@ -30,7 +30,7 @@ from km.components.relation_graph import (
 )
 from km.data import RELATION_TYPES
 from km.theme import COMMON, HOUSES, SEL_MENU, SEL_SCROLLER
-from km.ui import sort_key_pl
+from km.ui import normalize, sort_key_pl
 from tools.screenshot import open_page, scroll_width, serve, wait_ready
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -158,12 +158,6 @@ def test_teacher_label_depends_on_direction():
     assert neighbours("p0", people, relations)[0][0].type_label == "student"
 
 
-def test_missing_strength_counts_as_weakest():
-    people = {p["id"]: p for p in (_person(i) for i in range(14))}
-    relations = [_relation("p0", f"p{i}", strength=None if i == 1 else 1) for i in range(1, 14)]
-    assert "p1" not in {n.person["id"] for n in neighbours("p0", people, relations)[0]}
-
-
 @pytest.mark.parametrize(
     ("count", "text"),
     [(0, ""), (1, "1 weaker relationship hidden"), (3, "3 weaker relationships hidden"), (16, "16 weaker relationships hidden")],
@@ -263,6 +257,13 @@ def test_card_links_to_the_source_of_the_person():
     for person in PEOPLE:
         assert f'href="{escape(person["source"])}"' in card_html(person), person["id"]
     assert "ch-source" not in card_html({**person, "source": "to be verified"})
+    both = card_html({**person, "source": f"https://example.org/ ; {person['source']}"})
+    assert f'href="{escape(person["source"])}"' in both and "example.org" not in both
+
+
+def test_short_names_are_unique():
+    names = [person["short_name"] for person in PEOPLE]
+    assert sorted(names) == sorted(set(names))
 
 
 def test_card_skips_empty_rows_and_escapes_text():
@@ -558,8 +559,10 @@ def test_list_and_search(open_characters):
     _wait_person(page, next(p["id"] for p in PEOPLE if p["name"] == following))
     search = page.get_by_role("textbox", name="Search characters")
     search.press_sequentially("dobb")  # lista zawęża się w trakcie pisania
-    page.locator(".st-key-ch_list button").nth(1).wait_for(state="detached")
-    assert page.locator(".st-key-ch_list button").get_attribute("data-id") == "dobby"
+    matching = [p["id"] for p in sorted(PEOPLE, key=lambda p: sort_key_pl(p["name"])) if "dobb" in normalize(p["name"])]
+    page.locator(".st-key-ch_list button").nth(len(matching)).wait_for(state="detached")
+    rows = page.locator(".st-key-ch_list button").evaluate_all("all => all.map((e) => e.dataset.id)")
+    assert rows == matching and "dobby" in rows
     search.press_sequentially("xx")
     page.get_by_text("No one matches the filters").wait_for()
     page.get_by_role("button", name="Clear filters").click()
@@ -597,7 +600,17 @@ def test_labels_fit_and_relation_styles_differ(open_characters):
     legend = page.locator(".st-key-ch_graph .legend")
     masks = "all => all.map((e) => getComputedStyle(e.firstElementChild).maskImage)"
     assert len(set(legend.locator(".badge").evaluate_all(masks))) == len(TYPES)
-    assert legend.inner_text().split() == ["friendship", "family", "teacher", "conflict"]
+    assert legend.inner_text().split() == ["friend", "or", "ally", "family", "teacher", "conflict"]
+    assert len(set(legend.locator("> span").evaluate_all("all => all.map((e) => e.offsetTop)"))) == 1  # jeden wiersz
+
+
+def test_source_link_focus_is_visible_on_the_dark_card(open_characters):
+    page = open_characters()
+    link = page.locator(".ch-source a")
+    link.focus()
+    page.keyboard.press("Shift")  # fokus z klawiatury, więc obrys jest widoczny
+    style = "e => [getComputedStyle(e).outlineStyle, getComputedStyle(e).outlineWidth, getComputedStyle(e).outlineColor]"
+    assert link.evaluate(style) == ["solid", "2px", "rgb(246, 239, 221)"]  # `on_dark`
 
 
 def test_badge_shows_the_relation_type_and_is_clickable(open_characters):

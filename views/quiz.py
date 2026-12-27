@@ -185,7 +185,7 @@ def radar_figure(values: dict[str, float], answered: bool, height: int) -> go.Fi
     line = COMMON["line"]
     figure.update_layout(
         height=height,
-        margin={"l": 72, "r": 72, "t": 32, "b": 32},
+        margin={"l": 78, "r": 78, "t": 32, "b": 32},
         showlegend=False,
         paper_bgcolor="rgba(0,0,0,0)",
         font={"family": "Inter, sans-serif", "size": 15, "color": COMMON["ink"]},

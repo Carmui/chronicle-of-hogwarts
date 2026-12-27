@@ -193,7 +193,7 @@ def test_volume_filter_changes_numbers(home_app, data_dir):
 
 def test_selected_volume_is_named_above_the_shelf(home_app):
     at = home_app(volume=4)
-    assert "only from the book <strong>Goblet of Fire</strong>" in _html(at)
+    assert "characters, spells and potions from <strong>Goblet of Fire</strong>" in _html(at)
     assert "The thicker the book" not in _html(at)
     assert _component(at, "km_bookshelf")["selected"] == 4
 
@@ -499,7 +499,7 @@ def test_search_without_results(open_home):
 def test_place_opens_the_map(open_home, selector, key):
     page = open_home("hufflepuff")
     button = page.locator(f'.st-key-ho_map {selector}[data-id="oxford"]')
-    assert button.get_attribute("aria-label") == "Oxford, the grand staircase"
+    assert button.get_attribute("aria-label") == "Oxford, grand staircase"
     if key:
         button.focus()
         page.keyboard.press("Shift")  # fokus z klawiatury, więc obrys jest widoczny
@@ -537,6 +537,8 @@ def test_layout_follows_the_window(open_home, width):
     assert scroll_width(page) <= width
     content, panel = (page.locator(f".st-key-ho_{name}").bounding_box() for name in ("content", "panel"))
     assert panel["x"] + panel["width"] == pytest.approx(width, abs=0.5)
+    hint, spine = page.locator(".st-key-ho_shelf_top p").bounding_box(), _books(page).first.bounding_box()
+    assert hint["y"] + hint["height"] <= spine["y"]  # książki nie zasłaniają podpowiedzi
     if width < 1280:
         assert panel["x"] == 0 and panel["y"] >= content["y"] + content["height"]
         return

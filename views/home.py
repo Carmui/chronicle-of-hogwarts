@@ -9,7 +9,7 @@ from km.components.drawers import Drawer, drawers
 from km.components.envelope import envelope
 from km.components.house_vials import FULL, house_vials
 from km.components.mini_map import mini_map
-from km.data import load_characters, load_geo, load_houses, load_places, load_potions, load_spells, load_volumes
+from km.data import load_characters, load_geo, load_houses, load_places, load_potions, load_spells, load_volumes, spells_in
 from km.theme import SEL_INPUT, search_css
 from km.ui import normalize, page_header, plural, sample_note, sort_key_pl
 
@@ -96,6 +96,7 @@ CSS = f"""
 }}
 @media (max-width: 899.98px) {{
   .st-key-ho_top {{ flex-direction: column; }}
+  .st-key-ho_shelf_top {{ height: auto; padding-bottom: 8px; }}
   .st-key-ho_top > :has(> .st-key-ho_search_box) {{ width: 100%; }}
   .st-key-ho_search_box {{ width: 100%; max-width: 320px; }}
   .st-key-ho_cards {{ grid-template-columns: minmax(0, 1fr); }}
@@ -105,13 +106,6 @@ CSS = f"""
 
 
 # --- Obliczenia ---------------------------------------------------------------
-
-
-def spells_in(spells: list[dict], volume: int | None) -> list[dict]:
-    """Zaklęcia użyte w wybranym tomie. Bez tomu wszystkie."""
-    if volume is None:
-        return spells
-    return [spell for spell in spells if spell["uses_by_volume"] and spell["uses_by_volume"][volume - 1] > 0]
 
 
 def counts(characters: list[dict], spells: list[dict], potions: list[dict], volume: int | None) -> tuple[int, int]:
@@ -193,7 +187,7 @@ def shelf(volumes: list[dict]) -> None:
     text = "The thicker the book, the more chapters it has. Click a spine to see who and what appears in it."
     if selected is not None:
         title = next(volume["short_title"] for volume in volumes if volume["id"] == selected)
-        text = f"Characters and spells now come only from the book <strong>{escape(title)}</strong>."
+        text = f"Showing only characters, spells and potions from <strong>{escape(title)}</strong>."
     with st.container(key="ho_shelf_top", horizontal=True):
         st.html(f"<p>{text}</p>")
     bookshelf(volumes, selected, key="ho_books", on_pick=toggle_volume)

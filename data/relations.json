@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "relations",
     "is_sample": false,
-    "updated": "2026-12-26"
+    "updated": "2026-12-27"
   },
   "items": [
     {
@@ -182,7 +182,7 @@
       "target_id": "harry-potter",
       "type": "friend",
       "strength": 3,
-      "note": "Harry's godfather, whom he first believed to be the man who betrayed his parents.",
+      "note": "Sirius is Harry's godfather, whom Harry first believed to be the man who betrayed his parents.",
       "source": "to be verified"
     },
     {
@@ -353,7 +353,7 @@
       "target_id": "fred-weasley",
       "type": "family",
       "strength": 2,
-      "note": "The older brother who once turned little Ron's teddy bear into a spider.",
+      "note": "Fred once turned little Ron's teddy bear into a spider.",
       "source": "to be verified"
     },
     {
@@ -740,7 +740,7 @@
       "target_id": "peter-pettigrew",
       "type": "conflict",
       "strength": 2,
-      "note": "An old friend whom Lupin for years believed to be a dead hero.",
+      "note": "For years Lupin believed that his old friend Pettigrew had died a hero.",
       "source": "to be verified"
     },
     {
@@ -920,7 +920,7 @@
       "target_id": "james-potter",
       "type": "family",
       "strength": 3,
-      "note": "From James, Harry has his untidy hair, an Invisibility Cloak and a stag-shaped Patronus.",
+      "note": "Harry gets his untidy hair, an Invisibility Cloak and a stag-shaped Patronus from James.",
       "source": "to be verified"
     },
     {
@@ -1001,7 +1001,7 @@
       "target_id": "hedwig",
       "type": "friend",
       "strength": 2,
-      "note": "An eleventh-birthday present and Harry's only company during summers with the Dursleys.",
+      "note": "Hedwig was Harry's eleventh-birthday present and his only company during summers with the Dursleys.",
       "source": "to be verified"
     },
     {
@@ -1019,7 +1019,7 @@
       "target_id": "oliver-wood",
       "type": "friend",
       "strength": 1,
-      "note": "The captain who wakes Harry at dawn to go over tactics on a board.",
+      "note": "Wood, Harry's first captain, wakes him at dawn to go over tactics on a board.",
       "source": "to be verified"
     },
     {
@@ -1055,7 +1055,7 @@
       "target_id": "quirinus-quirrell",
       "type": "conflict",
       "strength": 2,
-      "note": "A stammering teacher who hides Harry's greatest enemy under his turban.",
+      "note": "Quirrell, a stammering teacher, hides Harry's greatest enemy under his turban.",
       "source": "to be verified"
     },
     {
@@ -1163,7 +1163,7 @@
       "target_id": "bill-weasley",
       "type": "family",
       "strength": 2,
-      "note": "The eldest brother, who takes Ron in when he leaves his friends in the forest.",
+      "note": "Bill, the eldest brother, takes Ron in when he leaves his friends in the forest.",
       "source": "to be verified"
     },
     {
@@ -1172,7 +1172,7 @@
       "target_id": "charlie-weasley",
       "type": "family",
       "strength": 1,
-      "note": "The second eldest brother, whose old wand was Ron's first.",
+      "note": "Ron's first wand used to belong to Charlie, his second eldest brother.",
       "source": "to be verified"
     },
     {
@@ -1298,7 +1298,7 @@
       "target_id": "albus-dumbledore",
       "type": "conflict",
       "strength": 3,
-      "note": "Fudge once asked Albus Dumbledore for advice every day, then decided he was after his job.",
+      "note": "Fudge once asked Albus Dumbledore for advice every day, then decided the Headmaster was after his job.",
       "source": "to be verified"
     },
     {
@@ -1388,7 +1388,7 @@
       "target_id": "arthur-weasley",
       "type": "family",
       "strength": 1,
-      "note": "The eldest son, who chose tombs and vaults over a desk at the Ministry like his father's.",
+      "note": "Bill chose tombs and vaults over a desk at the Ministry like his father's.",
       "source": "to be verified"
     },
     {
@@ -1730,7 +1730,7 @@
       "target_id": "severus-snape",
       "type": "conflict",
       "strength": 3,
-      "note": "It began on the train, and Snape's worst memory of James comes from beside the lake.",
+      "note": "It began on the train, and Snape's worst memory of James is of an afternoon by the lake.",
       "source": "to be verified"
     },
     {
@@ -2207,7 +2207,7 @@
       "target_id": "fred-weasley",
       "type": "friend",
       "strength": 3,
-      "note": "Fred's partner in testing sweets that make your nose bleed.",
+      "note": "Lee helps Fred test sweets that make your nose bleed.",
       "source": "to be verified"
     },
     {
@@ -2324,7 +2324,7 @@
       "target_id": "sirius-black",
       "type": "family_conflict",
       "strength": 2,
-      "note": "The great-great-grandfather in the portrait, who finds fault with Sirius for as long as he can.",
+      "note": "From his portrait Phineas finds fault with his great-great-grandson Sirius for as long as he can.",
       "source": "to be verified"
     },
     {
@@ -2333,7 +2333,7 @@
       "target_id": "albus-dumbledore",
       "type": "friend",
       "strength": 2,
-      "note": "A former Headmaster who grumbles, but carries Albus Dumbledore's messages between his portraits.",
+      "note": "Phineas, a former Headmaster, grumbles but carries Albus Dumbledore's messages between his portraits.",
       "source": "to be verified"
     },
     {
@@ -2360,7 +2360,7 @@
       "target_id": "albus-dumbledore",
       "type": "family_conflict",
       "strength": 3,
-      "note": "At their sister's funeral Aberforth broke his brother's nose, and he never quite forgave him.",
+      "note": "At their sister's funeral Aberforth broke his brother's nose, and never quite forgave him.",
       "source": "to be verified"
     },
     {
@@ -2513,7 +2513,7 @@
       "target_id": "rubeus-hagrid",
       "type": "family",
       "strength": 3,
-      "note": "Hagrid's half-brother, brought to the Forbidden Forest in secret and on a rope.",
+      "note": "Grawp is Hagrid's half-brother, brought to the Forbidden Forest in secret and on a rope.",
       "source": "to be verified"
     },
     {
@@ -2585,7 +2585,7 @@
       "target_id": "lord-voldemort",
       "type": "family",
       "strength": 2,
-      "note": "From Slytherin, his distant descendant Voldemort has Parseltongue and the way into the Chamber.",
+      "note": "Voldemort, a distant descendant of Slytherin, inherited Parseltongue and the way into the Chamber.",
       "source": "to be verified"
     },
     {
@@ -2621,7 +2621,7 @@
       "target_id": "lord-voldemort",
       "type": "family",
       "strength": 2,
-      "note": "From his grandfather Voldemort has a ring and his middle name.",
+      "note": "Voldemort got a ring and his middle name from his grandfather Marvolo.",
       "source": "to be verified"
     },
     {
@@ -3161,7 +3161,7 @@
       "target_id": "draco-malfoy",
       "type": "friend",
       "strength": 1,
-      "note": "Flint takes Draco into the team once his father has bought everyone new brooms.",
+      "note": "Flint gives Draco a place in the team once his father has bought everyone new brooms.",
       "source": "to be verified"
     },
     {
@@ -3926,7 +3926,7 @@
       "target_id": "rubeus-hagrid",
       "type": "conflict",
       "strength": 1,
-      "note": "Macnair wins the giants for Voldemort, and Hagrid throws him across the hall in the last battle.",
+      "note": "Macnair wins the giants over to Voldemort's side, and Hagrid throws him across the hall in the last battle.",
       "source": "to be verified"
     },
     {
@@ -4547,7 +4547,7 @@
       "target_id": "nearly-headless-nick",
       "type": "friend",
       "strength": 2,
-      "note": "Two house ghosts: the Friar argues with Nick for forgiveness, even for Peeves.",
+      "note": "The Friar tries to persuade Nick to forgive everyone, even Peeves.",
       "source": "to be verified"
     },
     {
@@ -4898,7 +4898,7 @@
       "target_id": "fluffy",
       "type": "conflict",
       "strength": 1,
-      "note": "Fluffy bites Snape in the leg on Halloween.",
+      "note": "Fluffy bites Snape in the leg at Hallowe'en.",
       "source": "to be verified"
     },
     {
@@ -5339,7 +5339,7 @@
       "target_id": "hermione-granger",
       "type": "teacher",
       "strength": 1,
-      "note": "Hermione is charmed by Lockhart and even sends him a Valentine card.",
+      "note": "Hermione is charmed by Lockhart and even sends him a valentine.",
       "source": "to be verified"
     },
     {

@@ -131,7 +131,6 @@ def place_panel(place: dict) -> None:
     texts = "".join(
         f"<h3>{title}</h3><p>{escape(place[field])}</p>"
         for title, field in (("In the film", "in_film"), ("On site", "on_site"))
-        if place[field]
     )
     role = place["role"][0].upper() + place["role"][1:]
     with st.container(key="ma_panel"):

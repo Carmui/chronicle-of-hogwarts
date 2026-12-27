@@ -32,8 +32,8 @@ Zawartość:
 - Relacje między osobami z obwodu: linie 1,5 px w kolorze `line`, pod głównymi liniami.
 
 Kodowanie:
-- **Typ relacji = znaczek w połowie linii** (czytelny bez koloru): koło 26 px (tło `card`, obwódka `ink`) z ikoną 16 px: przyjaźń `heart`, rodzina `home`, nauczyciel `book`, konflikt `close`. Rodzina w konflikcie (`family_conflict`) ma na linii dwa znaczki obok siebie, `home` i `close`, i opis „rodzina i konflikt”. Wszystkie linie są ciągłe, w kolorze `ink` z przezroczystością 80%, o grubości 1 + `strength` × 0,5 px.
-- Legenda nad siecią: odcinek linii ze znaczkiem i podpisem „przyjaźń”, „rodzina”, „nauczyciel”, „konflikt”.
+- **Typ relacji = znaczek w połowie linii** (czytelny bez koloru): koło 26 px (tło `card`, obwódka `ink`) z ikoną 16 px: przyjaciel albo sojusznik `heart`, rodzina `home`, nauczyciel `book`, konflikt `close`. Rodzina w konflikcie (`family_conflict`) ma na linii dwa znaczki obok siebie, `home` i `close`, i opis „rodzina i konflikt”. Wszystkie linie są ciągłe, w kolorze `ink` z przezroczystością 80%, o grubości 1 + `strength` × 0,5 px.
+- Legenda nad siecią: odcinek linii ze znaczkiem i podpisem „przyjaciel albo sojusznik” („friend or ally”), „rodzina”, „nauczyciel”, „konflikt”, w jednym wierszu od 1280 px.
 - Gdy w środku jest nauczyciel, jego uczeń ma w opisie typ „uczeń” (znaczek bez zmian).
 - Kolor koła = dom (`c`), `neutral` dla osób spoza domów.
 
@@ -54,7 +54,7 @@ Zachowanie:
 - Imię i nazwisko (Gelasio 700, 24 px, `on_dark`), pod nim dom albo `affiliation`.
 - Wiersze etykieta/wartość z separatorami: Znany też jako, Urodziny, Śmierć, Pochodzenie, Zajęcie, Quidditch, Należy do, Patronus, Animag, Bogin, Wygląd, Różdżka, Rdzeń. Wiersze bez wartości są pominięte.
 - Na dole „Występuje w tomach”: 7 kwadratów 36 px z numerami 1–7. Obecne: tło jasne, tekst `ink`. Nieobecne: przygaszone do 30%. Każdy kwadrat ma `aria-label="Tom N: występuje|nie występuje"`.
-- Na samym dole podpis „Source: Harry Potter Wiki (Fandom)” (12,5 px) z odnośnikiem do strony tej osoby. Dotyczy danych na karcie, nie relacji. Rekord z innym źródłem nie ma podpisu.
+- Na samym dole podpis „Source: Harry Potter Wiki (Fandom)” (12,5 px) z odnośnikiem do strony tej osoby (pierwszy adres tej wiki z pola `source`). Dotyczy danych na karcie, nie relacji. Rekord z innym źródłem nie ma podpisu.
 
 ## Zachowanie strony
 
