@@ -42,7 +42,7 @@ data/geo/uk_ie.json          obrys lądu
 static/fonts/  static/icons/ fonty i ikony SVG
 tests/                       test_<obszar>.py
 tools/                       skrypty deweloperskie (zrzuty, budowa geo)
-raporty/                     raporty agentów; raporty/zrzuty/ jest poza gitem
+raporty/                     raporty agentów i zrzuty, poza gitem
 ```
 
 Każda specyfikacja ma sekcję **Pliki**. Agent zmienia tylko pliki ze swojej listy. Gdy potrzebuje zmiany w cudzym pliku, **nie edytuje go**, tylko opisuje w raporcie dokładną potrzebę (plik, funkcja, powód). Wyjątek: dopisanie własnego pliku testów w `tests/`.

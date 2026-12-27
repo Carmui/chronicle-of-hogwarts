@@ -12,7 +12,7 @@ Przeglądanie zaklęć jak w księdze: opis, ruch różdżki i to, jak często z
 
 ## Układ
 
-Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (`zaklecie-1920.png`, `eliksir-1920.png`, `zaklecie-1280.png`, `eliksir-1280.png`). Makieta rozstrzyga o wyglądzie i proporcjach. Jej treść (opisy, liczby, składniki, postacie, kształt ruchu różdżki) to wypełniacz: nie przepisuj jej do danych bez sprawdzenia.
+Układ zaakceptował właściciel na makiecie (lokalnie, poza gitem): `raporty/zrzuty/propozycja-04/` (`zaklecie-1920.png`, `eliksir-1920.png`, `zaklecie-1280.png`, `eliksir-1280.png`). Makieta rozstrzyga o wyglądzie i proporcjach. Jej treść (opisy, liczby, składniki, postacie, kształt ruchu różdżki) to wypełniacz: nie przepisuj jej do danych bez sprawdzenia.
 
 1. **Górny rząd:** H1 „Zaklęcia i eliksiry”, opis „Przewracaj strony księgi albo wybierz fiolkę z półki”. Po prawej filtry-pigułki kategorii, tworzone z danych w tej kolejności: „Wszystkie”, „Obronne” (`defensive`), „Ofensywne” (`offensive`: zaklęcia rzucane na przeciwnika, żeby go zranić, unieruchomić albo ośmieszyć), „Użytkowe” (`utility`), „Transmutacja” (`transfiguration`), „Niewybaczalne” (`unforgivable`). Kategoria bez zaklęć nie ma pigułki.
 2. **Od 1536 px szerokości, trzy kolumny równej wysokości:** „Spis zaklęć” (300 px), otwarta księga (reszta miejsca), szafka z eliksirami (340 px). Odstęp 32 px.

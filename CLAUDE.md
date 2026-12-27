@@ -5,7 +5,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Cały interfejs, 
 ## Zanim zaczniesz
 
 - **Przed każdą pracą nad kodem lub danymi przeczytaj `spec/zasady.md`.** Potem specyfikację swojego zadania (`spec/01`–`06`) i `spec/dane.md`, jeśli dotykasz danych.
-- Jedynym źródłem wymagań jest `spec/`. Folder `DOCS/` jest poza projektem: nie czytaj go, nie odwołuj się do niego i nie kopiuj z niego plików.
+- Jedynym źródłem wymagań jest `spec/`.
 
 ## Środowisko
 
@@ -18,7 +18,7 @@ Fanowski dashboard o świecie Harry'ego Pottera w Streamlicie. Cały interfejs, 
 ## Praca agentów
 
 - Zmieniasz tylko pliki z sekcji **Pliki** swojej specyfikacji. Potrzebę zmiany w innym pliku opisujesz w raporcie, nie edytujesz go.
-- Zadanie kończy raport `raporty/<agent>-<zadanie>-<runda>.md`, np. `raporty/km-page-builder-03-r0.md` (zawartość: `spec/zasady.md` §12).
+- Zadanie kończy raport `raporty/<agent>-<zadanie>-<runda>.md`, np. `raporty/km-page-builder-03-r0.md` (zawartość: `spec/zasady.md` §12). Folder `raporty/` jest poza gitem.
 - `km-data-curator` nie zmienia `data/`: zapisuje propozycje w `raporty/`. Do `data/*.json` wprowadza je orkiestrator i tylko te pozycje, które właściciel projektu zaakceptował.
 - Nie commitujesz i nie pushujesz. Robi to orkiestrator po akceptacji właściciela.
 

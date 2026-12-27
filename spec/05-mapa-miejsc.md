@@ -12,7 +12,7 @@ Oglądasz prawdziwe plany filmowe w Wielkiej Brytanii i Irlandii połączone tra
 
 ## Układ
 
-Układ zaakceptował właściciel na makiecie, wariant A: `raporty/zrzuty/propozycja-05/` (`A-slady-1920.png`, `A-slady-1280.png`, `A-poza-trasa-1920.png`). Prawą część zastąpił potem panel ze zdjęciem: `raporty/zrzuty/propozycja-05-opis/` (`opis-1920.png`, `opis-1280.png`). Makiety rozstrzygają o wyglądzie i proporcjach, ich teksty to wypełniacz.
+Układ zaakceptował właściciel na makiecie (lokalnie, poza gitem), wariant A: `raporty/zrzuty/propozycja-05/` (`A-slady-1920.png`, `A-slady-1280.png`, `A-poza-trasa-1920.png`). Prawą część zastąpił potem panel ze zdjęciem: `raporty/zrzuty/propozycja-05-opis/` (`opis-1920.png`, `opis-1280.png`). Makiety rozstrzygają o wyglądzie i proporcjach, ich teksty to wypełniacz.
 
 - **Lewa część, od nagłówka do dołu okna i do lewej krawędzi:** mapa w stylu pergaminu. Woda: gradient `#E3D3AC` → `#EFE3C6`, przy prawej krawędzi lekki cień wewnętrzny. Ląd `#FBF5E3`, linia brzegowa 1,2 px `#A58E5C`. Mapa wypełnia wysokość. Od 1536 px stoi mniej więcej pośrodku, poniżej jest dosunięta do prawej, żeby tytuł i filtr nie zasłaniały lądu.
   - Na mapie, w lewym górnym rogu, w tym samym miejscu co na innych stronach: H1 „Mapa miejsc” w jednym wierszu, opis „Plany filmowe i trasa, która je łączy”.

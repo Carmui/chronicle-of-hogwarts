@@ -2,7 +2,7 @@
 
 Wzór, z którego powstają pliki `.claude/agents/km-*.md`. Ten plik nie jest agentem: leży poza `.claude/agents/`, więc Claude Code go nie wczytuje. Części w `<...>` wypełnia definicja konkretnej roli. Część wspólna (wszystko poza `<...>`) musi być identyczna we wszystkich definicjach.
 
-Zasady procesu (spec, DOCS/, cudze pliki, zależności, commity) są w `CLAUDE.md`, który subagenci dostają automatycznie. Szablon ich nie powtarza.
+Zasady procesu (spec, cudze pliki, zależności, commity) są w `CLAUDE.md`, który subagenci dostają automatycznie. Szablon ich nie powtarza.
 
 Zestawy narzędzi:
 - budujący (km-foundation, km-page-builder): `tools: Read, Write, Edit, Glob, Grep, PowerShell`

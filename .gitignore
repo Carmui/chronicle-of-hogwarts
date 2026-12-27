@@ -1,15 +1,11 @@
-﻿# Materiały lokalne, poza projektem
-DOCS/
-ciekawostki.md
-
 # Środowisko i artefakty Pythona
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Wyniki narzędzi
-raporty/zrzuty/
+# Raporty agentów i zrzuty
+raporty/
 
 # Sekrety i ustawienia lokalne
 .env

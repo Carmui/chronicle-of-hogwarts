@@ -97,7 +97,7 @@ Fonts: Gelasio and Inter, both under the [SIL Open Font License 1.1](static/font
 | `km/` | theme, data loading and validation, and the custom components |
 | `data/` | all the data as JSON |
 | `tests/` | data, logic and browser tests |
-| `spec/`, `raporty/` | specifications and review reports, in Polish |
+| `spec/` | specifications, in Polish |
 | `.claude/`, `CLAUDE.md` | instructions for the Claude Code agents that helped to build and check the app |
 
 ## Licence
