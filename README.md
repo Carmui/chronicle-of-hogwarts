@@ -2,6 +2,8 @@
 
 An interactive fan dashboard about the world of Harry Potter, built in Streamlit. Data sits in things you would find in a wizard's library: chapters are books on a shelf, house points are vials, relationships are a web of people and film locations are a parchment map.
 
+**[Open the app](https://chronicle-of-hogwart.streamlit.app)**
+
 ![Home page: a bookshelf with seven volumes, drawers, house points, an envelope with the quiz and a small map](screenshots/home.png)
 
 ## What you can do
@@ -41,7 +43,7 @@ macOS and Linux:
 .venv/bin/python -m streamlit run app.py
 ```
 
-The app opens at http://localhost:8501. All its data, fonts and images are in this repository, so it loads nothing from other sites while it runs.
+The app opens at http://localhost:8501. All its data, fonts and images are in this repository, so a local copy loads nothing from other sites while it runs.
 
 ### Tests
 
