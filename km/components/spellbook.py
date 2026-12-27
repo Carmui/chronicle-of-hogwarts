@@ -12,11 +12,18 @@ from km.ui import COMPONENT_CSS, sample_text, volume_squares
 
 KINDS = {
     "defensive": "Defensive spell",
+    "offensive": "Offensive spell",
     "utility": "Utility spell",
     "transfiguration": "Transfiguration",
     "unforgivable": "Unforgivable Curse",
 }
 NO_DATA = "No data"
+# Podpis z odnośnikiem stoi pod wykresem, gdy liczby pochodzą ze źródła, a nie są przykładowe.
+SOURCE_URL = "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+SOURCE_HTML = (
+    f'<p class="km-sample">Counts: Skyler Johnson, <a href="{SOURCE_URL}" target="_blank" rel="noopener">'
+    "“The Spells of Harry Potter”</a>, Tableau Public (2016), with our corrections</p>"
+)
 STAR = "M0 -8Q1.2 -1.2 8 0Q1.2 1.2 0 8Q-1.2 1.2 -8 0Q-1.2 -1.2 0 -8Z"
 
 
@@ -37,7 +44,14 @@ def chart_html(uses: Sequence[int], note: str) -> str:
         )
     text = ", ".join(f"book {number}: {value}" for number, value in enumerate(uses, start=1))
     sample = f'<p class="km-sample">{escape(note)}</p>' if note else ""
-    return f'<div class="chart" role="img" aria-label="Number of uses, {text}">{"".join(columns)}</div>{sample}'
+    return f'<div class="chart" role="img" aria-label="Number of mentions, {text}">{"".join(columns)}</div>{sample}'
+
+
+def _mentions_html(uses: Sequence[int], meta: Mapping) -> str:
+    """Wykres z podpisem. Pusta lista to brak danych, a nie same zera."""
+    if not uses:
+        return _paragraph(None)
+    return chart_html(uses, sample_text(meta)) + ("" if meta.get("is_sample") else SOURCE_HTML)
 
 
 def _wand_html(path: str | None) -> str:
@@ -77,8 +91,8 @@ def spell_html(spell: Mapping, meta: Mapping, people: Mapping[str, Mapping], fou
     return (
         f'<div class="page left"><p class="kind">{KINDS.get(spell["category"], "Spell")}</p><h2>{escape(spell["name"])}</h2>'
         f'{_paragraph(spell["description"])}<h3>Wand movement</h3>{_wand_html(spell["wand_path"])}{left_turn}</div>'
-        f'<div class="page right"><h3>Uses in each book</h3>'
-        f'{chart_html(spell["uses_by_volume"] or [0] * 7, sample_text(meta))}'
+        f'<div class="page right"><h3>Mentions in each book</h3>'
+        f'{_mentions_html(spell["uses_by_volume"], meta)}'
         f'<h3>Who casts it</h3>{f"<div class=people>{cast_by}</div>" if cast_by else _paragraph(None)}{right_turn}</div>'
     )
 
@@ -119,6 +133,7 @@ p { font-size: 16px; line-height: 1.5; }
 h2 { margin: 2px 0 4px; font: 700 34px/1.2 Gelasio, serif; color: var(--km-d); }
 h3 { font: 700 20px/1.3 Gelasio, serif; color: var(--km-d); }
 p + h3, ul + h3, .km-sample + h3 { margin-top: 10px; }
+.km-sample a { color: var(--km-t); }
 
 .wand { flex: 1 1 0; min-height: 0; margin: 6px 0 2px; display: flex; align-items: center; justify-content: center; container-type: size; }
 .field { position: relative; width: min(100cqw, 100cqh * 380 / 150); aspect-ratio: 380 / 150; }

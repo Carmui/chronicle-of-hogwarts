@@ -76,16 +76,16 @@ Wymagany rekord `hermione-granger` (patrz `03`).
 
 Para osób występuje najwyżej raz, niezależnie od kierunku. `source_id != target_id`.
 
-### `spells.json` (właściciel: 04), minimum 20 rekordów, `is_sample: true`
+### `spells.json` (właściciel: 04), minimum 20 rekordów
 | Pole | Typ | Uwagi |
 |---|---|---|
 | `id` | slug | |
 | `name` | str | |
-| `category` | `defensive` \| `utility` \| `transfiguration` \| `unforgivable` | etykiety PL w `04` |
+| `category` | `defensive` \| `offensive` \| `utility` \| `transfiguration` \| `unforgivable` | etykiety PL w `04` |
 | `effect_short` | str | ≤ 32 znaki, do spisu |
 | `description` | str | 1–2 zdania, ≤ 220 znaków |
 | `wand_path` | str | atrybut `d` ścieżki SVG w polu 380×150; ilustracyjny |
-| `uses_by_volume` | list[int] | dokładnie 7 liczb ≥ 0 |
+| `uses_by_volume` | list[int] | dokładnie 7 liczb ≥ 0: ile razy nazwa pada w tomie; `[]`, gdy brak źródła |
 | `cast_by` | list[id postaci] | może być pusta |
 
 ### `potions.json` (właściciel: 04), minimum 6 rekordów

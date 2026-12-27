@@ -11,6 +11,7 @@ from km.ui import Pill, empty_state, filter_pills, page_header, sort_key_pl, vol
 POTION = "potion:"  # przedrostek eliksiru w `spell_id`
 CATEGORIES = {
     "defensive": "Defensive",
+    "offensive": "Offensive",
     "utility": "Utility",
     "transfiguration": "Transfiguration",
     "unforgivable": "Unforgivable",
@@ -29,7 +30,10 @@ CSS = """
 
 @media (min-width: 1280px) and (max-width: 1535.98px) {
   /* Książka stoi między tytułem a pigułkami. */
-  .st-key-sp_top .st-key-sp_volume { position: absolute; top: -2px; left: 420px; }
+  .st-key-sp_top .st-key-sp_volume { position: absolute; top: -2px; left: 412px; }
+  /* Węższe pigułki, żeby cały rząd zmieścił się obok książki. */
+  .st-key-sp_filters button { padding-inline: 10px; }
+  .st-key-sp_filters > * > * { gap: 5px; }
 }
 @media (min-width: 1280px) {
   .st-key-sp_layout {

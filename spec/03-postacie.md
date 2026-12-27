@@ -54,6 +54,7 @@ Zachowanie:
 - Imię i nazwisko (Gelasio 700, 24 px, `on_dark`), pod nim dom albo `affiliation`.
 - Wiersze etykieta/wartość z separatorami: Znany też jako, Urodziny, Śmierć, Pochodzenie, Zajęcie, Quidditch, Należy do, Patronus, Animag, Bogin, Wygląd, Różdżka, Rdzeń. Wiersze bez wartości są pominięte.
 - Na dole „Występuje w tomach”: 7 kwadratów 36 px z numerami 1–7. Obecne: tło jasne, tekst `ink`. Nieobecne: przygaszone do 30%. Każdy kwadrat ma `aria-label="Tom N: występuje|nie występuje"`.
+- Na samym dole podpis „Source: Harry Potter Wiki (Fandom)” (12,5 px) z odnośnikiem do strony tej osoby. Dotyczy danych na karcie, nie relacji. Rekord z innym źródłem nie ma podpisu.
 
 ## Zachowanie strony
 

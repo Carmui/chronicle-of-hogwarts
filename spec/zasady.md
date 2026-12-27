@@ -123,7 +123,7 @@ Klucze w `st.session_state`. Domyślne wartości ustawia `app.py` przy każdym u
 
 - Wszystko, co widać na ekranie, pochodzi z `data/*.json`. Liczby w tekstach liczymy z danych, nie wpisujemy ich na sztywno.
 - Schematy, minimalne liczności i reguły walidacji są w `dane.md`.
-- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło, dokładnie `"to be verified"` albo, dla treści wymyślonych w projekcie, `"own work"` (`dane.md`). Liczby ilustracyjne (punkty domów, użycia zaklęć) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Sample data”.
+- **Nie wymyślamy faktów.** Rekord ma pole `source`: konkretne źródło, dokładnie `"to be verified"` albo, dla treści wymyślonych w projekcie, `"own work"` (`dane.md`). Liczby ilustracyjne (np. punkty domów) mają w zbiorze `is_sample: true`, a interfejs pokazuje pod wykresem „Sample data”.
 - Opisy piszemy własnymi słowami.
 
 ## 9. Prawa autorskie

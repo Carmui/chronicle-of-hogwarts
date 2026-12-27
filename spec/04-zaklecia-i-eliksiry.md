@@ -14,7 +14,7 @@ Przeglądanie zaklęć jak w księdze: opis, ruch różdżki i to, jak często z
 
 Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (`zaklecie-1920.png`, `eliksir-1920.png`, `zaklecie-1280.png`, `eliksir-1280.png`). Makieta rozstrzyga o wyglądzie i proporcjach. Jej treść (opisy, liczby, składniki, postacie, kształt ruchu różdżki) to wypełniacz: nie przepisuj jej do danych bez sprawdzenia.
 
-1. **Górny rząd:** H1 „Zaklęcia i eliksiry”, opis „Przewracaj strony księgi albo wybierz fiolkę z półki”. Po prawej filtry-pigułki kategorii, tworzone z danych w tej kolejności: „Wszystkie”, „Obronne” (`defensive`), „Użytkowe” (`utility`), „Transmutacja” (`transfiguration`), „Niewybaczalne” (`unforgivable`). Kategoria bez zaklęć nie ma pigułki.
+1. **Górny rząd:** H1 „Zaklęcia i eliksiry”, opis „Przewracaj strony księgi albo wybierz fiolkę z półki”. Po prawej filtry-pigułki kategorii, tworzone z danych w tej kolejności: „Wszystkie”, „Obronne” (`defensive`), „Ofensywne” (`offensive`: zaklęcia rzucane na przeciwnika, żeby go zranić, unieruchomić albo ośmieszyć), „Użytkowe” (`utility`), „Transmutacja” (`transfiguration`), „Niewybaczalne” (`unforgivable`). Kategoria bez zaklęć nie ma pigułki.
 2. **Od 1536 px szerokości, trzy kolumny równej wysokości:** „Spis zaklęć” (300 px), otwarta księga (reszta miejsca), szafka z eliksirami (340 px). Odstęp 32 px.
 3. **Od 1280 do 1535 px:** spis (270 px) po lewej na całą wysokość, obok niego księga, a pod księgą półka z eliksirami w jednym rzędzie (148 px). Odstęp 24 px.
 4. Od 1280×880 px strona mieści się w oknie bez przewijania (`zasady.md` §6), także z filtrem tomu, najdłuższym opisem i eliksirem o najdłuższej liście składników. Przewija się tylko spis. Księga i spis rosną z wysokością okna.
@@ -35,9 +35,9 @@ Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (
 - H3 „Ruch różdżki” (Gelasio 700, 20 px, kolor `d`) i rysunek: `wand_path` jako kropkowana linia (kropki 4 px co 10 px, kolor `t`), punkt startowy jako koło 10 px z podpisem „start”, koniec jako czteroramienna gwiazdka w kolorze `t`. Podpis 12,5 px `ink2`: „Rysunek poglądowy”.
 
 **Prawa strona, zaklęcie:**
-- H3 „Użycia w kolejnych tomach”.
+- H3 „Wzmianki w kolejnych tomach” („Mentions in each book”): ile razy nazwa zaklęcia pada w tekście książki.
 - Wykres „łodyg”: oś pozioma od zera, 7 pozycji 1–7. Dla wartości > 0: pionowa łodyga 2 px w kolorze `t` i czteroramienna gwiazdka 16 px na szczycie, wartość nad gwiazdką (600, 15 px). Dla 0: mała szara kropka na osi i wartość „0”. Wysokość proporcjonalna do maksimum w danym zaklęciu; gdy wszystkie wartości to 0, oś stoi pusta z kropkami.
-- Pod wykresem „Dane przykładowe” przy `is_sample: true`.
+- Pod wykresem podpis źródła z odnośnikiem do Tableau, a przy `is_sample: true` „Dane przykładowe”. Zaklęcie bez liczb (`uses_by_volume: []`) ma „Brak danych” zamiast wykresu.
 - H3 „Kto je rzuca”: pigułki z `short_name` postaci. Kliknięcie ustawia `character_id` i otwiera Postacie. Pusta lista: „Brak danych”.
 
 **Eliksir w księdze:**
@@ -70,7 +70,7 @@ Układ zaakceptował właściciel na makiecie: `raporty/zrzuty/propozycja-04/` (
 
 ## Dane
 
-Uzupełnij `spells.json` do co najmniej 20 zaklęć, w tym: Accio (przywołuje przedmioty), Alohomora (otwiera zamki), Expecto Patronum (wyczarowuje patronusa), Expelliarmus (rozbraja przeciwnika), Lumos (zapala światło), Obliviate (wymazuje wspomnienia), Protego (tworzy tarczę), Wingardium Leviosa (unosi przedmioty). Liczby użyć są ilustracyjne (`is_sample: true` w `meta`), ale to, czy zaklęcie w danym tomie w ogóle występuje (zero albo nie), jest faktem i steruje filtrem tomu, więc obowiązuje je reguła „nie wymyślamy”. Uzupełnij też wszystkie pola `potions.json`, w tym `volumes`.
+Uzupełnij `spells.json` do co najmniej 20 zaklęć, w tym: Accio (przywołuje przedmioty), Alohomora (otwiera zamki), Expecto Patronum (wyczarowuje patronusa), Expelliarmus (rozbraja przeciwnika), Lumos (zapala światło), Obliviate (wymazuje wspomnienia), Protego (tworzy tarczę), Wingardium Leviosa (unosi przedmioty). Liczby pochodzą ze zbioru „The Spells of Harry Potter” (Skyler Johnson, Tableau Public, 2016) z naszymi poprawkami (`raporty/zaklecia-tableau-lista.md`) i liczą wystąpienia nazwy w tekście, razem ze wzmiankami. Zero znaczy, że nazwa w tomie nie pada; steruje to filtrem tomu. `cast_by` zawiera tylko osoby, które potwierdza źródło; gdy rzucający jest nieznany, lista zostaje pusta. Uzupełnij też wszystkie pola `potions.json`, w tym `volumes`.
 
 Właściciel zatwierdza dane przed commitem. Raport ma sekcję „Dane do akceptacji”: ponumerowana tabela zaklęć (nazwa, kategoria, skrót, opis, użycia w tomach, kto rzuca) i eliksirów (nazwa, działanie, wygląd, składniki, tomy), z zaznaczeniem pozycji, których agent nie jest pewien.
 

@@ -4,6 +4,7 @@ import json
 import math
 import random
 import time
+from html import escape
 from pathlib import Path
 
 import pytest
@@ -256,6 +257,12 @@ def test_layout_is_deterministic_and_starts_at_the_top():
 
 
 # --- Karta --------------------------------------------------------------------
+
+
+def test_card_links_to_the_source_of_the_person():
+    for person in PEOPLE:
+        assert f'href="{escape(person["source"])}"' in card_html(person), person["id"]
+    assert "ch-source" not in card_html({**person, "source": "to be verified"})
 
 
 def test_card_skips_empty_rows_and_escapes_text():

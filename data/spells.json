@@ -1,8 +1,8 @@
 {
   "meta": {
     "dataset": "spells",
-    "is_sample": true,
-    "updated": "2026-12-26"
+    "is_sample": false,
+    "updated": "2026-12-27"
   },
   "items": [
     {
@@ -16,10 +16,10 @@
         0,
         0,
         0,
-        9,
-        5,
+        8,
+        10,
         3,
-        7
+        13
       ],
       "cast_by": [
         "harry-potter",
@@ -28,9 +28,13 @@
         "fred-weasley",
         "george-weasley",
         "bartemius-crouch-jr",
-        "bellatrix-lestrange"
+        "bellatrix-lestrange",
+        "ron-weasley",
+        "sirius-black",
+        "filius-flitwick",
+        "antonin-dolohov"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     },
     {
       "id": "aguamenti",
@@ -45,14 +49,15 @@
         0,
         0,
         0,
-        4,
-        1
+        8,
+        2
       ],
       "cast_by": [
         "harry-potter",
-        "rubeus-hagrid"
+        "rubeus-hagrid",
+        "hermione-granger"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     },
     {
       "id": "alohomora",
@@ -62,18 +67,61 @@
       "description": "Ordinary doors and windows give way at a single tap. Locks protected by magic stay shut.",
       "wand_path": "M190 20C120 20 120 100 190 100C260 100 260 20 190 20L190 130",
       "uses_by_volume": [
-        3,
+        2,
         0,
         1,
         0,
-        2,
+        4,
+        1,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "anapneo",
+      "name": "Anapneo",
+      "category": "utility",
+      "effect_short": "clears a blocked airway",
+      "description": "One word and a choking person can breathe again. Slughorn uses it, quite unruffled, on a guest who swallowed his food too fast.",
+      "wand_path": "M60 110C120 110 150 90 190 60C230 30 270 30 320 30",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "cast_by": [
+        "horace-slughorn"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "aparecium",
+      "name": "Aparecium",
+      "category": "utility",
+      "effect_short": "reveals invisible ink",
+      "description": "Three taps on the page should bring hidden writing to the surface. Tom Riddle's diary did not react to it at all.",
+      "wand_path": "M70 40L110 100L150 40L190 100L230 40C260 40 300 60 320 100",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        0,
         0,
         0
       ],
       "cast_by": [
         "hermione-granger"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "avada-kedavra",
@@ -86,10 +134,10 @@
         0,
         0,
         0,
-        6,
+        8,
         3,
-        2,
-        8
+        3,
+        7
       ],
       "cast_by": [
         "lord-voldemort",
@@ -100,7 +148,7 @@
         "thorfinn-rowle",
         "vincent-crabbe"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     },
     {
       "id": "avis",
@@ -115,14 +163,117 @@
         0,
         1,
         0,
-        1,
+        0,
         0
       ],
       "cast_by": [
         "garrick-ollivander",
         "hermione-granger"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "cave-inimicum",
+      "name": "Cave Inimicum",
+      "category": "defensive",
+      "effect_short": "guards a place against enemies",
+      "description": "One of the charms cast around a camp in hiding. The caster walks in a circle and finishes with a flourish at the sky.",
+      "wand_path": "M190 120C90 120 60 80 90 50C130 15 250 15 290 50C315 80 290 105 250 105L300 20",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "colloportus",
+      "name": "Colloportus",
+      "category": "utility",
+      "effect_short": "seals a door by magic",
+      "description": "The door shuts with an odd squelch and holds even when several people throw themselves against it.",
+      "wand_path": "M100 30L100 115L280 115L280 30L190 75",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "confringo",
+      "name": "Confringo",
+      "category": "offensive",
+      "effect_short": "makes the target explode",
+      "description": "Whatever it hits goes up in flames and pieces. It can bounce around a small room, so it is dangerous for the caster too.",
+      "wand_path": "M60 75L170 75L140 30L215 65L250 20L245 75L320 110",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "confundus",
+      "name": "Confundus",
+      "category": "utility",
+      "effect_short": "muddles the mind",
+      "description": "A confused target believes things that are not so. A very strong one was suspected of having fooled the Goblet of Fire.",
+      "wand_path": "M300 75C300 30 220 20 170 45C110 75 160 125 210 105C250 85 220 55 190 70",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "conjunctivitis",
+      "name": "Conjunctivitis",
+      "category": "offensive",
+      "effect_short": "damages the eyes",
+      "description": "Sirius's idea for dealing with a dragon, since the eyes are its weakest point.",
+      "wand_path": "M60 75C110 20 270 20 320 75C270 130 160 130 110 95",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "crucio",
@@ -136,9 +287,9 @@
         0,
         0,
         5,
-        3,
-        3,
-        6
+        4,
+        2,
+        4
       ],
       "cast_by": [
         "lord-voldemort",
@@ -149,9 +300,136 @@
         "amycus-carrow",
         "rodolphus-lestrange",
         "rabastan-lestrange",
-        "vincent-crabbe"
+        "vincent-crabbe",
+        "viktor-krum"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "defodio",
+      "name": "Defodio",
+      "category": "utility",
+      "effect_short": "digs through earth and rock",
+      "description": "Carves passages and widens tunnels. It helped a dragon to break out from under Gringotts.",
+      "wand_path": "M80 25L130 90L170 50L210 120L250 75L300 130",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "deletrius",
+      "name": "Deletrius",
+      "category": "utility",
+      "effect_short": "wipes away a spell's ghost",
+      "description": "Clears the smoky echo that a wand gives up when someone checks which spell it cast last.",
+      "wand_path": "M310 40L80 40C60 60 60 80 80 90L280 90",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "amos-diggory"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "densaugeo",
+      "name": "Densaugeo",
+      "category": "offensive",
+      "effect_short": "makes teeth grow",
+      "description": "The front teeth lengthen and do not stop by themselves. Malfoy aimed it at Harry, but the spells collided in mid-air.",
+      "wand_path": "M120 25L120 110L160 110L160 45L220 45L220 125",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "draco-malfoy"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "deprimo",
+      "name": "Deprimo",
+      "category": "utility",
+      "effect_short": "blasts a hole in the ground",
+      "description": "The floor gives way beneath everyone who stands on it. A drastic way out of a house, but a quick one.",
+      "wand_path": "M190 20L190 85L130 85L190 135L250 85",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "diffindo",
+      "name": "Diffindo",
+      "category": "utility",
+      "effect_short": "cuts and splits",
+      "description": "It slits a bag, severs ropes and cracks ice. Precision matters: a shaking hand can leave a deep cut.",
+      "wand_path": "M310 25L70 120",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        3
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "dissendium",
+      "name": "Dissendium",
+      "category": "utility",
+      "effect_short": "opens the one-eyed witch",
+      "description": "The password to a statue at Hogwarts. Tap the witch's hump, say the word and a secret passage opens.",
+      "wand_path": "M250 30C200 10 140 40 150 80C160 120 230 125 245 90L330 90",
+      "uses_by_volume": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "duro",
@@ -172,7 +450,93 @@
       "cast_by": [
         "hermione-granger"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "eat-slugs",
+      "name": "Eat Slugs",
+      "category": "offensive",
+      "effect_short": "makes the victim belch slugs",
+      "description": "Ron meant it for Malfoy. His wand was broken, the spell backfired and he spent the afternoon over a bucket.",
+      "wand_path": "M50 100C70 60 100 60 115 95C130 125 160 125 175 95C190 65 220 65 235 95C250 120 290 120 320 85",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "ron-weasley"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "engorgio",
+      "name": "Engorgio",
+      "category": "transfiguration",
+      "effect_short": "enlarges",
+      "description": "In a lesson it blew a spider up to more than the size of a tarantula. Cast with a borrowed wand, it hardly made one shiver.",
+      "wand_path": "M50 125L170 90C160 60 215 50 225 80C235 120 150 130 135 85C125 30 230 5 285 45C320 75 310 110 290 130",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "bartemius-crouch-jr",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "episkey",
+      "name": "Episkey",
+      "category": "utility",
+      "effect_short": "heals minor injuries",
+      "description": "First a wave of heat, then cold, and a broken nose is back in place. Good for split lips as well.",
+      "wand_path": "M110 75L270 75C290 75 290 40 260 40C210 40 190 60 190 120",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "cast_by": [
+        "nymphadora-tonks",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "erecto",
+      "name": "Erecto",
+      "category": "utility",
+      "effect_short": "puts up a tent",
+      "description": "Canvas, poles and ropes rise in one smooth movement, with no need to read the instructions.",
+      "wand_path": "M70 120L190 25L310 120L120 120",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "expecto-patronum",
@@ -184,11 +548,11 @@
       "uses_by_volume": [
         0,
         0,
-        9,
-        2,
-        5,
+        25,
         1,
-        7
+        4,
+        0,
+        6
       ],
       "cast_by": [
         "harry-potter",
@@ -206,7 +570,7 @@
         "dolores-umbridge",
         "aberforth-dumbledore"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     },
     {
       "id": "expelliarmus",
@@ -217,12 +581,12 @@
       "wand_path": "M60 105C110 10 180 10 190 70C200 125 270 120 325 35",
       "uses_by_volume": [
         0,
+        3,
         4,
-        3,
-        3,
+        2,
         6,
         2,
-        7
+        8
       ],
       "cast_by": [
         "harry-potter",
@@ -232,9 +596,29 @@
         "hermione-granger",
         "ron-weasley",
         "sirius-black",
-        "neville-longbottom"
+        "neville-longbottom",
+        "james-potter"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "expulso",
+      "name": "Expulso",
+      "category": "offensive",
+      "effect_short": "makes things explode",
+      "description": "A Death Eater used it in a café on Tottenham Court Road. It blew up the table that Harry was standing behind.",
+      "wand_path": "M60 75L160 75L120 25L190 60L255 20L225 75L310 120L190 95L110 130",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "ferula",
@@ -255,7 +639,26 @@
       "cast_by": [
         "remus-lupin"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "fidelius",
+      "name": "Fidelius",
+      "category": "defensive",
+      "effect_short": "hides a secret in a person",
+      "description": "One chosen Secret-Keeper holds the information. Until they give it away, nobody else can find the protected place.",
+      "wand_path": "M190 130C80 80 100 20 150 25C180 28 190 50 190 60C190 50 205 28 235 25C285 20 300 80 240 95",
+      "uses_by_volume": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        7
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "finite-incantatem",
@@ -264,21 +667,137 @@
       "effect_short": "stops other spells",
       "description": "Ends what someone else began: it calms dancing legs and clears up after a duel gone wrong. It cannot lift powerful curses.",
       "wand_path": "M60 75L300 75C335 75 335 30 300 30C265 30 265 120 300 120",
-      "uses_by_volume": [
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        2
-      ],
+      "uses_by_volume": [],
       "cast_by": [
         "severus-snape",
         "remus-lupin",
         "harry-potter"
       ],
       "source": "to be verified"
+    },
+    {
+      "id": "flagrate",
+      "name": "Flagrate",
+      "category": "utility",
+      "effect_short": "draws fiery marks",
+      "description": "The wand leaves glowing lines in the air or on a door. Hermione marked the rooms that had already been checked.",
+      "wand_path": "M120 25L260 125L190 75L260 25L120 125",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "furnunculus",
+      "name": "Furnunculus",
+      "category": "offensive",
+      "effect_short": "covers the skin in boils",
+      "description": "Harry threw it at Malfoy in a corridor, but it was Goyle's face that paid for it.",
+      "wand_path": "M60 90C60 60 95 60 95 90C95 60 135 50 135 85C135 45 185 40 185 80C185 35 245 30 245 75C245 40 310 40 320 70",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "geminio",
+      "name": "Geminio",
+      "category": "transfiguration",
+      "effect_short": "makes a copy",
+      "description": "The twin looks the same as the original. Hermione left a false locket behind so that nobody would notice the theft.",
+      "wand_path": "M110 30C60 30 60 110 110 110C170 110 210 30 270 30C320 30 320 110 270 110",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "glisseo",
+      "name": "Glisseo",
+      "category": "transfiguration",
+      "effect_short": "turns stairs into a slide",
+      "description": "The steps flatten under your feet and you are at the bottom in a moment, ahead of anyone chasing you.",
+      "wand_path": "M60 25L110 25L110 55L160 55C210 60 250 120 330 120",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "homenum-revelio",
+      "name": "Homenum Revelio",
+      "category": "utility",
+      "effect_short": "detects people nearby",
+      "description": "It tells whether someone is hiding in a house. Both sides in the war check rooms with it.",
+      "wand_path": "M190 75C230 75 230 35 190 35C140 35 120 75 140 105C170 140 260 130 285 90",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "homorphus",
+      "name": "Homorphus",
+      "category": "transfiguration",
+      "effect_short": "gives back a human form",
+      "description": "Lockhart claimed to have cured a werewolf with it. As with all his feats, there is only his word for it.",
+      "wand_path": "M80 120C80 60 130 50 150 80C170 110 210 110 220 70C230 30 270 25 300 25",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "impedimenta",
@@ -291,16 +810,17 @@
         0,
         0,
         0,
-        3,
         4,
-        2,
-        2
+        5,
+        3,
+        1
       ],
       "cast_by": [
         "harry-potter",
-        "james-potter"
+        "james-potter",
+        "sirius-black"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     },
     {
       "id": "imperio",
@@ -313,10 +833,10 @@
         0,
         0,
         0,
-        5,
-        1,
-        2,
-        6
+        3,
+        0,
+        0,
+        5
       ],
       "cast_by": [
         "lord-voldemort",
@@ -325,9 +845,180 @@
         "lucius-malfoy",
         "bartemius-crouch-jr",
         "bartemius-crouch-sr",
-        "corban-yaxley"
+        "corban-yaxley",
+        "minerva-mcgonagall"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "impervius",
+      "name": "Impervius",
+      "category": "utility",
+      "effect_short": "repels water",
+      "description": "Rain runs off spectacles and robes, a blessing in Quidditch weather. It is also used as a shield against heat.",
+      "wand_path": "M80 60C130 15 250 15 300 60L270 60L270 110C270 135 235 135 235 110",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        2
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "harry-potter",
+        "angelina-johnson"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "incarcerous",
+      "name": "Incarcerous",
+      "category": "offensive",
+      "effect_short": "ties someone up with ropes",
+      "description": "Thick ropes appear out of nowhere and wrap around the target. Even a centaur cannot shake them off.",
+      "wand_path": "M80 40C330 20 330 60 190 65C60 70 60 95 190 95C320 95 320 125 150 125",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "cast_by": [
+        "dolores-umbridge",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "incendio",
+      "name": "Incendio",
+      "category": "utility",
+      "effect_short": "starts a fire",
+      "description": "Flames leap up where the wand points. Mr Weasley lit the Dursleys' fireplace with it before a journey by Floo powder.",
+      "wand_path": "M130 125C90 80 150 70 145 25C190 50 190 80 200 95C210 80 215 65 215 55C260 90 250 115 225 130",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "cast_by": [
+        "arthur-weasley"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "langlock",
+      "name": "Langlock",
+      "category": "offensive",
+      "effect_short": "sticks the tongue in place",
+      "description": "The tongue glues itself to the roof of the mouth. It works on poltergeists too, as Peeves found out.",
+      "wand_path": "M100 110C100 30 280 30 280 110C250 60 215 50 190 50L190 115",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "legilimens",
+      "name": "Legilimens",
+      "category": "utility",
+      "effect_short": "reads another's mind",
+      "description": "Memories flash past the victim as if on a reel. Snape cast it on Harry in lessons that were meant to teach him to resist.",
+      "wand_path": "M70 75C110 25 200 25 230 75C250 110 190 125 175 90C165 60 210 50 240 60L325 90",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "cast_by": [
+        "severus-snape"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "levicorpus",
+      "name": "Levicorpus",
+      "category": "offensive",
+      "effect_short": "hangs a person by the ankle",
+      "description": "An invisible hook jerks the victim upside down. One of the Half-Blood Prince's own inventions, once a craze at Hogwarts.",
+      "wand_path": "M120 120C160 120 190 110 190 70L190 20C220 20 235 45 215 55",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "liberacorpus",
+      "name": "Liberacorpus",
+      "category": "utility",
+      "effect_short": "undoes Levicorpus",
+      "description": "Whoever is dangling by the ankle comes down at once, usually in a heap.",
+      "wand_path": "M190 20L190 80C190 115 230 130 270 120C300 110 300 85 280 80",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "locomotor-mortis",
+      "name": "Locomotor Mortis",
+      "category": "offensive",
+      "effect_short": "locks the legs together",
+      "description": "The victim can only hop. Hermione and Ron practised it in case Snape tried to harm Harry during a match.",
+      "wand_path": "M150 25L150 120L230 120L230 25L110 70L280 70",
+      "uses_by_volume": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "lumos",
@@ -340,16 +1031,97 @@
         0,
         2,
         4,
+        4,
         3,
         3,
-        2,
-        5
+        6
       ],
       "cast_by": [
         "harry-potter",
+        "hermione-granger",
+        "ron-weasley",
+        "albus-dumbledore",
+        "cedric-diggory"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "meteolojinx-recanto",
+      "name": "Meteolojinx Recanto",
+      "category": "utility",
+      "effect_short": "stops conjured weather",
+      "description": "Mr Weasley's advice for an office at the Ministry in which it would not stop raining.",
+      "wand_path": "M80 50C80 20 130 15 145 40C165 10 225 15 230 45C275 40 285 85 245 90L110 90L90 130",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "mobiliarbus",
+      "name": "Mobiliarbus",
+      "category": "utility",
+      "effect_short": "moves a tree",
+      "description": "Hermione slid a Christmas tree in front of a pub table with it, to hide Harry from the teachers.",
+      "wand_path": "M80 115L130 25L180 115L130 115C180 135 260 130 320 70",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
         "hermione-granger"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "mobilicorpus",
+      "name": "Mobilicorpus",
+      "category": "utility",
+      "effect_short": "moves an unconscious body",
+      "description": "The body hangs upright as if on invisible strings, with its head lolling. That is how Snape left the Shrieking Shack.",
+      "wand_path": "M90 25L90 80L90 25L190 25L190 100L290 25L290 110",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "morsmordre",
+      "name": "Morsmordre",
+      "category": "utility",
+      "effect_short": "conjures the Dark Mark",
+      "description": "A huge green skull with a snake for a tongue rises into the sky. Voldemort's followers leave it as their signature.",
+      "wand_path": "M150 100C90 80 110 20 190 20C270 20 290 80 230 100C190 105 160 120 190 125C230 130 260 115 300 135",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "muffliato",
@@ -364,15 +1136,36 @@
         0,
         0,
         0,
-        4,
-        4
+        6,
+        6
       ],
       "cast_by": [
         "harry-potter",
         "hermione-granger",
         "severus-snape"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "nox",
+      "name": "Nox",
+      "category": "utility",
+      "effect_short": "puts out the wand's light",
+      "description": "Undoes Lumos when it is better not to be seen.",
+      "wand_path": "M80 30C130 30 190 50 190 120C190 50 250 30 300 30",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "obliviate",
@@ -383,12 +1176,12 @@
       "wand_path": "M320 40C260 10 220 60 250 85C280 110 310 70 270 50C200 20 130 50 60 100",
       "uses_by_volume": [
         0,
-        2,
-        1,
-        1,
         1,
         0,
-        3
+        1,
+        0,
+        0,
+        2
       ],
       "cast_by": [
         "gilderoy-lockhart",
@@ -396,11 +1189,53 @@
         "kingsley-shacklebolt",
         "bartemius-crouch-sr"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "obscuro",
+      "name": "Obscuro",
+      "category": "utility",
+      "effect_short": "puts on a blindfold",
+      "description": "A black band covers the eyes. It works even on a portrait: Phineas Nigellus was not to see where he was.",
+      "wand_path": "M60 60C140 30 240 30 320 60L320 95C240 65 140 65 75 95",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "oppugno",
+      "name": "Oppugno",
+      "category": "offensive",
+      "effect_short": "sets creatures on someone",
+      "description": "What was fluttering about peacefully a moment ago attacks the chosen person. Ron was the target, and birds were the weapon.",
+      "wand_path": "M60 40L120 70L80 95L190 85L160 45L325 75",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "orchideus",
-      "name": "Orchideus",
+      "name": "Orchideous",
       "category": "transfiguration",
       "effect_short": "conjures a bunch of flowers",
       "description": "Flowers grow straight out of the tip of the wand. Ollivander tested Fleur's wand with it before the Triwizard Tournament.",
@@ -417,31 +1252,116 @@
       "cast_by": [
         "garrick-ollivander"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "peskipiksi-pesternomi",
+      "name": "Peskipiksi Pesternomi",
+      "category": "utility",
+      "effect_short": "was meant to control pixies",
+      "description": "Lockhart's spell for a class full of loose Cornish pixies. It had no effect, and a pixie took his wand.",
+      "wand_path": "M50 75C60 30 90 120 110 75C125 30 150 125 175 70C195 25 215 130 240 75C260 30 285 110 330 40",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "gilderoy-lockhart"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "petrificus-totalus",
       "name": "Petrificus Totalus",
-      "category": "defensive",
+      "category": "offensive",
       "effect_short": "paralyses the whole body",
       "description": "Arms snap to the sides, legs spring together and the person falls stiff as a board. They can still see and hear everything.",
       "wand_path": "M120 25L260 25L190 25L190 118",
       "uses_by_volume": [
-        2,
+        1,
         0,
         0,
         0,
-        2,
-        3,
-        3
+        4,
+        5,
+        1
       ],
       "cast_by": [
         "hermione-granger",
         "harry-potter",
         "draco-malfoy",
-        "parvati-patil"
+        "parvati-patil",
+        "sirius-black"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "piertotum-locomotor",
+      "name": "Piertotum Locomotor",
+      "category": "transfiguration",
+      "effect_short": "brings statues to life",
+      "description": "All along the corridors, statues and suits of armour jump off their plinths and march to defend the school.",
+      "wand_path": "M100 125L100 40L145 40L145 100L190 100L190 25L240 25L240 90L320 90",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "minerva-mcgonagall"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "point-me",
+      "name": "Point Me",
+      "category": "utility",
+      "effect_short": "makes the wand show north",
+      "description": "Laid flat on the palm, the wand spins and settles like a compass needle. It was a great help in a maze.",
+      "wand_path": "M190 120C110 120 110 35 190 35C265 35 265 110 205 110L205 20",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "prior-incantato",
+      "name": "Prior Incantato",
+      "category": "utility",
+      "effect_short": "shows a wand's last spell",
+      "description": "A ghostly echo of the previous spell comes out of the wand. It can prove what the wand was used for.",
+      "wand_path": "M300 110C260 110 250 60 210 60C170 60 170 105 205 105C240 105 235 30 160 30L70 30",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "amos-diggory"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "protego",
@@ -454,16 +1374,169 @@
         0,
         0,
         0,
+        0,
+        4,
         1,
-        4,
-        4,
-        6
+        5
       ],
       "cast_by": [
         "harry-potter",
+        "hermione-granger",
+        "remus-lupin",
+        "nymphadora-tonks"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "protego-horribilis",
+      "name": "Protego Horribilis",
+      "category": "defensive",
+      "effect_short": "shields against Dark Magic",
+      "description": "A stronger relative of Protego. Flitwick strengthened the castle with it just before the Battle of Hogwarts.",
+      "wand_path": "M70 120C70 20 310 20 310 120L270 120C270 60 110 60 110 120",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "filius-flitwick"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "protego-totalum",
+      "name": "Protego Totalum",
+      "category": "defensive",
+      "effect_short": "shields a whole area",
+      "description": "It covers a camp rather than one person. It has to be cast while walking around the place.",
+      "wand_path": "M60 125C60 40 110 20 190 20C270 20 320 50 320 90C320 130 150 135 130 100C120 75 170 65 190 80",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [
         "hermione-granger"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "quietus",
+      "name": "Quietus",
+      "category": "utility",
+      "effect_short": "returns the voice to normal",
+      "description": "Undoes Sonorus once the commentary is over. Ludo Bagman was hoarse by then anyway.",
+      "wand_path": "M60 25C100 125 130 125 160 60C180 25 200 110 225 80C240 60 260 75 325 75",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "ludo-bagman"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "reducio",
+      "name": "Reducio",
+      "category": "transfiguration",
+      "effect_short": "shrinks",
+      "description": "Brings an enlarged thing back to its proper size. A wand that does not suit its owner may refuse to do it.",
+      "wand_path": "M310 110C330 30 200 5 130 40C70 75 120 130 185 115C235 100 225 60 190 65C170 68 170 85 185 88",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "bartemius-crouch-jr",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "reducto",
+      "name": "Reducto",
+      "category": "offensive",
+      "effect_short": "smashes obstacles",
+      "description": "Shelves, hedges and barricades fly apart. Against mist it is useless, as Harry learned in the maze.",
+      "wand_path": "M60 110L150 45L165 95L240 40L255 90L325 30",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "cast_by": [
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "relashio",
+      "name": "Relashio",
+      "category": "defensive",
+      "effect_short": "forces someone to let go",
+      "description": "Hands open and chains fall away. It freed prisoners at the Ministry and the dragon at Gringotts.",
+      "wand_path": "M190 75C130 75 130 25 190 25C250 25 250 75 190 75C140 80 100 110 70 130",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        3
+      ],
+      "cast_by": [
+        "harry-potter",
+        "hermione-granger",
+        "ron-weasley"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "rennervate",
+      "name": "Rennervate",
+      "category": "utility",
+      "effect_short": "brings someone round",
+      "description": "Wakes a person who has been Stunned. Dumbledore used it on Krum; it did little against the potion in the cave.",
+      "wand_path": "M90 120C140 120 150 80 190 80C230 80 230 120 190 120C160 120 175 50 280 25",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "cast_by": [
+        "albus-dumbledore",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "reparo",
@@ -478,14 +1551,57 @@
         0,
         1,
         3,
-        0,
-        3
+        4,
+        2
       ],
       "cast_by": [
         "hermione-granger",
+        "harry-potter",
+        "severus-snape"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "repello-muggletum",
+      "name": "Repello Muggletum",
+      "category": "defensive",
+      "effect_short": "keeps Muggles away",
+      "description": "Part of the set of charms protecting a hidden camp. Muggles who come near simply do not notice it.",
+      "wand_path": "M300 30C240 60 240 95 300 120L300 30L180 30C110 30 90 75 130 95L80 125",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "rictusempra",
+      "name": "Rictusempra",
+      "category": "offensive",
+      "effect_short": "tickles",
+      "description": "A jet of silver light, and the opponent doubles up, wheezing with laughter. Harry's answer to Malfoy at the Duelling Club.",
+      "wand_path": "M50 60L80 95L110 55L140 95L170 55L200 95C230 130 280 100 260 65C250 40 285 25 325 45",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
         "harry-potter"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "riddikulus",
@@ -497,9 +1613,9 @@
       "uses_by_volume": [
         0,
         0,
-        6,
+        10,
         1,
-        2,
+        4,
         0,
         0
       ],
@@ -513,7 +1629,50 @@
         "harry-potter",
         "molly-weasley"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "salvio-hexia",
+      "name": "Salvio Hexia",
+      "category": "defensive",
+      "effect_short": "protects against hexes",
+      "description": "Another layer of protection around the tent. On its own it is not enough, so Hermione cast several charms in a row.",
+      "wand_path": "M130 25L250 25L310 75L250 125L130 125L70 75L170 75",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "cast_by": [
+        "hermione-granger"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "sectumsempra",
+      "name": "Sectumsempra",
+      "category": "offensive",
+      "effect_short": "slashes like a sword",
+      "description": "Leaves deep, bleeding wounds. Harry tried it on Malfoy without knowing what it did, and at once regretted it.",
+      "wand_path": "M80 30L290 60L90 85L310 125",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        2
+      ],
+      "cast_by": [
+        "harry-potter",
+        "severus-snape"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "serpensortia",
@@ -524,7 +1683,7 @@
       "wand_path": "M50 90C75 40 105 40 130 80C155 120 185 120 210 80C235 40 265 40 285 70C300 92 325 85 330 60",
       "uses_by_volume": [
         0,
-        3,
+        1,
         0,
         0,
         0,
@@ -534,7 +1693,7 @@
       "cast_by": [
         "draco-malfoy"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     },
     {
       "id": "silencio",
@@ -548,19 +1707,63 @@
         0,
         0,
         0,
-        4,
+        8,
         0,
         0
       ],
       "cast_by": [
-        "hermione-granger"
+        "hermione-granger",
+        "ron-weasley"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "sonorus",
+      "name": "Sonorus",
+      "category": "utility",
+      "effect_short": "amplifies the voice",
+      "description": "The wand goes to the throat and one voice fills a stadium. Indispensable for commentators.",
+      "wand_path": "M70 75C85 60 100 60 110 75C125 100 145 100 160 75C175 35 200 35 215 75C235 130 265 130 280 75C285 45 300 20 325 15",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [
+        "ludo-bagman"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "specialis-revelio",
+      "name": "Specialis Revelio",
+      "category": "utility",
+      "effect_short": "reveals hidden magic",
+      "description": "A test for secret charms on an object or in a potion. Hermione checked the Prince's textbook with it and found nothing.",
+      "wand_path": "M70 60C100 20 230 5 250 50C260 90 190 115 160 85C140 55 190 35 215 60L320 135",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "ernie-macmillan"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "stupefy",
       "name": "Stupefy",
-      "category": "defensive",
+      "category": "offensive",
       "effect_short": "stuns an opponent",
       "description": "A red beam knocks the target unconscious. One wizard is not enough for giants and dragons, so several people aim at them together.",
       "wand_path": "M45 100C95 100 100 30 150 30C200 30 170 110 220 110L335 40",
@@ -568,9 +1771,9 @@
         0,
         0,
         0,
-        5,
-        8,
-        3,
+        10,
+        7,
+        1,
         9
       ],
       "cast_by": [
@@ -581,7 +1784,71 @@
         "amos-diggory",
         "luna-lovegood"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
+    },
+    {
+      "id": "tarantallegra",
+      "name": "Tarantallegra",
+      "category": "offensive",
+      "effect_short": "makes the legs dance",
+      "description": "The feet jerk in a wild dance and will not listen to their owner. Harry and Neville both had a taste of it.",
+      "wand_path": "M60 110C80 50 110 50 115 100C120 140 150 120 155 75C160 30 200 30 205 80C210 125 250 125 255 70L320 30",
+      "uses_by_volume": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "cast_by": [
+        "draco-malfoy",
+        "antonin-dolohov"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "tergeo",
+      "name": "Tergeo",
+      "category": "utility",
+      "effect_short": "siphons off dirt",
+      "description": "Dried blood, grease and dust vanish into the wand as if sucked up by a hoover.",
+      "wand_path": "M310 120C260 120 260 80 210 85C160 90 170 45 120 50C90 53 80 35 80 20",
+      "uses_by_volume": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "cast_by": [
+        "hermione-granger",
+        "ron-weasley",
+        "harry-potter"
+      ],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
+    },
+    {
+      "id": "waddiwasi",
+      "name": "Waddiwasi",
+      "category": "utility",
+      "effect_short": "shoots a wad out of a hole",
+      "description": "Aimed at chewing gum stuck in a keyhole. The gum flew out like a bullet, straight at Peeves.",
+      "wand_path": "M60 40C60 110 140 110 140 70C140 40 95 45 100 75L325 75",
+      "uses_by_volume": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cast_by": [],
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells"
     },
     {
       "id": "wingardium-leviosa",
@@ -591,11 +1858,11 @@
       "description": "It takes a nimble flick of the wrist and exact pronunciation. In class it lifted a feather, and on Halloween a troll's club.",
       "wand_path": "M60 60C90 120 150 125 190 80C215 50 245 25 270 40C290 55 275 80 285 115",
       "uses_by_volume": [
-        5,
+        3,
         0,
         0,
         0,
-        0,
+        1,
         0,
         2
       ],
@@ -604,7 +1871,7 @@
         "hermione-granger",
         "harry-potter"
       ],
-      "source": "to be verified"
+      "source": "https://public.tableau.com/app/profile/skybjohnson/viz/TheSpellsofHarryPotter/HarryPotterSpells ; to be verified"
     }
   ]
 }

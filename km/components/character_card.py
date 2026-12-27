@@ -26,6 +26,8 @@ ROWS = (
     ("wand_core", "Core"),
 )
 
+WIKI = "https://harrypotter.fandom.com/"  # źródło danych na karcie; relacje w sieci mają osobne źródła
+
 FEW_ROWS = 5  # do tylu wierszy portret jest duży i stoi nad nazwiskiem
 
 # Karta stoi w kontenerze o kluczu `ch_card`. Przy długim opisie portret jest obok nazwiska, żeby karta zmieściła się w oknie.
@@ -55,14 +57,24 @@ _CSS = """
   flex: 0 1 calc(var(--rows) * 50px); display: flex; flex-direction: column; margin: 10px 0 0; padding: 0;
 }
 .ch-card dl > div {
-  flex: 1 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 5px 0; line-height: 1.35;
+  flex: 1 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 0; line-height: 1.35;
   border-bottom: 1px solid color-mix(in srgb, var(--km-on-dark) 25%, transparent);
 }
 .st-key-ch_card .ch-card :is(dt, dd) { margin: 0; padding: 0; font-size: 15px; font-weight: 400; }
 .ch-card dt { flex: none; }
 .st-key-ch_card .ch-card dd { font-weight: 600; text-align: right; }
 .st-key-ch_card .ch-card h3 { margin: auto 0 8px; padding-top: 14px; font: 600 15px/1.3 Inter, sans-serif; color: var(--km-on-dark); }
+.st-key-ch_card .ch-card .ch-source { margin-top: 10px; font-size: 12.5px; line-height: 1.4; }
+.st-key-ch_card .ch-source a { color: var(--km-on-dark); text-decoration: underline; }
+.st-key-ch_card .ch-source a:focus-visible { outline: 2px solid var(--km-on-dark); outline-offset: 2px; }
 """
+
+
+def _source_html(source: str) -> str:
+    """Podpis z odnośnikiem do strony tej osoby w wiki. Rekord z innym źródłem go nie ma."""
+    if not source.startswith(WIKI):
+        return ""
+    return f'<p class="ch-source">Source: <a href="{escape(source)}" target="_blank" rel="noopener">Harry Potter Wiki (Fandom)</a></p>'
 
 
 def card_html(character: Mapping) -> str:
@@ -77,7 +89,7 @@ def card_html(character: Mapping) -> str:
         f'<div class="ch-portrait" aria-hidden="true">{escape(character["initials"])}</div>'
         f'<div><h2>{escape(character["name"])}</h2>{subtitle}</div></div>'
         f"{f'<dl style="--rows:{len(filled)}">{rows}</dl>' if rows else ''}"
-        f"<h3>Appears in books</h3>{volume_squares(character['volumes'])}</div>"
+        f"<h3>Appears in books</h3>{volume_squares(character['volumes'])}{_source_html(character['source'])}</div>"
     )
 
 

@@ -23,7 +23,7 @@ from km.theme import HOUSES
 ROOT = Path(__file__).resolve().parents[1]
 
 UNVERIFIED = "to be verified"
-CATEGORIES = ("defensive", "utility", "transfiguration", "unforgivable")
+CATEGORIES = ("defensive", "offensive", "utility", "transfiguration", "unforgivable")
 RELATION_TYPES = ("friend", "family", "family_conflict", "teacher", "conflict")
 TRAITS = ("courage", "wisdom", "loyalty", "ambition")
 BOTTLES = ("cone", "round", "square")
