@@ -141,15 +141,15 @@ def test_unknown_place_opens_the_first_stop(map_app):
     _assert_place(map_app(place_id="nie-ma"), ROUTE[0])
 
 
-def test_missing_photo_and_text_leave_no_empty_parts(map_app, data_dir):
+def test_missing_photo_leaves_no_empty_parts(map_app, data_dir):
     path = data_dir / "places.json"
     raw = json.loads(path.read_text(encoding="utf-8"))
     item = next(item for item in raw["items"] if item["id"] == "durham")
-    item.update({field: None for field in item if field.startswith("photo")} | {"on_site": None, "source": "to be verified"})
+    item.update({field: None for field in item if field.startswith("photo")})
     path.write_text(json.dumps(raw), encoding="utf-8")
     html = _html(map_app(place_id="durham"))
     assert "<h2>Durham</h2>" in html and "In the film" in html
-    assert "<img" not in html and "Fot." not in html and "On site" not in html and "None" not in html
+    assert "<img" not in html and "Fot." not in html and "On site" in html and "None" not in html
 
 
 def test_place_survives_another_page(map_app):

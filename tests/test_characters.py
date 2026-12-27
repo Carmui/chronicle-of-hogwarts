@@ -67,7 +67,7 @@ def test_relations_point_to_people_and_pairs_are_unique():
     assert len(set(pairs)) == len(pairs)
 
 
-def test_draft_fields_are_filled():
+def test_key_fields_are_filled():
     assert all(person["volumes"] for person in PEOPLE)
     assert all(r["note"] and r["strength"] in (1, 2, 3) for r in RELATIONS)
     notes = [r["note"] for r in RELATIONS]

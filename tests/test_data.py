@@ -134,7 +134,6 @@ def test_every_field_is_required_and_unknown_fields_are_errors(raw, dataset):
         ("spells", "description", "x" * 221),
         ("spells", "uses_by_volume", [1] * 6),
         ("spells", "uses_by_volume", [1, 1, 1, 1, 1, 1, -1]),
-        ("spells", "uses_by_volume", []),
         ("potions", "color", "#12345"),
         ("potions", "color", "red"),
         ("potions", "bottle", "jar"),
@@ -164,39 +163,36 @@ def test_bad_value_is_reported_with_file_and_record(raw, dataset, field, value):
     assert str(error.value).startswith(f'data/{dataset}.json, record "{record_id}": ')
 
 
-def test_unverified_record_may_have_unknown_values(raw):
-    payload = raw("places")
-    payload["items"][0].update(in_film=None, source="to be verified")
-    validate("places", payload)
-    payload["items"][0]["lat"] = None
-    with pytest.raises(DataError, match="“lat” must be a number"):
-        validate("places", payload)
+@pytest.mark.parametrize("source", ("to be verified", "https://example.com"))
+def test_spell_may_have_no_counts_but_not_a_partial_list(raw, source):
+    payload = raw("spells")
+    payload["items"][0].update(uses_by_volume=[], source=source)
+    validate("spells", payload)
+    payload["items"][0]["uses_by_volume"] = [1, 2]
+    with pytest.raises(DataError, match="exactly 7 elements"):
+        validate("spells", payload)
 
 
-LIST_FIELDS = {("characters", "volumes"), ("spells", "uses_by_volume")}
-DRAFT_FIELDS = [
-    ("characters", "volumes"),
-    ("relations", "strength"),
-    ("relations", "note"),
-    ("spells", "category"),
-    ("spells", "description"),
-    ("spells", "wand_path"),
-    ("spells", "uses_by_volume"),
-    ("potions", "effect"),
-    ("potions", "appearance"),
-    ("potions", "color"),
-    ("places", "in_film"),
-    ("places", "on_site"),
+REQUIRED_FIELDS = [
+    ("characters", "volumes", []),
+    ("relations", "strength", None),
+    ("relations", "note", None),
+    ("spells", "category", None),
+    ("spells", "description", None),
+    ("spells", "wand_path", None),
+    ("spells", "uses_by_volume", None),
+    ("potions", "effect", None),
+    ("potions", "appearance", None),
+    ("potions", "color", None),
+    ("places", "in_film", None),
+    ("places", "on_site", None),
 ]
 
 
-@pytest.mark.parametrize(("dataset", "field"), DRAFT_FIELDS)
-def test_missing_value_is_an_empty_list_only_in_list_fields(raw, dataset, field):
-    missing, wrong = ([], None) if (dataset, field) in LIST_FIELDS else (None, [])
+@pytest.mark.parametrize(("dataset", "field", "missing"), REQUIRED_FIELDS)
+def test_unverified_record_must_have_all_values(raw, dataset, field, missing):
     payload = raw(dataset)
     payload["items"][0].update({field: missing, "source": "to be verified"})
-    validate(dataset, payload)
-    payload["items"][0][field] = wrong
     with pytest.raises(DataError, match=f"field “{field}”"):
         validate(dataset, payload)
 

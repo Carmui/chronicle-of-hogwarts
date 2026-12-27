@@ -156,13 +156,11 @@ Sprawdzane reguły:
 3. Unikalne `id` i poprawny format sluga.
 4. Odwołania istnieją: `relations.*_id` → `characters`; `spells.cast_by` → `characters`.
 5. Klucze domów, numery tomów, typy relacji, kategorie i cechy należą do dozwolonych zbiorów.
-6. Reguły szczególne: 7 liczb w `uses_by_volume`; para relacji raz; 4 domy w `houses`; 7 pytań i 4 różne cechy główne w każdym pytaniu; `secondary != primary`; `color` jako `#RRGGBB`.
+6. Reguły szczególne: 7 liczb albo pusta lista w `uses_by_volume`; para relacji raz; 4 domy w `houses`; 7 pytań i 4 różne cechy główne w każdym pytaniu; `secondary != primary`; `color` jako `#RRGGBB`.
 7. `source` niepuste.
 8. Pola `photo*` w `places` są wszystkie wypełnione albo wszystkie `null`, a plik `photo` istnieje (plik sprawdza `tests/test_map.py`).
 
-**Puste pola w danych startowych.** Rekord z `source` równym `"to be verified"` może nie mieć wartości w polach: `characters.volumes`; `relations.strength`, `note`; `spells.category`, `description`, `wand_path`, `uses_by_volume`; `potions.effect`, `appearance`, `color`; `places.in_film`, `on_site`. Brak zapisuje się jako `[]` w polach listowych i `null` w pozostałych. To wyjątek tymczasowy:
-- właściciel zbioru (02–06) uzupełnia te pola i sprawdza to testem swojej strony;
-- w kroku 7 (integracja) wyjątek znika z `km/data.py` i z tego pliku.
+Rekord `"to be verified"` musi mieć te same wartości co każdy inny. Jedyny dozwolony brak to `uses_by_volume: []`, gdy źródło nie podaje liczb dla zaklęcia.
 
 Minimalne liczności z tabel powyżej (np. 100 postaci, 20 zaklęć) **nie są** regułą walidacji `km/data.py`, bo zalążki z `01` są mniejsze. Sprawdzają je testy stron właścicieli zbiorów (np. `tests/test_characters.py`).
 

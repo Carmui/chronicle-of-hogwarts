@@ -11,7 +11,7 @@ import json
 import math
 import os
 import re
-from collections.abc import Callable, Collection, Mapping
+from collections.abc import Callable, Collection
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +22,6 @@ from km.theme import HOUSES
 
 ROOT = Path(__file__).resolve().parents[1]
 
-UNVERIFIED = "to be verified"
 CATEGORIES = ("defensive", "offensive", "utility", "transfiguration", "unforgivable")
 RELATION_TYPES = ("friend", "family", "family_conflict", "teacher", "conflict")
 TRAITS = ("courage", "wisdom", "loyalty", "ambition")
@@ -85,6 +84,10 @@ def _one_of(allowed: Collection[str]) -> Check:
 
 def _nullable(inner: Check) -> Check:
     return lambda value: None if value is None else inner(value)
+
+
+def _empty_or(inner: Check) -> Check:
+    return lambda value: None if value == [] else inner(value)
 
 
 def _list(item: Check, *, length: int | None = None, empty: bool = True, unique: bool = False,
@@ -163,7 +166,7 @@ _FIELDS: dict[str, dict[str, Check]] = {
         "effect_short": _text(32),
         "description": _text(220),
         "wand_path": _text(),
-        "uses_by_volume": _list(_integer(0), length=7),
+        "uses_by_volume": _empty_or(_list(_integer(0), length=7)),  # [] to brak liczb w źródle
         "cast_by": _list(_SLUG_CHECK, unique=True),
     },
     "potions": {
@@ -198,17 +201,6 @@ _FIELDS: dict[str, dict[str, Check]] = {
     "quiz": {"id": _SLUG_CHECK, "text": _text(), "answers": _list(lambda _: None, length=4)},
 }
 
-# Pola, które w rekordzie „do weryfikacji” mogą jeszcze nie mieć wartości, i zapis
-# tego braku: `[]` w polu listowym, `None` w pozostałych. Rekord ze źródłem musi
-# mieć je wypełnione. Wyjątek tymczasowy, znika w kroku 7 (spec/dane.md).
-_DRAFT_FIELDS: dict[str, dict[str, list | None]] = {
-    "characters": {"volumes": []},
-    "relations": {"strength": None, "note": None},
-    "spells": {"category": None, "description": None, "wand_path": None, "uses_by_volume": []},
-    "potions": {"effect": None, "appearance": None, "color": None},
-    "places": {"in_film": None, "on_site": None},
-}
-
 # Bez rekordu z tych zbiorów strona nie ma czego otworzyć.
 _NEVER_EMPTY = ("places", "spells")
 
@@ -223,16 +215,13 @@ def _fail(dataset: str, record: Any, problem: str) -> DataError:
     return DataError(f"data/{dataset}.json{where}: {problem}")
 
 
-def _check_fields(record: dict, checks: dict[str, Check], drafts: Mapping[str, list | None] = {}) -> str | None:
+def _check_fields(record: dict, checks: dict[str, Check]) -> str | None:
     if missing := [name for name in checks if name not in record]:
         return f"missing field: {', '.join(missing)}"
     if unknown := sorted(set(record) - set(checks)):
         return f"unknown field: {', '.join(unknown)}"
     for name, check in checks.items():
-        value = record[name]
-        if name in drafts and value == drafts[name]:
-            continue
-        if problem := check(value):
+        if problem := check(record[name]):
             return f"field “{name}” {problem}"
     return None
 
@@ -253,8 +242,7 @@ def validate(dataset: str, raw: Any) -> tuple[list[dict], dict]:
         if not isinstance(record, dict):
             raise _fail(dataset, f"no. {number}", "must be an object")
         record_id = record.get("id", f"no. {number}")
-        drafts = _DRAFT_FIELDS.get(dataset, {}) if record.get("source") == UNVERIFIED else {}
-        if problem := _check_fields(record, checks, drafts):
+        if problem := _check_fields(record, checks):
             raise _fail(dataset, record_id, problem)
         if record_id in seen:
             raise _fail(dataset, record_id, "duplicate id")

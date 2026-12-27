@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "places",
     "is_sample": false,
-    "updated": "2026-12-26"
+    "updated": "2026-12-27"
   },
   "items": [
     {
@@ -11,7 +11,7 @@
       "lat": 51.532,
       "lon": -0.124,
       "role": "King's Cross station",
-      "in_film": "The wall to Platform 9¾ is the brick arches between platforms 4 and 5. Harry walks through it in the Philosopher's Stone and crashes into it with Ron in the Chamber of Secrets. We return in Deathly Hallows Part 2.",
+      "in_film": "Harry runs through the wall to Platform 9¾ in the Philosopher's Stone and hits it with Ron in the Chamber of Secrets. Later Sirius shows him a photo of the first Order here, and the series ends on the platform.",
       "on_site": "The station opened in 1852, and its semicircular departures hall was added in 2012. In the hall, by the shop, a luggage trolley is stuck halfway into the wall. You need no train ticket to take a photo with it.",
       "photo": "london.jpg",
       "photo_alt": "Platform 7 under an arched glass roof, with a train on either side",
@@ -22,12 +22,13 @@
       "films": [
         "1",
         "2",
+        "5",
         "7.2"
       ],
       "label_side": "right",
       "label_dy": 0,
       "route_order": 1,
-      "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/ ; https://gretastravels.com/harry-potter-filming-locations-london/"
+      "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station ; https://www.designmynight.com/london/blog/harry-potter-filming-locations-london ; https://www.wbstudiotour.co.uk/hogwarts-express ; https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-london-kings-cross-station/ ; https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Harry-Potter-Platform-9-Three-Quarters/ ; https://thirdeyetraveller.com/platform-9-3-4-london/ ; https://gretastravels.com/harry-potter-filming-locations-london/ ; https://www.movie-locations.com/movies/h/Harry-Potter-5.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)"
     },
     {
       "id": "oxford",
@@ -195,7 +196,7 @@
       "lat": 56.8762,
       "lon": -5.4316,
       "role": "railway viaduct",
-      "in_film": "In the Chamber of Secrets Harry and Ron catch up with the Hogwarts Express in the flying Ford. In the Prisoner of Azkaban the train stops in the rain and Dementors board; in the Goblet of Fire it crosses again.",
+      "in_film": "In the Chamber of Secrets Harry and Ron catch up with the Hogwarts Express in the flying Ford. In the Prisoner of Azkaban the train stops in the rain and Dementors board. It crosses again in the next two films.",
       "on_site": "21 arches of unreinforced concrete, 30 metres high, with trains since 1901. The Jacobite steam train runs here from spring to autumn. You can see it from a viewpoint reached on foot from the visitor centre.",
       "photo": "glenfinnan.jpg",
       "photo_alt": "A steam train pulls its carriages over a high arched viaduct among autumn hills",
@@ -206,12 +207,13 @@
       "films": [
         "2",
         "3",
-        "4"
+        "4",
+        "5"
       ],
       "label_side": "left",
       "label_dy": 0,
       "route_order": 9,
-      "source": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/ ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026"
+      "source": "https://www.belmond.com/ideas/articles/harry-potter-glenfinnan-viaduct ; https://strikefans.com/?p=97774 ; http://shotonlocation-eng.blogspot.com/2015/09/glenfinnan-viaduct-scotland.html ; https://en.wikipedia.org/wiki/Glenfinnan_Viaduct ; https://www.networkrail.co.uk/stories/film-the-magic-of-the-glenfinnan-viaduct/ ; https://en.wikivoyage.org/wiki/Glenfinnan ; https://www.visorando.com/en/walk-glenfinnan-viaduct-viewpoint-scotland/ ; https://jacobitetraintours.com/glenfinnan-viaduct-guide-2026 ; https://www.movie-locations.com/movies/h/Harry-Potter-4.php ; https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film) ; https://web.archive.org/web/20061004023820/http://www.comingsoon.net/news/movienews.php?id=14739"
     }
   ]
 }
